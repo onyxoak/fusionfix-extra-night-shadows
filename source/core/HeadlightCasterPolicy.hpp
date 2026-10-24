@@ -17,6 +17,8 @@ namespace fusionfix::shadows::caster
         std::uintptr_t trafficBeamKey = 0; // Validated submitted beam; never dereferenced.
         std::uintptr_t trafficBeamOwner = 0; // Fresh private lamp ownership captured for this pass.
         uint32_t boxLightKey216=0;
+        uint64_t boxPlanGeneration317=0;
+        uint32_t staticFixtureKey328=0; // Authenticated emitting fixture in a static refresh, never a Sun/vehicle owner.
     };
 
     inline bool OwnBeam(std::uint32_t slot, std::uint32_t kind, bool active,

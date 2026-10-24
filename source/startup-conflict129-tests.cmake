@@ -16,3 +16,5 @@ add_executable(startup-conflict129-tests tests/startup-conflict129-tests.cpp)
 target_include_directories(startup-conflict129-tests PRIVATE . "${CMAKE_CURRENT_BINARY_DIR}")
 target_compile_options(startup-conflict129-tests PRIVATE /UNDEBUG /W4 /WX)
 add_test(NAME startup-conflict129 COMMAND startup-conflict129-tests)
+
+add_test(NAME startup-error-catalog274 COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/GenerateStartupErrors274.py" --check)

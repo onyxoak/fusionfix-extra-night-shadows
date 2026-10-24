@@ -1,3 +1,4 @@
+#include "StartupProgress274.hpp"
 // Initialization/unpaused Install failure only. No hot callback publication.
 startup_conflict129::Mismatch startupMismatch129;
 std::mutex startupMismatchMutex129;
@@ -36,6 +37,7 @@ void StartupFailure129(const char* error) noexcept {
   startup_conflict129::Mismatch mismatch;startup_guidance210::Evidence advice;std::string extra;
   {std::lock_guard lock(startupMismatchMutex129);mismatch=startupMismatch129;advice=startupAdviceEvidence210;extra=startupDetails213;}
   auto fields=startup_conflict129::Fields(CandidateBuild32,error?error:"startup_exception",mismatch);
+  fields+=" startup_stage="+std::string(startup_progress274::Name(startup_progress274::current.load(std::memory_order_relaxed)));
   fields+=startup_guidance210::Help(error?error:"startup_exception",advice);
   fields+=extra;
   if(log)log->StartupFailure(fields);

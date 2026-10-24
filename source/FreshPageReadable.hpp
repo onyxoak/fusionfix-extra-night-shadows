@@ -8,6 +8,7 @@
 #include "MemoryReadProfile46.hpp"
 #include "ImmediateRegion33.hpp"
 #include "ContainedReads236.hpp"
+#include "core/CallbackFloatingPoint278.hpp"
 #pragma comment(lib,"psapi.lib")
 namespace traffic_signal::fresh_page {
 using Check=bool(*)(uintptr_t,size_t) noexcept;
@@ -48,9 +49,9 @@ inline void Remember44(uintptr_t address,DWORD page,Query query) noexcept {
  operation44->entries[operation44->count++]={address/page,query};
 }
 struct Preserve {
- alignas(16) unsigned char state[512];DWORD error;
- Preserve() noexcept {_fxsave(state);error=GetLastError();}
- ~Preserve() noexcept {SetLastError(error);_fxrstor(state);}
+ fusionfix::shadows::CallbackFloatingPoint278 state;DWORD error;
+ Preserve() noexcept {error=GetLastError();}
+ ~Preserve() noexcept {SetLastError(error);}
 };
 inline DWORD PageSize() noexcept {
  static const DWORD value=[]{SYSTEM_INFO info;GetSystemInfo(&info);return info.dwPageSize;}();

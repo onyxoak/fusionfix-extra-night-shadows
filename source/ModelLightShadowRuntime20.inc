@@ -11,9 +11,12 @@ std::atomic<uint32_t> identitiesPublished32{0};
 std::atomic<uint32_t> promoted{0},refused{0},retired{0},faults{0};
 void LifecycleFault() noexcept {active=false;TrafficSignal::ownerClass109Active=false;TrafficSignal::ownerClass114Active=false;++faults;}
 void OnFree(uint32_t pool,uint32_t owner) noexcept {
+ static std::atomic<uint32_t> freeCallbacks389{0},concurrentFrees389{0};
  if(!active.load(std::memory_order_acquire))return;
- if(lock.test_and_set(std::memory_order_acquire)){LifecycleFault();return;}
- registry.Free(pool,owner);lock.clear(std::memory_order_release);
+ ++freeCallbacks389;if(lock.test(std::memory_order_relaxed))++concurrentFrees389;
+ // Native owner retirement must work while a producer/validator owns lock.
+ // Registry.Free touches only immutable owner links and atomic active flags.
+ registry.Free(pool,owner);
 }
 #include "ModelQueuedWindow49Runtime.inc"
 #include "ModelPointCommit50Runtime.inc"
@@ -24,9 +27,10 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
  const shadow_cpu29::Scope cpu(shadow_cpu29::Phase::ModelPromote,128);
  if(!requested||!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||!PlayerShadowAllocation::Enabled())return 0;
  const auto abi=model_light_submission20::Layout(site);
+ const auto life389=registry.BeginLifetime389();
  // Retain native cached/static shadow identity; only previously unshadowed
  // native point/spot packets acquire our private dynamic map identity.
- if(!abi||(arguments[2]&6u)||arguments[abi.keyOffset/4]||!packetValid||c.invalid||!c.resolved||
+ if(!life389.valid||!abi||(arguments[2]&6u)||arguments[abi.keyOffset/4]||!packetValid||c.invalid||!c.resolved||
     !std::isfinite(std::bit_cast<float>(arguments[10]))||std::bit_cast<float>(arguments[10])<=0){++refused;return 0;}
  TrafficSignal::Match fresh{};std::array<uint8_t,0x6c> again{};bool descriptorCopied49=false;
  // Re-read final descriptor bytes alongside fresh pool headers. This only
@@ -37,13 +41,14 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
     fresh.modelInfo!=c.modelInfo||!descriptorCopied49||again!=descriptor||
     ((match.kind==2||match.kind==3)&&(fresh.kind!=match.kind||fresh.ownerPose109!=match.ownerPose109))){++refused;return 0;}
  if(lock.test_and_set(std::memory_order_acquire)){++refused;return 0;}
+ if(!registry.Current389(life389)){++refused;return 0;}
  const auto oldUsed=registry.used;
  auto* entry=registry.Observe(fresh.identity,c.ordinal,c.descriptor,c.modelInfo,descriptor,c.frame);
  identitiesPublished32.store(registry.used,std::memory_order_relaxed);
  bool ok=entry!=nullptr;
  if(ok&&registry.used!=oldUsed&&Liberty20::Collision(entry->key)){entry->active=false;ok=false;}
  uint32_t resultKey{};
- if(ok&&active.load(std::memory_order_acquire)&&registry.Publish(entry->key)){
+ if(ok&&active.load(std::memory_order_acquire)&&registry.Current389(life389)&&registry.Publish(entry->key)){
   resultKey=entry->key;
   publish68(resultKey);++promoted;
  }else ++refused;
@@ -84,6 +89,11 @@ bool ValidateOne48(rage::CLightSource& l) noexcept {
  return valid;
 }
 void ValidateQueued(rage::CLightSource* lights,uint32_t count) noexcept {
+ // Owner pose copies/finite checks run outside the individual permission and
+ // allocator guards. Preserve the full callback, including profiler teardown,
+ // so those operations cannot leak x87 instruction/data pointers to native code.
+ // Retain the incoming policy while validating; this is not the math-policy guard.
+ const traffic_signal::fresh_page::Preserve preserve;
  const shadow_cpu29::Scope cpu(shadow_cpu29::Phase::ModelQueued,32);
  if(!lights||count>4096)return;
  if(queuedWindow49&&!PlayerShadowAllocation::shortlistRequested48){ValidateQueuedWindow49(lights,count);return;}

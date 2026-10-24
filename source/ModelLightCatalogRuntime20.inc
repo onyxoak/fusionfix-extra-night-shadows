@@ -9,6 +9,8 @@
 namespace ModelEffectObserver {
 using namespace model_effect_observer;
 bool requested=false;
+// Native fixture ownership is required for own-source exclusion in every tier.
+bool nativeFixtures299=false;
 bool prepared=false;
 std::atomic<bool> enabled{false};
 SafetyHookMid preHook,postHook,resolveHook,wrapperHook,directHook,wrapperSpotHook,directSpotHook;
@@ -66,7 +68,7 @@ void Pre(SafetyHookContext& regs) noexcept {
  const bool diagnostic=invocation.sampled;
  if(invocation.sampled)local.lastSampleFrame=invocation.frame;
  if(invocation.sampled){++local.quota;++sampled;}
- invocation.sampled=invocation.sampled||ModelLightShadow20::requested||CoronaLight20::requested;
+ invocation.sampled=invocation.sampled||ModelLightShadow20::requested||CoronaLight20::requested||nativeFixtures299;
  // Preserve a context for every invocation, even unsampled/read-rejected
  // calls, so nested returns cannot accidentally attach to an older sample.
  if(invocation.sampled){
@@ -104,6 +106,8 @@ bool InnerEvidence(const SafetyHookContext& regs,ResolveEvidence& evidence) noex
 namespace FixtureLight244 {void Correct(SafetyHookContext&,uint32_t,std::array<uint32_t,18>&,const Invocation&,Sample&) noexcept;}
 // Receives only the current authenticated native keyed model submission.
 void (*nativeFixture256)(const Invocation&,uint32_t,uint32_t,uint32_t) noexcept=nullptr;
+// Optional current-interior producer participation; no new native hook.
+void (*nativeWorld347)(SafetyHookContext&,uint32_t,std::array<uint32_t,18>&,const Invocation&,Sample&) noexcept=nullptr;
 void ValidateSource46(const Invocation& current,Sample& sample) noexcept {
  std::optional<traffic_signal::fresh_page::Operation44> readOperation;
  if(!traffic_signal::fresh_page::operation44)readOperation.emplace();
@@ -262,6 +266,7 @@ void Point(SafetyHookContext& regs,uint32_t site) noexcept {
  // Observe native already-keyed emitters without replacing their source/key.
  if(arguments[abi.keyOffset/4]&&(arguments[2]&4u)&&nativeFixture256)
   nativeFixture256(*current,arguments[abi.keyOffset/4],arguments[1],arguments[2]);
+ if(nativeWorld347)nativeWorld347(regs,site,arguments,*current,sample);
  if(!sample.diagnostic&&((arguments[2]&6u)||arguments[abi.keyOffset/4]))return;
  FixtureLight244::Correct(regs,site,arguments,*current,sample);
  // Region-preferring profiles retain their established full legacy path.
@@ -352,7 +357,7 @@ float DescriptorFloat(const Sample& sample,size_t offset) noexcept {
  float value{};std::memcpy(&value,sample.descriptor.data()+offset,4);return value;
 }
 void Publish() noexcept {
- if(!requested||!enabled.load(std::memory_order_acquire))return;
+ if(!requested||!enabled.load(std::memory_order_acquire)||diagnosticMute270.load(std::memory_order_relaxed))return;
  onyxoak::SupportLog::Batch150 batch150(log.get());
  const auto Event=[&](unsigned level,const char* code,const std::string& fields) noexcept {batch150.Event(level,code,fields);};
  try {

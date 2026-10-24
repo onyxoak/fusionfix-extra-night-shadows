@@ -1,27 +1,19 @@
-Private shader derivative for Liberty's Shadows / Austin (OnyxOak).
+# Liberty's Shadows 2.1.0 shader attribution
 
-Existing shader projection and fragment material originate in FusionFix/FusionShaders and retain GPL-3.0 attribution. Primary upstream: https://github.com/Parallellines0451/GTAIV.EFLC.FusionShaders.
+Original shader material/projection work comes from FusionFix and FusionShaders,
+by their respective contributors, under GPL-3.0. Original copyright/license
+notices remain applicable. FusionShaders upstream:
+https://github.com/Parallellines0451/GTAIV.EFLC.FusionShaders
 
-Modification: independently prepared static world wd_local techniques reuse the installed native local-shadow transform and preserve each material's alpha operations. All original fragments/techniques/parameters remain unchanged. No public release authorized.
+OnyxOak's local world-material techniques preserve the original material alpha
+operations. This package includes the matching original material shader set,
+scenery fade, vehicle fallback, pedestrian/prop fallback and isolated headlight
+filtering receiver. Install the shaders together with the matching ASI.
 
-## Current release notice — October 12, 2026
+Special thanks to Alexey (MrBulkinAleksey) for vehicle shadow-box fallback and
+pedestrian capsule/prop-shape fallback. His GPL-3.0 source is retained in the
+corresponding source package; see Proxy278-attribution.txt for pinned revisions.
+https://github.com/MrBulkinAleksey/GTAIV.EFLC.FusionFix
 
-The private-derivative and authorization wording above records the historical
-development artifact. This release includes the matching 27 world-local shader
-files for Liberty's Shadows 2.0 by OnyxOak. Preserve these files with the
-matching ASI and INI.
-
-The current package requires official FusionFix and retains the original
-FusionFix/FusionShaders authorship, notices and GPL-3.0 license. Its ASI provides
-the native Graphics quality menu; the shader files do not implement that menu.
-Matching shader sources, assembly, inputs and build recipes are supplied in
-`Libertys-Shadows-2.0-source.zip`. Compatibility claims for this package are
-limited to the stated tested Windows/CE 1.2.0.59/FusionFix 5.1.1/Vulkan setup.
-
-
-## Candidate2.0.1 build132 shader notice
-
-All27 shader payloads and their complete corresponding-source component are
-byte-identical to the2.0 baseline. Original upstream notices/licenses remain
-unchanged. This local candidate is not publicly approved. The matching full
-source archive is Libertys-Shadows-2.0.1-test132-source.zip.
+Corresponding sources, assembly, inputs and build instructions are supplied in
+Libertys-Shadows-2.1.0-source.zip. No upstream endorsement is implied.

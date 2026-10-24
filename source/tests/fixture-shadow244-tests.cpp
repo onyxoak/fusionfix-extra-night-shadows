@@ -11,32 +11,35 @@
 #include <limits>
 #include <vector>
 #include "TrafficSignalIdentity.hpp"
+#include "ModelLightRegistry20.hpp"
 #include "NativeProjectionRegistry66.hpp"
 namespace test244 {
+uint32_t frames326{},reads326{},matches326{};
 uint32_t game=0x400000,frame=10;std::atomic<bool> addonActive{true};bool fault=false,match=false,fallback=false;
 std::map<uintptr_t,std::vector<uint8_t>> memory;
 template<class T> void Put(uintptr_t at,const T& v){auto& bytes=memory[at];bytes.resize(sizeof(v));std::memcpy(bytes.data(),&v,sizeof(v));}
-bool Read(uintptr_t at,void* p,size_t n){if(fault)return false;for(auto& [base,bytes]:memory)if(at>=base&&uint64_t(at)+n<=uint64_t(base)+bytes.size()){std::memcpy(p,bytes.data()+at-base,n);return true;}return false;}
-struct Invocation {uint32_t owner=0x10000,modelInfo=0x40000,descriptor=0x60000,frame=10;};
+bool Read(uintptr_t at,void* p,size_t n){++reads326;if(fault)return false;for(auto& [base,bytes]:memory)if(at>=base&&uint64_t(at)+n<=uint64_t(base)+bytes.size()){std::memcpy(p,bytes.data()+at-base,n);return true;}return false;}
+struct Invocation {uint32_t owner=0x10000,modelInfo=0x40000,descriptor=0x60000,frame=10,ordinal=4;};
 Invocation invocation;
 namespace ModelEffectObserver {
 using ::test244::Invocation;
 void (*nativeFixture256)(const Invocation&,uint32_t,uint32_t,uint32_t) noexcept=nullptr;
 struct LastErrorScope{DWORD value=GetLastError();~LastErrorScope(){SetLastError(value);}};
-uint32_t Frame(){return frame;}
+uint32_t Frame(){++frames326;return frame;}
 bool Copy(uintptr_t at,void* p,size_t n){return Read(at,p,n);}
 struct Sample {bool diagnostic{},packetCopied{};std::array<float,3> direction{},up{},position{},color{};float intensity{},radius{},innerCone{},outerCone{};uint32_t promotedKey{};};
 struct State {unsigned Depth(){return 1;}const Invocation* Current(){return &invocation;}};struct Local {State state;std::array<Sample,8> samples{};}local;
-namespace ModelValue68 {bool Matches(int){return match;}}
+namespace ModelValue68 {bool Matches(int){return match;}
+void (*legacyFixture304)(const Invocation&,uint32_t,uint32_t,uint32_t) noexcept=nullptr;}
 }
 namespace TrafficSignal {
 struct Match {traffic_signal::Identity identity{};uint32_t modelInfo{},kind{};std::array<uint8_t,68> ownerPose109{};};
 std::map<uint32_t,Match> owners;
-bool MatchOwner(uint32_t owner,Match& out){if(fault||!owners.contains(owner))return false;out=owners[owner];return true;}
+bool MatchOwner(uint32_t owner,Match& out){++matches326;if(fault||!owners.contains(owner))return false;out=owners[owner];return true;}
 bool MatchOwnerWithDescriptor48(uint32_t owner,Match& out,uint32_t descriptor,void* bytes,size_t n,bool& copied){copied=MatchOwner(owner,out)&&Read(descriptor,bytes,n);return copied;}
 }
 namespace fusionfix::shadows {struct FloatingPointState{};}
-namespace traffic_signal {using ::traffic_signal::Identity;namespace fresh_page {struct Operation44 {explicit Operation44(unsigned){}};}}
+namespace traffic_signal {using ::traffic_signal::Identity;namespace fresh_page {struct Operation44 {explicit Operation44(unsigned=32){}};}}
 namespace immediate_region33 {struct Scope{};}
 namespace Liberty20 {bool CopyLocal(uintptr_t at,void* p,size_t n){return Read(at,p,n);}}
 namespace NativeProjection66 {
@@ -44,8 +47,9 @@ using Constructed244=void(*)(const native_projection66::Packet&,uint32_t,const n
 std::atomic<Constructed244> constructed244{nullptr};
 bool OwnKey(uint32_t key){return key>=64;}
 }
+namespace ModelLightShadow20 {bool requested=true;std::atomic<bool> active{true};std::atomic_flag lock=ATOMIC_FLAG_INIT;model_light20::Registry<16> registry;}
 int ModelBinding69(const native_projection66::ConstructorContext&){return 0;}
-namespace OwnHeadlightCaster {void (*labRenderObserver)(uint32_t,uint32_t,uint32_t,bool)noexcept=nullptr;bool(*boxExclude216)(uint32_t,uintptr_t,uint32_t)noexcept=nullptr;}
+namespace OwnHeadlightCaster {bool(*staticFixtureObserve328)(uint32_t)noexcept=nullptr;bool(*staticFixtureExclude328)(uint32_t,uintptr_t,uint32_t)noexcept=nullptr;void (*labRenderObserver)(uint32_t,uint32_t,uint32_t,bool)noexcept=nullptr;bool(*boxExclude216)(uint32_t,uintptr_t,uint32_t)noexcept=nullptr;}
 namespace VehicleBoxes216 {bool Exclude(uint32_t,uintptr_t,uint32_t){return fallback;}}
 void Event(int,const char*,const char*){}
 #include "FixtureShadow244Runtime.inc"
@@ -128,6 +132,33 @@ int main(){
   fault=true;Native256(invocation,nativeKey,0,4);fault=false;Observe(nativeKey,1,4,true);assert(!Exclude(nativeKey,0x10000,4));
  }
 
+ // Boxed garden lamps use the original producer key and the same instance,
+ // descriptor, frame and lifetime guards as the established street fixtures.
+ auto garden273=[](){
+  Reset();constexpr uint32_t hash=0x8b2475ecu;
+  Put(invocation.modelInfo+0x3c,hash);
+  for(auto& [owner,identity]:TrafficSignal::owners)identity.identity.model=hash;
+ };
+ for(bool native273:{false,true}){
+  garden273();const auto before273=memory;constexpr uint32_t key273=0x10004;
+  if(native273)Native256(invocation,key273,0,7);else Publish(key273);
+  Observe(key273,1,4,true);
+  assert(Exclude(key273,0x10000,4)&&Exclude(key273,0x20000,5));
+  assert(!Exclude(key273,0x30000,4)); // Different lamp, same model.
+  assert(!Exclude(key273+64,0x10000,4)); // Headlights/other source retain it.
+  assert(!Exclude(key273,0x10000,2)&&!Exclude(key273,0x10000,3));
+  assert(memory==before273); // Source position/brightness/flags unchanged.
+  auto descriptor273=std::array<uint8_t,108>{};descriptor273[3]=1;
+  Put(invocation.descriptor,descriptor273);assert(!Exclude(key273,0x10000,4));
+  Put(invocation.descriptor,std::array<uint8_t,108>{});
+  ++TrafficSignal::owners[invocation.owner].identity.reference;
+  assert(!Exclude(key273,0x10000,4));
+  garden273();Native256(invocation,key273,0,7);Observe(key273,1,4,true);
+  ++frame;assert(!Exclude(key273,0x10000,4));
+ }
+ garden273();Native256(invocation,0x10004,0,0);Observe(0x10004,1,4,true);
+ assert(!Exclude(0x10004,0x10000,4)); // Unshadowed submission grants nothing.
+ assert(!Proxy(0)&&!Proxy(0xffffffffu));
  // Captured native keys607288644/608664900 alias the old direct slot.
  // Both emitters must keep independent own-fixture exclusions in one frame.
  Reset();const uint32_t first259=607288644u,second259=608664900u;
@@ -156,4 +187,39 @@ int main(){
  Constructed(observed,10,{});
  assert(ModelEffectObserver::local.samples[0].packetCopied&&ModelEffectObserver::local.samples[0].promotedKey==64&&ModelEffectObserver::local.samples[0].position[0]==123&&ModelEffectObserver::local.samples[0].radius==50);
  std::cout<<"PASS244 production self-occlusion scope: own support/alias only; other instances, other lights, floor models, stale/free/fault/ambiguous/disabled scopes and vehicle fallback preserved\n";
+// Static refresh uses the same fresh fixture identity without admitting generic row zero.
+ auto street328=[](){Reset();Put(invocation.modelInfo+0x3c,uint32_t(0x46c33c49));Native256(invocation,0x10004,0,0x67);};
+ street328();Observe(0x10004,0,3,true);assert(!Exclude(0x10004,0x10000,4));
+ assert(ObserveStatic328(0x10004));assert(Exclude(0x10004,0x10000,4));assert(Exclude(0x10004,0x20000,5));
+ assert(!Exclude(0x10004,0x30000,4));assert(!Exclude(0x10004,0x10000,2));assert(!Exclude(0x10004,0x10000,3));
+ assert(!ObserveStatic328(0));assert(!ObserveStatic328(UINT32_MAX));assert(!ObserveStatic328(0x123456));
+ street328();++frame;assert(!ObserveStatic328(0x10004));
+ street328();fault=true;assert(!ObserveStatic328(0x10004));
+ street328();requested=false;assert(!ObserveStatic328(0x10004));
+ street328();addonActive=false;assert(!ObserveStatic328(0x10004));
+ street328();invocation.owner=0x20000;Native256(invocation,0x10004,0,0x67);assert(!ObserveStatic328(0x10004));
+ street328();assert(ObserveStatic328(0x10004));++frame;assert(!Exclude(0x10004,0x10000,4));
+ street328();Enable();assert(OwnHeadlightCaster::staticFixtureObserve328==ObserveStatic328);
+ assert(OwnHeadlightCaster::staticFixtureExclude328==Exclude);
+ std::cout<<"PASS328 static fixture ownership, aliases, stale/fault/ambiguous rejection; other poles and vehicles preserved\n";
+// Exercise the actual bounded acquisition helper with deterministic publisher
+// release schedules. No sleeps/timing assumptions or stale-record fallback.
+ struct ScriptedFlag329 {unsigned busy{},calls{};bool held{};
+  bool test_and_set(std::memory_order order) noexcept {assert(order==std::memory_order_acquire);++calls;
+   if(calls<=busy)return true;held=true;return false;}};
+ for(unsigned busy329:{0u,1u,8u,32u}){ScriptedFlag329 flag{busy329};assert(fixture_record329::TryAcquire(flag));assert(flag.held&&flag.calls==busy329+1);}
+ ScriptedFlag329 stuck329{1000};assert(!fixture_record329::TryAcquire(stuck329));assert(stuck329.calls==33&&!stuck329.held);
+ // Actual producer and render paths still refuse a permanently held lock.
+ street328();assert(!FixtureShadow244::lock.test_and_set());
+ Observe(0x10004,3,4,true);assert(!Exclude(0x10004,0x10000,4));
+ assert(!ObserveStatic328(0x10004));
+ FixtureShadow244::lock.clear(std::memory_order_release);
+ assert(ObserveStatic328(0x10004)&&Exclude(0x10004,0x10000,4));
+ Reset();Put(invocation.modelInfo+0x3c,uint32_t(0x46c33c49));
+ assert(!FixtureShadow244::lock.test_and_set());Native256(invocation,0x10004,0,0x67);
+ FixtureShadow244::lock.clear(std::memory_order_release);assert(!ObserveStatic328(0x10004));
+ Native256(invocation,0x10004,0,0x67);assert(ObserveStatic328(0x10004));
+ ++frame;assert(!ObserveStatic328(0x10004));
+ std::cout<<"PASS329 bounded transient-lock recovery, exact attempt cap, permanent busy refusal, fresh producer/render authority preserved\n";
+return 0;
 }

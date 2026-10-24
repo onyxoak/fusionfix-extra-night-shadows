@@ -49,6 +49,8 @@ bool enabled108=true;
 bool Enabled() noexcept{return enabled108;}
 rage::CLightSource* CurrentLights() noexcept{return bank108.data();}
 uint32_t CurrentCount() noexcept{return count108;}
+bool InteriorPreview370() noexcept{return false;}
+int CompareInterior370(int native,int32_t ai,int32_t bi) noexcept{return fusionfix::shadows::NativeShadowContinuity42::Compare(native,state.nativeCandidates[ai],state.nativeCandidates[bi]);}
 #include "preview108.inc"
 #include "compare108.inc"
 }
@@ -153,9 +155,9 @@ int main(int argc,char** argv){
  state.depth=2;assert(!CaptureGracePrefix108(address,511,bank108.data(),512,proof));state.depth=1;
  Store108(0x7C,600);assert(!CaptureGracePrefix108(address,511,bank108.data(),512,proof));Store108(0x7C,0);
  assert(CaptureGracePrefix108(address,511,bank108.data(),512,proof));++CShadows::frame;assert(!CurrentGracePrefix108(address,511,bank108.data(),512,proof));--CShadows::frame;
- for(unsigned field=0;field<9;++field){
+ for(unsigned field=0;field<10;++field){
   auto& c=state.nativeCandidates[0];const auto saved=c;assert(CaptureGracePrefix108(address,511,bank108.data(),512,proof));
-  switch(field){case 0:c.flags^=0x100;break;case 1:++c.claim;break;case 2:c.ownBeam=!c.ownBeam;break;case 3:c.observed=!c.observed;break;case 4:++c.stableOrder;break;case 5:c.focusDistance=std::bit_cast<float>(std::bit_cast<uint32_t>(c.focusDistance)^1u);break;case 6:++c.focusTier;break;case 7:++c.identity;break;case 8:c.visualImportance=std::bit_cast<float>(std::bit_cast<uint32_t>(c.visualImportance)^1u);break;}
+  switch(field){case 0:c.flags^=0x100;break;case 1:++c.claim;break;case 2:c.ownBeam=!c.ownBeam;break;case 3:c.observed=!c.observed;break;case 4:++c.stableOrder;break;case 5:c.focusDistance=std::bit_cast<float>(std::bit_cast<uint32_t>(c.focusDistance)^1u);break;case 6:++c.focusTier;break;case 7:++c.identity;break;case 8:c.visualImportance=std::bit_cast<float>(std::bit_cast<uint32_t>(c.visualImportance)^1u);break;case 9:c.nativeInterior370=!c.nativeInterior370;break;}
   assert(!CurrentGracePrefix108(address,511,bank108.data(),512,proof));c=saved;
  }
  for(unsigned offset:{0x7Cu,0x9Cu,0x5Cu,0x20u}){assert(CaptureGracePrefix108(address,511,bank108.data(),512,proof));const auto saved=Load108(offset);Store108(offset,saved^1u);assert(!CurrentGracePrefix108(address,511,bank108.data(),512,proof));Store108(offset,saved);}

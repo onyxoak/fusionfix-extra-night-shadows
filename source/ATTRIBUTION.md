@@ -23,7 +23,7 @@ https://www.nexusmods.com/gta4/mods/1459
 Project history and source releases:
 https://github.com/onyxoak/fusionfix-extra-night-shadows
 
-Modification notices added 2026-09-27. Mod versions are separate from the upstream FusionFix version.
+Modification notices added 2026-09-27. Attribution packaging revision A1 retains the CE 1.5 / legacy 1.1 lighting behavior. Mod versions are separate from the upstream FusionFix version.
 
 ## For articles and download mirrors
 
@@ -31,6 +31,13 @@ Please identify OnyxOak as the author of this modification near its first mentio
 
 Linking to the official download instead of maintaining a mirror is a request, not an additional license restriction. Redistribution remains governed by GPL-3.0 and applicable dependency licenses, including their notice and corresponding-source requirements. This document does not claim ownership of upstream work or add a restriction to its license.
 
+Standalone adaptation, 2026-10-01: separate guarded CE adapter for official FusionFix 5.0.1, 5.1.0 and 5.1.1. This CE 1.7 proposal preserves CE44 shadow behavior; Legacy is unchanged. The historical packaging-version note above describes prior releases.
+
 
 CE 1.8 release, 2026-10-04: Liberty's Shadows - Extra Night Shadows Fix and Enhancements. OnyxOak's accepted standalone V10 implementation adds supported traffic/emergency-light enhancements. Historical version notes and original code notices above are retained. No experimental menu code is included; Legacy is unchanged.
 
+
+
+Special thanks to Alexey (MrBulkinAleksey) for the pedestrian and prop shadow
+fallback integrated in Liberty's Shadows 2.1.0, alongside his vehicle fallback.
+See Proxy278-attribution.txt and the corresponding source vendor directory.

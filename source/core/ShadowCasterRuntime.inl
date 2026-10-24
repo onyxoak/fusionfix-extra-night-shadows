@@ -11,6 +11,10 @@ namespace OwnHeadlightCaster
     namespace guard = fusionfix::shadows::ce::casterguard;
     static thread_local policy::Context context;
     static bool (*boxExclude216)(uint32_t,uintptr_t,uint32_t) noexcept=nullptr;
+    static uint64_t (*boxPrepare317)(uint32_t,uint32_t) noexcept=nullptr;
+    static void (*boxFinish317)(uint64_t) noexcept=nullptr;
+    static bool (*staticFixtureObserve328)(uint32_t) noexcept=nullptr;
+    static bool (*staticFixtureExclude328)(uint32_t,uintptr_t,uint32_t) noexcept=nullptr;
     static std::atomic<bool> enabled{false};
     static bool diagnosticCounters=false; // Startup-only; does not control exclusion policy.
     static uintptr_t base = 0; static void (*labRenderObserver)(uint32_t,uint32_t,uint32_t,bool) noexcept=nullptr;
@@ -28,7 +32,7 @@ namespace OwnHeadlightCaster
     {
         policy::Context result{};
         if (!enabled.load(std::memory_order_acquire) || !renderPass ||
-            ((!bHeadlightShadows || !bVehicleNightShadows) && !additionalCasterOwner && !boxExclude216))
+            ((!bHeadlightShadows || !bVehicleNightShadows) && !additionalCasterOwner && !boxExclude216 && !staticFixtureObserve328))
             return result;
         experiment_perf::Count(diagnosticCounters,passes);
         // TLS identity cannot be carried into the deferred renderer. Observe it
@@ -41,12 +45,33 @@ namespace OwnHeadlightCaster
         const auto pass = reinterpret_cast<const uint8_t*>(renderPass);
         if (*reinterpret_cast<const int32_t*>(pass + 0x938) == -1) return result;
         const auto slot = *reinterpret_cast<const uint32_t*>(pass + 0x940);
-        if (slot < 1 || slot > 7) return result;
+        if (slot > 7) return result;
         const auto offset = slot * 0x110;
         const auto key = *reinterpret_cast<const uint32_t*>(base + guard::SlotKeyRva + offset);
         const auto kind = *reinterpret_cast<const uint32_t*>(base + guard::SlotKindRva + offset);
         const bool active = *reinterpret_cast<const uint8_t*>(base + guard::SlotActiveRva + offset) == 1;
-        if(active&&boxExclude216)result.boxLightKey216=key;
+        if(slot==0){
+            // Native static-cache refresh borrows row zero. Only a fresh model
+            // producer can authenticate its fixture; row zero alone grants no
+            // authority. Keep this entirely outside the Sun and vehicle paths.
+            if(kind!=3||!active||!key||key==UINT32_MAX||!staticFixtureObserve328||
+               !staticFixtureExclude328||!CShadows::pFrameCounter)return result;
+            const auto frame=*CShadows::pFrameCounter;
+            if(!staticFixtureObserve328(key))return result;
+            if(*CShadows::pFrameCounter!=frame||
+               *reinterpret_cast<const uint8_t*>(base+guard::DeferredFlagRva)||
+               *reinterpret_cast<const int32_t*>(pass+0x938)==-1||
+               *reinterpret_cast<const uint32_t*>(pass+0x940)!=0||
+               *reinterpret_cast<const uint32_t*>(base+guard::SlotKeyRva)!=key||
+               *reinterpret_cast<const uint32_t*>(base+guard::SlotKindRva)!=3||
+               *reinterpret_cast<const uint8_t*>(base+guard::SlotActiveRva)!=1)return result;
+            result.staticFixtureKey328=key;
+            return result;
+        }
+        if(active&&boxExclude216){
+            result.boxLightKey216=key;
+            if(boxPrepare317&&!context.boxPlanGeneration317)result.boxPlanGeneration317=boxPrepare317(key,slot);
+        }
         ShadowTrace34::Emit({5,CShadows::pFrameCounter?*CShadows::pFrameCounter:0,GetTickCount(),key,
             static_cast<int>(slot),static_cast<int>(kind),active?1:0,0,0,0,0,0});
         if(labRenderObserver)labRenderObserver(key,slot,kind,active);
@@ -87,6 +112,8 @@ namespace OwnHeadlightCaster
     static bool Exclude(uintptr_t entity, uint32_t type, bool artificial) noexcept
     {
         if (!enabled.load(std::memory_order_acquire)) return false;
+        if(artificial&&context.staticFixtureKey328&&staticFixtureExclude328&&
+           staticFixtureExclude328(context.staticFixtureKey328,entity,type))return true;
         if(artificial&&context.boxLightKey216&&boxExclude216&&boxExclude216(context.boxLightKey216,entity,type))return true;
         experiment_perf::Count(diagnosticCounters,casterVisits);
         if (((!bHeadlightShadows || !bVehicleNightShadows) && !context.trafficBeamOwner) ||

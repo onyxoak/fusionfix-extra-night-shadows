@@ -1,9 +1,12 @@
+#include "core/FixturePassTrace326.hpp"
+#include <intrin.h>
 #include "FusionBackendLease130.hpp"
 #include "FusionBackendGuard130.hpp"
 #include "FusionDiscovery218.hpp"
 #include "BackendVersions213.hpp"
 #include "FusionHooks213.hpp"
 #include "BoxShaderIdentity216.hpp"
+#include "ProxyInputGuard278.hpp"
 #include "CopyVersions213.hpp"
 #include "HeadlightFailure213.hpp"
 // OnyxOak Extra Night Shadows Fix standalone CE adapter. GPL-3.0.
@@ -15,6 +18,11 @@
 #include "GpuResetGuard39.hpp"
 #include "GpuResetGate39.hpp"
 #include "NativeProjectionRegistry66.hpp"
+// Shared pure ABI helper must be declared before namespace-local runtime .inc
+// files include it; both the existing68 and native368 adapters use this body.
+#include "ModelNativeAssociation77.hpp"
+#include "HeadlightAtlas388.hpp"
+#include "HeadlightAtlasBody388.hpp"
 #include "NativeProjectionRead66.hpp"
 #include "VolumetricCompat199.hpp"
 #include "core/standalone-shadow-core.cpp"
@@ -48,7 +56,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate259";
+constexpr char CandidateBuild32[]="2.1.0";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -73,6 +81,8 @@ namespace CoronaLight20 {extern bool requested;}
 namespace PoleCasterDiagnostic134 {extern bool requested;void Observe(uintptr_t,uint32_t,bool,bool) noexcept;}
 namespace PoleDrawWitness145 {void SunCaster(uintptr_t,uint32_t,uint32_t,uintptr_t,bool)noexcept;}
 namespace PoleStaticPartition141 {extern bool requested;bool NeedsSlowAdmission224(uintptr_t,uint32_t,uint32_t) noexcept;bool Reclassify(uintptr_t,uint32_t,uint32_t,uintptr_t,bool,uint32_t*) noexcept;}
+namespace FixtureShadow244 {bool NeedsCaster373(uint32_t,uintptr_t) noexcept;}
+namespace FinalCaster374 {void Observe(uintptr_t,uint32_t,uintptr_t,uint32_t,bool,bool,bool,bool) noexcept;}
 int32_t ownWidth=800,ownHeight=600;
 namespace Liberty20 {
  extern bool dualRequested,worldRequested;
@@ -121,7 +131,8 @@ bool fusionModule213Authenticated=false;
 struct RecordedRegion { uintptr_t address;std::vector<uint8_t> bytes; };
 std::vector<RecordedRegion> records;
 #endif
-void Event(unsigned level,const char* code,const std::string& fields={}) noexcept {if(log)log->Event(level,code,fields);}
+std::atomic<bool> diagnosticMute270{false};
+void Event(unsigned level,const char* code,const std::string& fields={}) noexcept {if(!diagnosticMute270.load(std::memory_order_relaxed)&&log)log->Event(level,code,fields);}
 void Require(bool success,const char* why);
 #include "StartupConflict129Runtime.inc"
 // Private observation only: copied on the existing guarded selection thread.
@@ -475,12 +486,15 @@ bool (*receiverCull226)(uintptr_t,uint32_t) noexcept=nullptr;
 #include "FreshPageReadable.hpp"
 void Caster(SafetyHookContext& regs) {
  if(!addonActive.load(std::memory_order_acquire))return;
- // Ordinary geometry cannot be an own vehicle/occupant. With the optional
- // pole observers/override and visit counters off, every remaining check is
- // a no-op. Keep the native allow continuation without touching FP state.
+ // Unrelated geometry keeps the native allow continuation without FP work.
+ // A bound fixture must still reach its independent fresh self-exclusion,
+ // even when optional pole admission is disabled or irrelevant to this mode.
  if(regs.eax!=2&&regs.eax!=3&&!OwnHeadlightCaster::diagnosticCounters&&
+    !OwnHeadlightCaster::context.staticFixtureKey328&&
     !PoleCasterDiagnostic134::requested&&
-    (!PoleStaticPartition141::requested||(work_avoidance224::Enabled()&&!PoleStaticPartition141::NeedsSlowAdmission224(regs.esi,uint32_t(regs.eax),uint32_t(regs.edx))))){
+    (!PoleStaticPartition141::requested||(work_avoidance224::Enabled()&&!PoleStaticPartition141::NeedsSlowAdmission224(regs.esi,uint32_t(regs.eax),uint32_t(regs.edx))))&&
+    !FixtureShadow244::NeedsCaster373(OwnHeadlightCaster::context.boxLightKey216,regs.esi)){
+  if(CaptureDiagnostic44::sampleSources.load(std::memory_order_relaxed))FinalCaster374::Observe(regs.esi,uint32_t(regs.eax),regs.esp,uint32_t(regs.edx),false,false,false,true);
   regs.eip=game+0x6e374f;return;
  }
  const fusionfix::shadows::FloatingPointState fp;
@@ -488,6 +502,7 @@ void Caster(SafetyHookContext& regs) {
  const bool artificial=!*reinterpret_cast<const uint8_t*>(regs.esp+0x0b);
  bool skip=OwnHeadlightCaster::Exclude(regs.esi,regs.eax,artificial);
  if(!bVehicleNightShadows&&regs.eax==3&&(*reinterpret_cast<const uint8_t*>(regs.esi+620)&4)&&artificial)skip=true;
+ if(CaptureDiagnostic44::sampleSources.load(std::memory_order_relaxed))FinalCaster374::Observe(regs.esi,uint32_t(regs.eax),regs.esp,uint32_t(regs.edx),true,artificial,skip,false);
  PoleCasterDiagnostic134::Observe(regs.esi,regs.eax,artificial,skip);
  PoleDrawWitness145::SunCaster(regs.esi,uint32_t(regs.eax),uint32_t(regs.edx),regs.ebp,skip);
  uint32_t eligibility142{};
@@ -539,7 +554,9 @@ namespace ModelEffectObserver {
 #include "IndoorBubble212Runtime.inc"
 #include "ConsumerReachRuntime136.inc"
 #include "SceneryFade198BRuntime.inc"
+#include "HeadlightAtlas388Runtime.inc"
 namespace VehicleBoxes216 {void Lookup(SafetyHookContext&) noexcept;}
+namespace ProxyShadows278 {extern bool requested,prepared;void Capture(SafetyHookContext&) noexcept;void Lookup(SafetyHookContext&) noexcept;}
 #include "ConsumerShadow75Runtime.inc"
 #include "NativeProducerGate116Runtime.inc"
 #include "CoronaLightRuntime20.inc"
@@ -559,7 +576,15 @@ namespace VehicleBoxes216 {void Lookup(SafetyHookContext&) noexcept;}
 #include "PoleDrawWitness145Runtime.inc"
 #include "PoleDepthRepair157Runtime.inc"
 #include "FixtureShadow244Runtime.inc"
+#include "FinalCaster374Runtime.inc"
+#include "ProxyEmitter332Runtime.inc"
+#include "ProxyShadows278Runtime.inc"
+#include "HeadlightAtlas388Integration.inc"
 #include "MapContribution198CRuntime.inc"
+#include "PlayerInterior345Runtime.inc"
+#include "InteriorProducer347Runtime.inc"
+#include "NativeCachedIndoor368Runtime.inc"
+#include "NativeInteriorPriority370Runtime.inc"
 uintptr_t LightCasterOwner(uintptr_t key) noexcept {
  const auto beam=Liberty20::BeamOwner(key);
  return beam?beam:TailLight20::CasterOwner(key);
@@ -600,6 +625,19 @@ bool VisibleReceiverSource133(const rage::CLightSource& light,unsigned index,rag
  return valid; // stack0 leaves insertion anchor untouched; later witness remains.
 }
 // RECEIVER133_SOURCE_END
+// CONSUMER368_SOURCE_BEGIN
+bool VisibleConsumerSource368(const rage::CLightSource& light,unsigned index,rage::CLightSource* lights,uint32_t count,uint32_t frame) noexcept {
+ if(!lights||count>640||index>=count||uint64_t(reinterpret_cast<uintptr_t>(&light))!=
+    uint64_t(reinterpret_cast<uintptr_t>(lights))+uint64_t(index)*sizeof(rage::CLightSource))return false;
+ const auto key=uint32_t(light.mCastShadows);
+ if(!key||(light.mFlags&0x500u)||TailLight20::Contains(key)||
+    Liberty20::publishedKeys127.Contains(uint32_t(reinterpret_cast<uintptr_t>(Liberty20::keyStorage)),key))return false;
+ // Ranking stays unchanged. Only an already selected native map reaches this
+ // extra application path; it competes for no additional map or source slot.
+ return VisibleReceiverSource133(light,index,lights,count,frame)||
+  NativeCachedIndoor368::Source(light,index,lights,count,frame);
+}
+// CONSUMER368_SOURCE_END
 // Functional consumer136 permission: complete current packet, unique bank key,
 // fresh source family/sidecar, positive emission and current gameplay view.
 // No historical key or selected slot can substitute for these witnesses.
@@ -617,7 +655,7 @@ bool ConsumerReach136::Authorize(const consumer_shadow75::Packet& packet,uint32_
  rage::CLightSource light{};
  if(!Liberty20::Copy(reinterpret_cast<uintptr_t>(bank+match),&light,sizeof(light))||
     std::memcmp(&light,packet.words.data(),sizeof(packet))||
-    !VisibleReceiverSource133(bank[match],match,bank,count,frame)||
+    !VisibleConsumerSource368(bank[match],match,bank,count,frame)||
     !fusionfix::shadows::VisibleReceiverEmission133(light.mIntensity,{light.mColor.x,light.mColor.y,light.mColor.z}))return false;
  // Use the authenticated gameplay viewport, never a shadow/reflection viewport.
  const auto* viewport=PlayerShadowAllocation::SceneViewport();rage::grcViewport copiedView{};
@@ -632,7 +670,7 @@ bool ConsumerReach136::Authorize(const consumer_shadow75::Packet& packet,uint32_
     PlayerShadowAllocation::CurrentCount()==count&&PlayerShadowAllocation::SceneViewport()==viewport&&
     Liberty20::Copy(reinterpret_cast<uintptr_t>(bank+match),&finalLight,sizeof(finalLight))&&
     !std::memcmp(&finalLight,packet.words.data(),sizeof(packet))&&
-    VisibleReceiverSource133(bank[match],match,bank,count,frame);
+    VisibleConsumerSource368(bank[match],match,bank,count,frame);
 }
 void ApplyLiveReach122Boundary() noexcept {
  const ModelEffectObserver::LastErrorScope error;
@@ -712,7 +750,12 @@ void PreCacheSelection(SafetyHookContext& regs) noexcept {
  PlayerShadowAllocation::StabilizeMapOrdinals(regs);
 }
 void DisableAll() noexcept {
+ HeadlightAtlas388::DisableHooks();
+ NativeCachedIndoor368::Disable();
+ InteriorProducer347::Disable();
+ PlayerInterior345::Disable();
  ShutdownResource235::Disable();
+ ProxyShadows278::Disable();
  VehicleBoxes216::Disable();EffectAttribution199C::Disable();
  ModelReferenceQueue189::Disable();
  FusionBackend130::Close();
@@ -743,7 +786,17 @@ void AppendPreparedOptionalRanges221(std::vector<PreparedHookRange>& preparedRan
 void Install() {
  // Required native hook instruction/binding guards below replace whole-producer hash gates.
  if(original)Event(1,"OWNED_IMAGE_READ224",("data_ranges="+std::to_string(owned_image224::Configure(game,original->bytes.size(),original->sections))+" fresh_SEH_copies=1 heap_checks_unchanged=1").c_str());
- VerifyOfficial();auto image=GuardedImage();VolumetricCompat199::AuthenticateAndNormalize(image);FusionBackend130::PrepareHooks();PoleStaticPartition141::Prepare(image);PoleDepthRepair157::discoverLocal244=LocalShader244::Discover;PoleDepthRepair157::PrepareHooks();PoleDrawWitness145::PrepareHooks();
+ startup_progress274::Set(startup_progress274::Stage::BackendDiscovery);
+ VerifyOfficial();
+ startup_progress274::Set(startup_progress274::Stage::NormalizeHooks);
+ auto image=GuardedImage();
+ startup_progress274::Set(startup_progress274::Stage::Volumetric);
+ VolumetricCompat199::AuthenticateAndNormalize(image);
+ startup_progress274::Set(startup_progress274::Stage::BackendHooks);
+ FusionBackend130::PrepareHooks();
+ startup_progress274::Set(startup_progress274::Stage::PoleHooks);
+ PoleStaticPartition141::Prepare(image);PoleDepthRepair157::discoverLocal244=LocalShader244::Discover;PoleDepthRepair157::PrepareHooks();PoleDrawWitness145::PrepareHooks();
+ startup_progress274::Set(startup_progress274::Stage::LightPreparation);
  Liberty20::PrepareHooks(image);
  if(ModelLightShadow20::requested||CoronaLight20::requested)Require(ModelLightShadow20::registry.Configure(uint32_t(reinterpret_cast<uintptr_t>(ModelLightShadow20::keyStorage))),"model_shadow_key_storage_invalid");
  TailLight20::PrepareHooks(image);
@@ -764,6 +817,7 @@ void Install() {
   Event(1,"MODEL_OWNER_CLASS114_AUTHENTICATED","entity_type=1 vtable_rva=ad46a4 pool_rva=12f7d60 stride=272 existing_free_boundary=70ba07 native_emission_unchanged=1");
  }catch(const std::exception& e){TrafficSignal::ownerClass114Authenticated=false;Event(1,"MODEL_OWNER_CLASS114_REFUSED",e.what());}
  }
+ startup_progress274::Set(startup_progress274::Stage::NativeGuards);
  // Support detail contains only code-relative offsets and numeric bytes.
  // This runs once, with explicit Logging=2, never in a shadow hot path.
  if(!fusionfix::shadows::ce::ValidateMappedImage(image.data(),image.size(),game)){
@@ -792,7 +846,8 @@ void Install() {
   else {Require(image[0x525db0+i]==shadow_lookup_layout::Original[i],"lookup_guard_failed");++i;}}
  // Steam restores some low-RVA code only after launch. Resolve those game
  // globals from the verified post-init image, never encrypted disk bytes.
- bindings=std::make_unique<pe::Image>(*original);bindings->bytes=image;ResolveGame();
+ startup_progress274::Set(startup_progress274::Stage::GameBindings);
+ bindings=std::make_unique<pe::Image>(*original);bindings->bytes=image;ResolveGame();PlayerInterior345::Prepare(image);
  // ResolveGame copies only native addresses/values out of this startup image.
  // No callback retains a pointer into its bytes. Operand/Binding are used only
  // above, so retire this second full executable copy before hook preparation.
@@ -811,6 +866,7 @@ void Install() {
    !memcmp(warningCall.data()+10,warningAfter,sizeof(warningAfter)),"warning_site_guard_failed");
  }
  using namespace PlayerShadowAllocation;
+ startup_progress274::Set(startup_progress274::Stage::CoreHooks);
  Prepare(selectionHook,game+allocation::SelectionRva,Select);Prepare(collectHook,game+allocation::CollectRva,Collect);
  Prepare(finalizeHook,game+allocation::FinalizeRva,Finalize);Prepare(lampDistanceHook,game+allocation::LampDistanceRva,AdjustLampDistance);
  Prepare(compareResultHook,game+allocation::CompareResultRva,CompareNativeCandidates);Prepare(cacheResultHook,game+allocation::CacheResultRva,ProtectCacheDependencies);
@@ -822,13 +878,18 @@ void Install() {
  Prepare(caster,game+0x6e3736,Caster);Prepare(contact,game+0x63de5e,Contact);
  Prepare(camera,game+0x30c6f,Camera);Prepare(brightness,game+0x63fb77,Brightness);
  if(!nativeBackend&&layout->warningPush)Prepare(warning,ff+(layout->warningPush+10),Warning);
+ startup_progress274::Set(startup_progress274::Stage::ModelHooks);
  ModelEffectObserver::PrepareHooks();
  CoronaLight20::PrepareHooks();
+ startup_progress274::Set(startup_progress274::Stage::GeometryHooks);
  WorldGeometry20::PrepareHooks();ReceiverCull226::Prepare();LateDrawCull228::PrepareHooks();
+ startup_progress274::Set(startup_progress274::Stage::ShutdownHooks);
  ModelReferenceQueue189::PrepareHooks();ShutdownResource235::PrepareHooks();
- NativeProjection66::PrepareHooks();ArcadePlacement197::Prepare();
+ startup_progress274::Set(startup_progress274::Stage::ProjectionHooks);
+ NativeProjection66::PrepareHooks();ArcadePlacement197::Prepare();NativeCachedIndoor368::Prepare(image);NativeInteriorPriority370::Prepare(image);
  EffectAttribution199C::PrepareHooks();
- ConsumerShadow75::PrepareHooks();SceneryFade198B::PrepareHooks(ConsumerShadow75::prepared);NativeProducerGate116::PrepareHooks();VehicleBoxes216::PrepareHooks();
+ startup_progress274::Set(startup_progress274::Stage::ConsumerHooks);
+ ConsumerShadow75::PrepareHooks();SceneryFade198B::PrepareHooks(ConsumerShadow75::prepared);NativeProducerGate116::PrepareHooks();HeadlightAtlas388Integration::Wire();ProxyShadows278::PrepareHooks();VehicleBoxes216::PrepareHooks(image);HeadlightAtlas388Integration::Prepare();
  if(ownerAuditEnabled){
   // Entire wrapper and candidate producer bodies must remain the exact mapped executable.
   const std::pair<uint32_t,size_t> ranges[]={{0x6bcc50,0x7f},{0x640790,0x1e20},{0x644b36,0x35},{0x640620,0x167}};
@@ -840,6 +901,7 @@ void Install() {
   Prepare(ownerProbe,game+0x6bcc50,ObserveOwner);
   Require(bool(ownerProbe.enable()),"siren_probe_enable_failed");
  }
+ startup_progress274::Set(startup_progress274::Stage::HookLayout);
  const std::array inlinePlan{&ModelReferenceQueue189::drainHook,&ModelReferenceQueue189::hook,&nativeSubmit,&playerSubmit,&npcSubmit,&shsub_925DB0,&shsub_D77A00,&selectionHook,&FusionBackend130::settingHook,&FusionBackend130::admissionHook,&PoleDrawWitness145::consumerHook};
  const std::array midPlan{&caster,&contact,&camera,&brightness,&warning,&collectHook,&finalizeHook,&lampDistanceHook,&compareResultHook,&cacheResultHook,&stableOrdinalsHook,&PoleDrawWitness145::objectHook,&PoleDrawWitness145::constructorHook,&PoleDrawWitness145::childHook,&PoleDepthRepair157::dispatchHook,&PoleDepthRepair157::geometryHook251};
  unsigned requiredHooks=0;
@@ -854,13 +916,17 @@ void Install() {
      &WorldGeometry20::collection,&WorldGeometry20::draw,&WorldGeometry20::mask,
      &LateDrawCull228::hooks[0],&LateDrawCull228::hooks[1],&LateDrawCull228::hooks[2],
      &ConsumerShadow75::lookupHook,&ConsumerShadow75::gateHook,&ConsumerShadow75::dispatchHook,
-     &ShutdownResource235::hook,&NativeProducerGate116::planeHook,&NativeProducerGate116::sphereHook,&EffectAttribution199C::insertionHook,&SceneryFade198B::binderHook,&VehicleBoxes216::handover})
+     &ShutdownResource235::hook,&NativeProducerGate116::planeHook,&NativeProducerGate116::sphereHook,&EffectAttribution199C::insertionHook,&SceneryFade198B::binderHook,&VehicleBoxes216::handover,&VehicleBoxes216::mapCopy317,&VehicleBoxes216::commandProducer317,&VehicleBoxes216::untrackedCommandProducer317,&VehicleBoxes216::atlasThunk317,&VehicleBoxes216::atlasCommit317,&VehicleBoxes216::atlasCreate317,&VehicleBoxes216::tempCreate317,&VehicleBoxes216::resourcesRelease317,&VehicleBoxes216::resourceReset317})
   if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
+ if(ProxyShadows278::postPrepared372&&ProxyShadows278::postDraw)preparedRanges.push_back({ProxyShadows278::postDraw.target_address(),ProxyShadows278::postDraw.original_bytes().size()});
+ if(HeadlightAtlas388::selector)preparedRanges.push_back({HeadlightAtlas388::selector.target_address(),HeadlightAtlas388::selector.original_bytes().size()});
  Require(DisjointPreparedHooks(preparedRanges),"prepared_hook_ranges_overlap");
+ startup_progress274::Set(startup_progress274::Stage::DiagnosticHooks);
  GpuProfiling39::PrepareHooks(preparedRanges);
  FrameTime151::PrepareHooks(preparedRanges,GpuProfiling39::prepared);FrameBoundary154::Prepare();
  for(const auto* hook:inlinePlan)if(*hook)++requiredHooks;
  for(const auto* hook:midPlan)if(*hook)++requiredHooks;
+ startup_progress274::Set(startup_progress274::Stage::EnableCore);
  ActivationGate gate(requiredHooks);
  for(auto* hook:inlinePlan)if(*hook)Require(gate.HookEnabled(bool(hook->enable())),"inline_enable_failed");
  for(auto* hook:midPlan)if(*hook)Require(gate.HookEnabled(bool(hook->enable())),"mid_enable_failed");
@@ -872,8 +938,9 @@ void Install() {
  bCloseHeadlightRelevance=true;bTrafficSelfShadowFix=true;
  OwnHeadlightCaster::enabled.store(true,std::memory_order_release);NearbyVehicleLighting36::enabled.store(true,std::memory_order_release);ready.store(true,std::memory_order_release);
  addonActive.store(true,std::memory_order_release);Event(1,"ACTIVE",std::string("build=")+CandidateBuild32+" game=1.2.0.59 backend="+(nativeBackend?"native":layout->version)+" required_hooks="+std::to_string(requiredHooks)+" shared_pre_cache=1");
+ startup_progress274::Set(startup_progress274::Stage::EnableLighting);
  TrafficInstall();
- Liberty20::EnableHooks();TailLight20::EnableHooks(bool(Liberty20::freeObserver));ModelEffectObserver::EnableHooks();WorldGeometry20::EnableHooks();LateDrawCull228::Enable();
+ Liberty20::EnableHooks();TailLight20::EnableHooks(bool(Liberty20::freeObserver));ModelEffectObserver::EnableHooks();InteriorProducer347::Enable();WorldGeometry20::EnableHooks();LateDrawCull228::Enable();
  OwnHeadlightCaster::additionalCasterOwner=LightCasterOwner;
  ModelLightShadow20::active=(ModelLightShadow20::requested||CoronaLight20::requested)&&ModelEffectObserver::enabled.load()&&bool(Liberty20::freeObserver);
  TrafficSignal::ownerClass109Active=TrafficSignal::ownerClass109Authenticated&&ModelLightShadow20::active.load();
@@ -881,13 +948,16 @@ void Install() {
  CoronaLight20::EnableHooks();
  WireModelProjection69();
  NativeProjection66::Enable();
+ NativeCachedIndoor368::Enable();
  EffectAttribution199C::Enable();
- ConsumerShadow75::Enable();SceneryFade198B::Enable(ConsumerShadow75::active.load(std::memory_order_acquire));NativeProducerGate116::Enable();VehicleBoxes216::Enable();ShutdownResource235::Enable();FixtureShadow244::Enable();
+ ConsumerShadow75::Enable();SceneryFade198B::Enable(ConsumerShadow75::active.load(std::memory_order_acquire));NativeProducerGate116::Enable();VehicleBoxes216::Enable();ShutdownResource235::Enable();fixture_trace326::reader327.store(Liberty20::CopyLocal,std::memory_order_release);fixture_trace326::game327.store(game,std::memory_order_release);fixture_trace326::frame327.store(reinterpret_cast<uintptr_t>(CShadows::pFrameCounter),std::memory_order_release);fixture_trace326::deferred327.store(game+OwnHeadlightCaster::guard::DeferredFlagRva,std::memory_order_release);fixture_trace326::lease.store(&CaptureDiagnostic44::sampleSources,std::memory_order_release);FixtureShadow244::Enable();ProxyShadows278::Enable();HeadlightAtlas388Integration::Enable();
  preset117::refreshApplied119Hook=RefreshApplied119State;
+ startup_progress274::Set(startup_progress274::Stage::NightSettings);
  NativeNightPrerequisite128::Prepare();
  Event(1,"NIGHT_STATE236_ROUTE",NativeNightPrerequisite128::route.authenticated?"setting_hook=connected version_allowlist=0":"setting_getter_hook_unavailable lighting_stays_active=1 version_allowlist=0");
  RefreshApplied119State();
  preset117::backendOwner233Hook=[]() noexcept {return pe::ModuleAt(ff);};
+ startup_progress274::Set(startup_progress274::Stage::GraphicsMenu);
  preset117::EngineActivated117(game,original->bytes.data(),original->bytes.size());
  PlayerShadowAllocation::bulkModelSources48=(!preset117::startup.present||ModelLightShadow20::requested||CoronaLight20::requested)?ModelLightShadow20::ValidateQueued:nullptr;
  PlayerShadowAllocation::validateModelSource48=(!preset117::startup.present||ModelLightShadow20::requested||CoronaLight20::requested)?ModelLightShadow20::ValidateOne48:nullptr;
@@ -903,6 +973,7 @@ void Install() {
  PlayerShadowAllocation::liveReachBoundary122=preset117::startup.present?ApplyLiveReach122Boundary:nullptr;
  contained_read236::enabled.store(contained_read236::requested,std::memory_order_release);
  Event(1,"CONTAINED_READS236",contained_read236::requested?"active=1 fresh_owner_checks=1 raw_dereference_preflight_unchanged=1 copied_data_cached=0":"active=0 legacy_preflight=1");
+ startup_progress274::Set(startup_progress274::Stage::Active);
 }
 void PublishContainedReads236() {
  static uint32_t priorAccess{},priorGuard{},priorRestore{},lastTick{};
@@ -1043,7 +1114,7 @@ void OnFrame(SafetyHookContext&) noexcept {
   }
   ModelReferenceQueue189::Publish();PublishSelectionHelpers48();PoleDepthRepair157::Publish();FrameBoundary154::Publish();FrameTime151::Publish();GpuProfiling39::Publish();PublishRuntimeControls38();PublishCpuProfile29();PublishMemoryReads46();Liberty20::Publish();TailLight20::Publish();ModelEffectObserver::Publish();ModelLightShadow20::Publish();WorldGeometry20::Publish();CoronaLight20::Publish();NativeProjection66::Publish();ArcadePlacement197::Publish();PublishVisibleReceiver133();ConsumerShadow75::Publish();NativeProducerGate116::Publish();
   PublishShadowTransitions69();
-  ReceiverCull226::Publish();VehicleBoxes216::Publish();PublishContainedReads236();NearbyVehicleLighting36::Update(); if(policeTestEnabled){UpdateProof();} TrafficPoll(); if(diagnosticsEnabled){PublishNine(); MeasureProofCadence(); PublishChurn(); PublishPolicePackets(); PublishProofTransition(); PublishLightAudit(); PublishOwnerAudit();PublishCombinedStatus();}
+  ReceiverCull226::Publish();VehicleBoxes216::Publish();ProxyShadows278::Publish();PublishContainedReads236();NearbyVehicleLighting36::Update(); if(policeTestEnabled){UpdateProof();} TrafficPoll(); if(diagnosticsEnabled){PublishNine(); MeasureProofCadence(); PublishChurn(); PublishPolicePackets(); PublishProofTransition(); PublishLightAudit(); PublishOwnerAudit();PublishCombinedStatus();}
   static uint64_t last{};const auto now=GetTickCount64();if(hotCountersEnabled&&now-last>=5000){last=now;Event(2,"COUNTERS","passes="+std::to_string(PlayerShadowAllocation::appliedPasses.load())+" caster="+std::to_string(OwnHeadlightCaster::casterVisits.load())+" own="+std::to_string(OwnHeadlightCaster::ownPasses.load())+" deferred="+std::to_string(OwnHeadlightCaster::deferredPasses.load())+" proofRequested="+std::to_string(proofRequested.load())+" proofRetired="+std::to_string(proofRetired.load())+" proofPromoted="+std::to_string(proofPromoted.load())+" proofSelected="+std::to_string(proofSelected.load())+" proofRenderCalls="+std::to_string(proofRenderCalls.load())+" policeMode="+std::to_string(policePolicy.load())+" policeOverrides="+std::to_string(policeOverrides.load())+" vacancy="+std::to_string(vacancyRequested.load())+" vacancySuppressed="+std::to_string(vacancySuppressed.load())+" packetDropped="+std::to_string(policeDropped.load())+" graceComparisons="+std::to_string(proofGraceComparisons.load())+" proofFrames="+std::to_string(proofFrames.load())+" maxSlots="+std::to_string(proofMaxSlots.load())+" collected="+std::to_string(PlayerShadowAllocation::labCollected.load())+" observed="+std::to_string(PlayerShadowAllocation::labObserved.load())+" nativeChosen="+std::to_string(PlayerShadowAllocation::labNativeChosen.load())+" finalChosen="+std::to_string(PlayerShadowAllocation::labFinalChosen.load())+" cmp0="+std::to_string(PlayerShadowAllocation::labComparisons[0].load())+" cmp1="+std::to_string(PlayerShadowAllocation::labComparisons[1].load())+" cmp2="+std::to_string(PlayerShadowAllocation::labComparisons[2].load())+" result0="+std::to_string(PlayerShadowAllocation::labResults[0].load())+" result1="+std::to_string(PlayerShadowAllocation::labResults[1].load())+" result2="+std::to_string(PlayerShadowAllocation::labResults[2].load())+" claimLoss="+std::to_string(PlayerShadowAllocation::labClaimLoss.load())+" ownLoss="+std::to_string(PlayerShadowAllocation::labOwnLoss.load())+" warningHidden="+std::to_string(warningHidden.load()));}return;
  }
  if(attempted.exchange(true))return;
@@ -1075,11 +1146,13 @@ void PrepareNativeBaseModelStore(const std::filesystem::path& ini) {
 }
 DWORD StartShadow117(const std::filesystem::path& ini) {
  try {
+ startup_progress274::Set(startup_progress274::Stage::Configuration);
   const auto mode=GetPrivateProfileIntW(L"SUPPORT",L"Logging",0,ini.c_str());
   shadow_cpu29::Configure(mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"CpuProfiling",1,ini.c_str())==1);
   memory_read46::Configure(mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"MemoryProfiling",0,ini.c_str())==1);
   traffic_signal::fresh_page::Configure(GetPrivateProfileIntW(L"SUPPORT",L"WorkingSetValidation",1,ini.c_str())==0);
   ReceiverCull226::requested242=GetPrivateProfileIntW(L"SUPPORT",L"ReceiverCasterCulling",0,ini.c_str())==1;
+  ReceiverCull226::startupTight271=GetPrivateProfileIntW(L"SUPPORT",L"ReceiverCasterTightHull",0,ini.c_str())==1;
   contained_read236::requested=GetPrivateProfileIntW(L"SUPPORT",L"ContainedReads236",1,ini.c_str())==1;
   const auto regionReusePath232=pe::ModulePath(nullptr);
   const bool regionReuseLocal232=
@@ -1088,11 +1161,14 @@ DWORD StartShadow117(const std::filesystem::path& ini) {
   immediate_region33::borrowWorkingSet231.store(mode!=0&&regionReuseLocal232,std::memory_order_release);
   ModelLightShadow20::ConfigureQueuedScratch59(ini.c_str());
   publicSettings93=liberty_settings93::ReadPublic(ini.c_str());
+ startup_progress274::Set(startup_progress274::Stage::Logging);
   log=std::make_unique<SupportLog>(pe::ModulePath(self).replace_extension(L".log"),mode,GetPrivateProfileIntW(L"SUPPORT",L"MaxLogKiB",256,ini.c_str()));
+ startup_progress274::Set(startup_progress274::Stage::Configuration);
   preset117::menuEvent233Hook=[](const char* code,const char* fields) noexcept {Event(1,code,fields);};
   FrameTime151::requested=mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"FrameTimeProfiling151",0,ini.c_str())==1;
   FrameBoundary154::requested=GetPrivateProfileIntW(L"SUPPORT",L"FrameBoundaryProfiling154",0,ini.c_str())==1;
   GpuProfiling39::requested=mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"GpuProfiling",0,ini.c_str())==1;
+  GpuProfiling39::targetStages270=GpuProfiling39::requested&&GetPrivateProfileIntW(L"SUPPORT",L"GpuRenderTargets270",0,ini.c_str())==1;
   GpuProfiling39::shadowStages=GpuProfiling39::requested&&GetPrivateProfileIntW(L"SUPPORT",L"GpuShadowStages",0,ini.c_str())==1;
   Event(1,"START",std::string("build=")+CandidateBuild32);
   Event(1,"REGION_REUSE231",immediate_region33::borrowWorkingSet231.load()?"enabled=1 local_test=1 current_callback_native_permissions=1 fresh_bytes=1 owner_checks_unchanged=1":"enabled=0");
@@ -1148,6 +1224,8 @@ DWORD StartShadow117(const std::filesystem::path& ini) {
   for(unsigned i=0;i<nearbyKeys.size();++i)Require(TrafficSignal::registry.IndexOfKey(NearbyKey(i))==UINT32_MAX,"traffic_emergency_reserved_key_collision");
   FixtureShadow244::requested=GetPrivateProfileIntW(L"SUPPORT",L"FixtureSelfOcclusion",1,ini.c_str())==1;
   ModelEffectObserver::FixtureLight244::requested=GetPrivateProfileIntW(L"SUPPORT",L"FixtureLightCorrections",1,ini.c_str())==1;
+  InteriorProducer347::requested=GetPrivateProfileIntW(L"SUPPORT",L"InteriorProducerContinuity347",0,ini.c_str())==1;
+  PlayerInterior345::requested=InteriorProducer347::requested||GetPrivateProfileIntW(L"SUPPORT",L"PlayerInteriorWitness345",0,ini.c_str())==1;
   PoleCasterDiagnostic134::requested=mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"PoleCasterDiagnostic134",0,ini.c_str())==1;
   PoleDepthRepair157::requested=GetPrivateProfileIntW(L"SUPPORT",L"PoleDepthRepair197C",0,ini.c_str())==1;
   PoleStaticPartition141::requested=GetPrivateProfileIntW(L"SUPPORT",L"PoleStaticAdmission197C",0,ini.c_str())==1;
@@ -1191,12 +1269,24 @@ DWORD StartShadow117(const std::filesystem::path& ini) {
    if(!p.model&&!p.corona){ConsumerReach136::requested=false;ConsumerShadow75::requested=false;NativeProducerGate116::requested=false;}
    Event(1,"SETTINGS117","schema=3 single_shared_manager=1 restart_required=1 migrated="+std::to_string(preset117::startup.migrated)+" invalid_values="+std::to_string(preset117::startup.invalid));
   }
+  // Preserve native emitter ownership even when expanded model lights are off.
+  // This observes existing keyed submissions; it enables no additional lights.
+  ModelEffectObserver::nativeFixtures299=ownExtra&&FixtureShadow244::requested;
+  ModelEffectObserver::requested=ModelEffectObserver::requested||ModelEffectObserver::nativeFixtures299;
   PlayerShadowAllocation::additionalFeatures=PlayerShadowAllocation::additionalFeatures||TrafficSignal::requested||nearbyPoliceEnabled;
   VehicleBoxes216::requested=ownExtra&&GetPrivateProfileIntW(L"VEHICLE_BOX_SHADOWS",L"Enabled",0,ini.c_str())==1;
+  NativeCachedIndoor368::requested=ownExtra&&IndoorBubble212::requested&&ConsumerReach136::requested&&
+   NativeProjection66::requested&&ModelEffectObserver::requested;
+  NativeInteriorPriority370::requested=ownExtra;
+  PlayerInterior345::requested=PlayerInterior345::requested||NativeCachedIndoor368::requested||NativeInteriorPriority370::requested;
   VehicleBoxes216::settings.perLight=std::clamp<unsigned>(GetPrivateProfileIntW(L"VEHICLE_BOX_SHADOWS",L"CarsPerLight",3,ini.c_str()),1,3);
   VehicleBoxes216::settings.perCar=std::clamp<unsigned>(GetPrivateProfileIntW(L"VEHICLE_BOX_SHADOWS",L"LightsPerCar",2,ini.c_str()),1,2);
   VehicleBoxes216::settings.maxDistance=float(std::clamp<unsigned>(GetPrivateProfileIntW(L"VEHICLE_BOX_SHADOWS",L"MaxDistanceMetres",60,ini.c_str()),5,100));
   if(VehicleBoxes216::requested)ConsumerShadow75::requested=true;
+  ProxyShadows278::requested=ownExtra&&ModelLightShadow20::requested&&GetPrivateProfileIntW(L"PROXY_SHADOWS",L"Enabled",1,ini.c_str())==1;
+  if(ProxyShadows278::requested)ConsumerShadow75::requested=true;
+  HeadlightAtlas388::requested=ownExtra&&Liberty20::dualRequested;
+  if(HeadlightAtlas388::requested)ConsumerShadow75::requested=true;
 
   Event(1,"FEATURES",std::string("traffic=")+std::to_string(TrafficSignal::requested)+" nearby_emergency="+std::to_string(nearbyPoliceEnabled)+" diagnostic_counters="+std::to_string(hotCountersEnabled)+" owner_telemetry="+std::to_string(ownerTelemetryEnabled)+" quality_unchanged=1 native_slots=7 no_time_expiry=1");
   auditEnabled=!preset117::startup.present && mode==2 && GetPrivateProfileIntW(L"LAB",L"ObserveLights",0,ini.c_str())==1;
@@ -1214,18 +1304,30 @@ DWORD StartShadow117(const std::filesystem::path& ini) {
    FusionFixSettings.headlightReach=int(publicSettings93.state.headlightReachSteps);
   }
   if(preset117::startup.present){FusionFixSettings.lampReach=int(preset117::startup.state.lampReachSteps);FusionFixSettings.headlightReach=int(preset117::startup.state.headlightReachSteps);}
-  game=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));const auto raw=pe::Read(pe::ModulePath(nullptr));original=std::make_unique<pe::Image>(raw,game);
+  startup_progress274::Set(startup_progress274::Stage::ImageRead);
+  game=reinterpret_cast<uintptr_t>(GetModuleHandleW(nullptr));const auto raw=pe::Read(pe::ModulePath(nullptr));
+  startup_progress274::Set(startup_progress274::Stage::ImageParse);
+  original=std::make_unique<pe::Image>(raw,game);
   PlayerShadowAllocation::parallelMasterEnabled61=true;
   PlayerShadowAllocation::StartParallel61(); // initialization worker after master gate; no startup/join inside render hooks
   if(!preset117::startup.present||preset117::Enabled(preset117::startup.state,preset117::Feature::WorldLighting))PrepareNativeBaseModelStore(ini);
+ startup_progress274::Set(startup_progress274::Stage::FrameBoundary);
   const auto call=original->Find("E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? B9 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? E8 ? ? ? ? B9");loop=game+call;
+ startup_progress274::Set(startup_progress274::Stage::PauseBindings);
   const auto pause=original->Pause();pauseUser=reinterpret_cast<uint8_t*>(U32(original->bytes.data()+pause+2));pauseScript=reinterpret_cast<uint8_t*>(U32(original->bytes.data()+pause+8));
-  for(unsigned attempt=0;attempt<2400;++attempt){const auto bytes=ReadMemory(loop+5,16);if(!memcmp(bytes.data(),original->bytes.data()+call+5,16)){boundary=safetyhook::create_mid(loop+5,OnFrame);Require(bool(boundary),"boundary_hook_failed");Event(1,"WAITING","post_FusionFix_unpaused_frame");return 0;}Sleep(50);}
+ startup_progress274::Set(startup_progress274::Stage::WaitUnpack);
+  for(unsigned attempt=0;attempt<2400;++attempt){const auto bytes=ReadMemory(loop+5,16);if(!memcmp(bytes.data(),original->bytes.data()+call+5,16)){
+   boundary=safetyhook::create_mid(loop+5,OnFrame);Require(bool(boundary),"boundary_hook_failed");Event(1,"WAITING","post_FusionFix_unpaused_frame");
+   // Frontend Graphics must not depend on Install(), which intentionally waits
+   // for an unpaused gameplay frame. UI refusal leaves the armed engine intact.
+   (void)preset117::FrontendOnly117(self);return 0;
+  }Sleep(50);}
   throw std::runtime_error("unpacked_boundary_timeout");
  }catch(const std::exception& e){failed=true;Event(1,"DISABLED",e.what());StartupFailure129(e.what());}return 0;
 }
 DWORD WINAPI Start(void*) {
  try {
+ startup_progress274::Set(startup_progress274::Stage::Routing);
   const auto ini=pe::ModulePath(self).replace_extension(L".ini");
   preset117::module=self;preset117::startup=preset117::ReadStartup124(ini.c_str());
   auto effective=preset117::startup.state;
@@ -1240,6 +1342,11 @@ DWORD WINAPI Start(void*) {
  }catch(const std::exception& e){failed=true;OutputDebugStringA(e.what());StartupFailure129(e.what());return 1;}
 }
 
+}
+extern "C" __declspec(dllexport) BOOL LibertyEndGpuCapture270(){
+ if(!standalone::GpuProfiling39::targetStages270||!addonActive.load()||GetCurrentThreadId()!=PlayerShadowAllocation::ownerThread.load())return FALSE;
+ standalone::GpuProfiling39::enabled=false;standalone::GpuProfiling39::stopRequested=true;
+ standalone::diagnosticMute270=true;return TRUE;
 }
 extern "C" __declspec(dllexport) void InitializeASI(){static std::once_flag once;std::call_once(once,[]{if(auto h=CreateThread(nullptr,0,standalone::Start,nullptr,0,nullptr))CloseHandle(h);});}
 BOOL WINAPI DllMain(HMODULE h,DWORD reason,void*){if(reason==DLL_PROCESS_ATTACH){standalone::self=h;DisableThreadLibraryCalls(h);}return TRUE;}

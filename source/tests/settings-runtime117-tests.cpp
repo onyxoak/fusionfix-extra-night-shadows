@@ -1,5 +1,6 @@
 #define NOMINMAX
 #include "SettingsRuntime117.hpp"
+#include "StartupProgress274.hpp"
 #include <cassert>
 #include <iostream>
 #include <new>
@@ -13,7 +14,8 @@ namespace TailLight20 {bool requested{};std::atomic<bool> active{};void Validate
 namespace ModelLightShadow20 {bool requested{};std::atomic<bool> active{};void ValidateQueued(rage::CLightSource*,uint32_t){++modelCalls;}}
 namespace CoronaLight20 {bool requested{};}
 namespace NativeProducerGate116 {bool requested=true;}
-namespace ModelEffectObserver {bool requested{};struct LastErrorScope {DWORD saved=GetLastError();~LastErrorScope(){SetLastError(saved);}};}
+namespace FixtureShadow244 {bool requested=true;}
+namespace ModelEffectObserver {bool requested{},nativeFixtures299{};struct LastErrorScope {DWORD saved=GetLastError();~LastErrorScope(){SetLastError(saved);}};}
 unsigned backendCopies119{};HMODULE observedModule119{};
 namespace Liberty20 {
  bool dualRequested{},worldRequested{};std::atomic<bool> dualActive{};
@@ -47,19 +49,33 @@ HMODULE FixtureModule119(LPCWSTR){SetLastError(1193);return observedModule119;}
 #define GetModuleHandleW FixtureModule119
 #include <settings-runtime117-extracted.inc>
 #undef GetModuleHandleW
-void Reset(){preset117::runtimeLease.~StartupLease();new(&preset117::runtimeLease)preset117::StartupLease;shadowStarts=preset117::frontendCalls=0;failed=false;trafficCalls=tailCalls=modelCalls=worldCalls=projectionCalls=0;ownExtra=ownHeadlight=ownVehicle=false;ConsumerShadow75::requested=true;}
+void Reset(){preset117::runtimeLease.~StartupLease();new(&preset117::runtimeLease)preset117::StartupLease;shadowStarts=preset117::frontendCalls=0;failed=false;trafficCalls=tailCalls=modelCalls=worldCalls=projectionCalls=0;ownExtra=ownHeadlight=ownVehicle=false;ConsumerShadow75::requested=true;ModelEffectObserver::requested=ModelEffectObserver::nativeFixtures299=false;FixtureShadow244::requested=true;}
 int main(){
  using namespace preset117;wchar_t tmp[32768]{};assert(GetTempPathW(32768,tmp));pe::path=std::filesystem::path(tmp)/(L"ls-runtime117-"+std::to_wstring(GetCurrentProcessId())+L".ini");assert(!std::filesystem::exists(pe::path));
  for(auto p:{Preset::Low,Preset::Medium,Preset::High}){
   Reset();auto s=*Defaults(p);s.enabled=false;assert(Save(pe::path,s));assert(Start(nullptr)==17&&frontendCalls==1&&shadowStarts==0&&!runtimeLease.Active());
+  assert(startup_progress274::current.load()==startup_progress274::Stage::Routing);
   s.enabled=true;assert(Save(pe::path,s));assert(Start(nullptr)==19&&frontendCalls==1&&shadowStarts==1&&runtimeLease.Active());assert(Start(nullptr)==1&&shadowStarts==1);
   NativeProducerGate116::requested=true;
   ApplySettings117();assert(ownExtra&&ownHeadlight&&ownVehicle);
   assert(NativeProducerGate116::requested==(p==Preset::High));
+  // Base native sources still need emitting-fixture ownership in lower tiers;
+  // observation must not enable any of the expanded lighting families.
+  assert(ModelEffectObserver::requested&&ModelEffectObserver::nativeFixtures299);
+  if(p!=Preset::High)assert(!ModelLightShadow20::requested&&!CoronaLight20::requested&&
+   !NativeProjection66::requested&&!NativeProjection66::replacementRequested&&
+   !Liberty20::dualRequested&&!Liberty20::worldRequested&&!TailLight20::requested&&!WorldGeometry20::requested);
   PrepareLightSources(reinterpret_cast<rage::CLightSource*>(uintptr_t(1)),640);
   if(p==Preset::Low)assert(!trafficCalls&&!tailCalls&&!modelCalls&&!worldCalls&&!projectionCalls&&!PlayerShadowAllocation::additionalFeatures);
   if(p==Preset::Medium)assert(trafficCalls==1&&!tailCalls&&!modelCalls&&!worldCalls&&!projectionCalls&&policeTestEnabled&&PlayerShadowAllocation::additionalFeatures);
   if(p==Preset::High)assert(trafficCalls==1&&tailCalls==1&&modelCalls==1&&worldCalls==1&&projectionCalls==1&&Liberty20::dualRequested&&WorldGeometry20::requested);
+  FixtureShadow244::requested=false;ApplySettings117();
+  assert(!ModelEffectObserver::nativeFixtures299&&ModelEffectObserver::requested==(p==Preset::High));
+  FixtureShadow244::requested=true;ApplySettings117();
+  assert(ModelEffectObserver::nativeFixtures299&&ModelEffectObserver::requested);
+  startup.state.enabled=false;ApplySettings117();
+  assert(!ownExtra&&!ownHeadlight&&!ownVehicle&&!ModelEffectObserver::nativeFixtures299&&!ModelEffectObserver::requested&&
+   !ModelLightShadow20::requested&&!CoronaLight20::requested&&!NativeProjection66::requested&&!PlayerShadowAllocation::additionalFeatures);
  }
  // Schema3 authority is owned; neither existingFF value is written. Legacy
  // and absent settings bind exactly to the existing backend effective gates.

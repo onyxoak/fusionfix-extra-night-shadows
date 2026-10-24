@@ -2,6 +2,7 @@
 #include <windows.h>
 #include <cstdint>
 #include <psapi.h>
+#include "core/CallbackFloatingPoint278.hpp"
 #include <intrin.h>
 #pragma comment(lib,"psapi.lib")
 
@@ -36,9 +37,9 @@ struct PacketPermission203 {bool allowed{};unsigned queries{},workingSetQueries{
 using WorkingSetQuery203=BOOL(WINAPI*)(HANDLE,PVOID,DWORD);
 using PageSizeQuery203=DWORD(*)() noexcept;
 struct PacketPreserve203 {
- alignas(16) unsigned char state[512];DWORD error;
- PacketPreserve203() noexcept {_fxsave(state);error=GetLastError();}
- ~PacketPreserve203() noexcept {SetLastError(error);_fxrstor(state);}
+ fusionfix::shadows::CallbackFloatingPoint278 state;DWORD error;
+ PacketPreserve203() noexcept {error=GetLastError();}
+ ~PacketPreserve203() noexcept {SetLastError(error);}
 };
 inline DWORD PacketPageSize203() noexcept {
  static const DWORD value=[]{SYSTEM_INFO info{};GetSystemInfo(&info);return info.dwPageSize;}();return value;

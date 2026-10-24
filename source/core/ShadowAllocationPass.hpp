@@ -23,6 +23,9 @@ namespace fusionfix::shadows::budget
         void Begin(Frame frame, const void* list, std::uint32_t count, bool nativeIdentityIsolation = false) noexcept
         {
             active_ = true;
+            committedGeneration320_ = 0;
+            if (!++invocationGeneration320_) ++invocationGeneration320_;
+            inputFrame320_ = frame.serial;
             nativeIdentityIsolation_ = nativeIdentityIsolation;
             const auto address = reinterpret_cast<std::uintptr_t>(list);
             failed_ = !list || count > 4096 ||
@@ -38,6 +41,7 @@ namespace fusionfix::shadows::budget
 
         void Cancel() noexcept
         {
+            committedGeneration320_ = 0;
             active_ = false;
             failed_ = true;
             policy_.Reset();
@@ -47,6 +51,7 @@ namespace fusionfix::shadows::budget
         // output boundary. Retain history, but never reuse this pass's inputs.
         void EndInvocation() noexcept
         {
+            committedGeneration320_ = 0;
             if (failed_) policy_.Reset();
             active_ = false;
         }
@@ -157,11 +162,21 @@ namespace fusionfix::shadows::budget
             if (outputCount != selected.count) return Abort();
             std::memcpy(sevenIndices, output.data(), sizeof(output));
             publishedSelection_ = selected;
+            committedGeneration320_ = invocationGeneration320_;
             if (nativeSelectionOnly) policy_.Reset();
             active_ = false;
             return true;
         }
 
+        // Post-commit consumers need a completed transaction, not collection's
+        // Active(). The receipt lives only until this invocation ends/cancels or
+        // another Begin replaces its exact frame/list/count input identity.
+        std::uint64_t CommittedSelectionFor320(const void* list,std::uint32_t count,
+                                             std::uint64_t frameSerial) const noexcept {
+            return !active_ && !failed_ && committedGeneration320_ == invocationGeneration320_ &&
+                frameSerial == inputFrame320_ && list == list_ && count == listCount_
+                ? committedGeneration320_ : 0;
+        }
         const PlayerShadowBudget::Selection& LastSelection() const noexcept { return publishedSelection_; }
         bool WasObserved(std::uint64_t key,std::uint64_t generation) const noexcept {
             for(std::size_t i=0;i<count_;++i)
@@ -208,6 +223,7 @@ namespace fusionfix::shadows::budget
         std::size_t count_{};
         const void* list_{};
         std::uint32_t listCount_{};
+        std::uint64_t invocationGeneration320_{},committedGeneration320_{},inputFrame320_{};
         bool active_{};
         bool nativeIdentityIsolation_{};
         bool failed_{};

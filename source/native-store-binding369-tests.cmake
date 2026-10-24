@@ -1,0 +1,5 @@
+add_executable(native-store-binding369-tests tests/native-store-binding369-tests.cpp)
+target_include_directories(native-store-binding369-tests PRIVATE . tests)
+target_compile_options(native-store-binding369-tests PRIVATE /UNDEBUG /W4 /WX)
+target_link_libraries(native-store-binding369-tests PRIVATE bcrypt)
+add_test(NAME native-store-binding369 COMMAND native-store-binding369-tests "${COMPAT199_GAME}")

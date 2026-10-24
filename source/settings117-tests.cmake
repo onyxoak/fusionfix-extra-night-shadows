@@ -13,6 +13,12 @@ add_executable(native-graphics-runtime117-tests tests/native-graphics-runtime117
 target_include_directories(native-graphics-runtime117-tests BEFORE PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" .)
 target_compile_options(native-graphics-runtime117-tests PRIVATE /UNDEBUG /W4 /WX)
 add_test(NAME native-graphics-runtime117 COMMAND native-graphics-runtime117-tests)
+add_executable(menu-bootstrap300-tests tests/menu-bootstrap300-tests.cpp "${CMAKE_CURRENT_BINARY_DIR}/native-graphics-runtime117-extracted.inc")
+target_include_directories(menu-bootstrap300-tests BEFORE PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" .)
+target_compile_options(menu-bootstrap300-tests PRIVATE /UNDEBUG /W4 /WX)
+foreach(mode IN ITEMS chained native changed throw)
+ add_test(NAME menu-bootstrap300-${mode} COMMAND menu-bootstrap300-tests ${mode})
+endforeach()
 add_custom_command(OUTPUT "${CMAKE_CURRENT_BINARY_DIR}/settings-runtime117-extracted.inc"
  COMMAND "${SETTINGS117_PYTHON}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/Extract-SettingsRuntime117.py" "${CMAKE_CURRENT_SOURCE_DIR}/standalone-runtime.cpp" "${CMAKE_CURRENT_BINARY_DIR}/settings-runtime117-extracted.inc"
  DEPENDS standalone-runtime.cpp tests/Extract-SettingsRuntime117.py VERBATIM)
@@ -20,3 +26,8 @@ add_executable(settings-runtime117-tests tests/settings-runtime117-tests.cpp "${
 target_include_directories(settings-runtime117-tests BEFORE PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" .)
 target_compile_options(settings-runtime117-tests PRIVATE /UNDEBUG /W4 /WX)
 add_test(NAME settings-runtime117 COMMAND settings-runtime117-tests)
+
+add_executable(menu-synchronization315-tests tests/menu-synchronization315-tests.cpp "${CMAKE_CURRENT_BINARY_DIR}/native-graphics-runtime117-extracted.inc")
+target_include_directories(menu-synchronization315-tests BEFORE PRIVATE "${CMAKE_CURRENT_BINARY_DIR}" .)
+target_compile_options(menu-synchronization315-tests PRIVATE /UNDEBUG /W4 /WX)
+add_test(NAME menu-synchronization315 COMMAND menu-synchronization315-tests)

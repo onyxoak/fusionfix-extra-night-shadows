@@ -55,5 +55,12 @@
     "source_sha256": "ec70cfaa2e84933bdb02a04e596c9f8558e74592e8ce2fd0f1a318ecc8fd662c",
     "asi_sha256": "599fa93f2385f6f1ed19bded7ff40aaaf94e5f6394feef363976233a5e179366",
     "source_files": 743
+  },
+  {
+    "version": "2.1.0",
+    "player_sha256": "988fb3c28e6a572c13c38cb3e2c3088d25ab3ffbef1387bfd496fb12b830d189",
+    "source_sha256": "a5b9724099c3b5691cdac3cfa27a6c5b0c122afe5686a60f8cec6324ded66671",
+    "asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
+    "source_files": 953
   }
 ]

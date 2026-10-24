@@ -24,6 +24,8 @@ bool Validate(rage::CLightSource& l) noexcept{++validations;if(!verdict)l.mFlags
 auto validateModelSource48=&Validate;
 bool (*labPointSource)(const rage::CLightSource&) noexcept=nullptr;
 void FlushPending48() noexcept{++flushes;state.deferModels48=false;for(unsigned i=0;i<8;++i)if(state.pending48[i]){state.pending48[i]=0;Validate(state.lights[i]);}}
+bool InteriorPreview370() noexcept{return false;}
+int CompareInterior370(int native,int32_t ai,int32_t bi) noexcept{return fusionfix::shadows::NativeShadowContinuity42::Compare(native,state.nativeCandidates[ai],state.nativeCandidates[bi]);}
 #include "preview48-extracted.inc"
 #include "defer48-extracted.inc"
 struct Registers{uintptr_t esp{},eip{};};

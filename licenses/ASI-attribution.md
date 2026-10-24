@@ -1,5 +1,14 @@
 # Extra Night Shadows Fix and Better Headlights — by OnyxOak
 
+## Special thanks: vehicle shadow-box fallback
+
+Special thanks to **MrBulkinAleksey** for the original vehicle shadow-box fallback,
+light/car retention, rounded shadow shape and real/box handoff in his FusionFix fork.
+Adapted for Liberty's Shadows by OnyxOak with bounded state and native integration.
+Original source (GPL-3.0), pinned commit:
+https://github.com/MrBulkinAleksey/GTAIV.EFLC.FusionFix/blob/16318f97a79939c53bb0abda1c6aa247dc6078e0/source/vehicleboxshadows.ixx
+Shader implementation: `shaders/patches/local_light_vehicle_box_shadows.patch` in the same commit.
+
 **OnyxOak created and maintains this unofficial GTA IV shadow modification:** project concept and design direction, integration decisions, visual testing, refinement, and releases. Development used OpenAI Codex coding assistance.
 
 **FusionFix is the upstream project, by ThirteenAG and its contributors.** Their original work, copyright notices, GPL-3.0 license and dependency credits remain applicable. This modification is not an official FusionFix release or an endorsement by its contributors.
@@ -14,7 +23,7 @@ https://www.nexusmods.com/gta4/mods/1459
 Project history and source releases:
 https://github.com/onyxoak/fusionfix-extra-night-shadows
 
-Modification notices added 2026-09-27. Attribution packaging revision A1 retains the CE 1.5 / legacy 1.1 lighting behavior. Mod versions are separate from the upstream FusionFix version.
+Modification notices added 2026-09-27. Mod versions are separate from the upstream FusionFix version.
 
 ## For articles and download mirrors
 
@@ -22,40 +31,11 @@ Please identify OnyxOak as the author of this modification near its first mentio
 
 Linking to the official download instead of maintaining a mirror is a request, not an additional license restriction. Redistribution remains governed by GPL-3.0 and applicable dependency licenses, including their notice and corresponding-source requirements. This document does not claim ownership of upstream work or add a restriction to its license.
 
-Standalone adaptation, 2026-10-01: separate guarded CE adapter for official FusionFix 5.0.1, 5.1.0 and 5.1.1. This CE 1.7 proposal preserves CE44 shadow behavior; Legacy is unchanged. The historical packaging-version note above describes prior releases.
-
 
 CE 1.8 release, 2026-10-04: Liberty's Shadows - Extra Night Shadows Fix and Enhancements. OnyxOak's accepted standalone V10 implementation adds supported traffic/emergency-light enhancements. Historical version notes and original code notices above are retained. No experimental menu code is included; Legacy is unchanged.
 
 
-## Current release notice — Liberty's Shadows 2.0, October 12, 2026
 
-The version-specific adaptation and release notes above describe historical
-releases. This package is Liberty's Shadows by OnyxOak and includes its guarded
-native Graphics menu with Off, Low, Medium and High, plus INI-only Custom
-settings. Master and feature-family changes require a game restart.
-
-FusionFix remains the sole required companion mod, including its normal loading
-support. This package is tested with Windows, GTA IV Complete Edition 1.2.0.59,
-official FusionFix 5.1.1 and Vulkan/DXVK. Historical references to other versions,
-standalone adaptations or releases without menu code do not establish this
-package's compatibility or remove its FusionFix dependency. The developer
-launcher, trainer, ScriptHook and recorder are not player prerequisites.
-
-Original upstream authorship, copyright notices and license terms are preserved.
-Matching ASI and shader source/build recipes are provided separately in
-`Libertys-Shadows-2.0-source.zip`. This is an unofficial release by OnyxOak,
-not an official FusionFix release or endorsement.
-
-
-## Candidate2.0.1 build132 - October13,2026 (local playtest only)
-
-This candidate retains the original authorship and license notices. It adds
-a guarded official FusionFix5.1.1 shared-backend handoff for enabled owned
-presets while preserving the genuine saved preference and restoring it for
-Off/failure, successful-issued dual-key ownership, native Night Shadows
-prerequisite status and bounded startup-conflict reporting. The source and
-98-check receipt match build132. Actual rendered/author acceptance and public
-approval remain pending. Matching ASI and complete unchanged shader source
-are in Libertys-Shadows-2.0.1-test132-source.zip. No new dependency, geometry
-walker, native shadow-map capacity or universal FPS/lighting claim is added.
+Special thanks to Alexey (MrBulkinAleksey) for the pedestrian and prop shadow
+fallback integrated in Liberty's Shadows 2.1.0, alongside his vehicle fallback.
+See Proxy278-attribution.txt and the corresponding source vendor directory.

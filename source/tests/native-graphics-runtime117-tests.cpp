@@ -138,7 +138,7 @@ struct Memory:RuntimeMemory {
 fixture117::Hook scrollHook{fixture117::Role::Scroll},selectHook{fixture117::Role::Select},processHook{fixture117::Role::Process},valueHook{fixture117::Role::Value},labelHook{fixture117::Role::Label};
 std::atomic<bool> active{false};std::optional<Controller> controller;std::filesystem::path ini;Memory memory;
 uint32_t game{},screenScalar{},screenTables{},fillEntry{},appendEntry{};
-DWORD frontendThread{};uint64_t generationSerial{};
+std::atomic<DWORD> frontendThread{0};uint64_t generationSerial{};
 std::array<Receipt,2> receipts{};std::array<std::array<wchar_t,66>,ControlCount> values{};
 thread_local InputRouter input;bool publishing{},blocked{};thread_local unsigned processDepth{};
 using Fill=int32_t(__cdecl*)(int32_t);using Append=uint32_t(__thiscall*)(void*,int32_t);

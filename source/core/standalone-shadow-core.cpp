@@ -1,3 +1,4 @@
+#include "FixturePassTrace326.hpp"
 // Standalone extraction of the CE44 policy/runtime, not a FusionFix module.
 // No loader entry or installation occurs in this compilation unit yet.
 #define NOMINMAX
@@ -280,9 +281,12 @@ static int __cdecl sub_925DB0(int a1, int a2, int flags)
 // Lamppost shadows workaround 2
 static void __fastcall sub_D77A00(void* _this, void* edx)
 {
+    const fixture_trace326::Scope trace326(fixture_trace326::Enabled()?GetCurrentThreadId():0,reinterpret_cast<uintptr_t>(_this));
 
 
     const fusionfix::shadows::caster::Scope scope(OwnHeadlightCaster::context,
                                                 OwnHeadlightCaster::Capture(_this));
+    struct FinishBox317 {uint64_t token;~FinishBox317(){if(OwnHeadlightCaster::boxFinish317)OwnHeadlightCaster::boxFinish317(token);}}
+        finish317{OwnHeadlightCaster::context.boxPlanGeneration317};
     return shsub_D77A00.unsafe_fastcall(_this, edx);
 }

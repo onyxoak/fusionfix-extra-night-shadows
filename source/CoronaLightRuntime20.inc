@@ -55,6 +55,17 @@ void Submit(SafetyHookContext& regs) noexcept {
   }
  }
  if(!ok||!active.load(std::memory_order_acquire)||!ModelLightShadow20::active.load(std::memory_order_acquire)){++refused;return;}
+ // Glow-only reconstruction already owns a published legacy model key. The
+ // native constructor passes keyed/flag4 packets through, so it cannot notify
+ // the fixture observer for this path. Observe the exact live invocation here;
+ // refusal changes neither the illuminating packet nor its native submission.
+ const auto* emitting=ModelEffectObserver::local.state.Current();
+ if(emitting==current&&emitting&&!emitting->invalid&&emitting->sampled&&emitting->resolved&&!emitting->submitted&&
+    emitting->frame==c.frame&&c.frame==*CShadows::pFrameCounter&&emitting->nonce==c.nonce&&
+    emitting->preStack==c.preStack&&emitting->owner==c.owner&&emitting->effect==c.effect&&
+    emitting->descriptor==c.descriptor&&emitting->matrix==c.matrix&&emitting->ordinal==c.ordinal&&
+    emitting->modelInfo==c.modelInfo&&emitting->proposedKey==c.proposedKey)
+  if(const auto observe=ModelEffectObserver::ModelValue68::legacyFixture304)observe(*emitting,key,0,4u);
  const std::array<float,4> direction{0,0,-1,0},up{0,1,0,0};
  const std::array<float,4> position{emission.position.x,emission.position.y,emission.position.z,1};
  const std::array<float,4> color{emission.color.x,emission.color.y,emission.color.z,1};

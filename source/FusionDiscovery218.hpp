@@ -2,6 +2,7 @@
 // Startup-only compatibility by required instruction/argument shapes and bindings.
 // No release number, hash allowlist, borrowed runtime owner or per-frame scan.
 #include "FusionPatterns218.hpp"
+#include "FusionSubmitHooks275.hpp"
 #include <span>
 #include <string>
 #include <string_view>
@@ -72,9 +73,15 @@ template<class Image> uint32_t Thunk(const Image& image,uint32_t target,const ch
  if(count!=1)throw std::runtime_error(std::string("fusionfix_integration_")+role+(count?"_thunk_ambiguous":"_thunk_missing"));
  return found;
 }
-template<class Image> Result Discover(const Image& image){
+template<class Image> Result Discover(const Image& image,const fusion_submit275::Installed* installed=nullptr){
  Result out;std::vector<std::pair<std::string_view,uint32_t>> roles;
  for(const auto& p:Patterns){const bool optional=std::string_view(p.name)=="process"||std::string_view(p.name)=="frame"||std::string_view(p.name)=="warning";
+  const auto name=std::string_view(p.name);
+  if(installed&&(name=="player"||name=="npc")){
+   const auto at=name=="player"?installed->player:installed->npc;
+   if(!at||!Section(image,at,32,0x20000000u))throw std::runtime_error("fusionfix_integration_installed_submit_code_out_of_range");
+   roles.emplace_back(p.name,at);out.code.push_back({at,32});continue;
+  }
   const auto at=Match(image,p,optional);roles.emplace_back(p.name,at);if(at&&std::string_view(p.name)!="frame"&&std::string_view(p.name)!="process")out.code.push_back({at,p.size});
   if(std::string_view(p.name)=="pool")out.poolSize=p.size;
   if(std::string_view(p.name)=="flags")out.flagsSize=p.size;
@@ -94,7 +101,7 @@ template<class Image> Result Discover(const Image& image){
  out.extraCallback=get("extra");out.extra=pointer(out.extraCallback+0x21);out.head=pointer(out.extraCallback+0x26);out.vehicle=pointer(out.extraCallback+0x2c);
  out.listCallback=get("list");out.listIndex=pointer(out.listCallback+0x10);out.vehicleCallback=get("vehicle");out.flagsCallback=get("flags");
  out.copyCallback=get("copy");out.allocation=pointer(out.copyCallback+0x58);
- if(out.head!=out.extra+1||pointer(out.player+5)!=out.head||pointer(out.render+2)!=out.extra||pointer(out.flagsCallback+5)!=out.extra)
+ if(out.head!=out.extra+1||(!installed&&pointer(out.player+5)!=out.head)||pointer(out.render+2)!=out.extra||pointer(out.flagsCallback+5)!=out.extra)
   throw std::runtime_error("fusionfix_integration_setting_bindings_disagree");
  for(auto at:{out.extra,out.head,out.vehicle,out.width,out.height,out.listIndex,out.allocation})
   if(!Section(image,at,4,0x80000000u))throw std::runtime_error("fusionfix_integration_setting_storage_not_writable");

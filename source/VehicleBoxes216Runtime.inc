@@ -1,11 +1,21 @@
 // Vehicle fallback integration for MrBulkinAleksey's rounded-box method.
 // GPL-3.0; see ATTRIBUTION.md. Numeric state is in VehicleBoxFallback216.hpp.
 #include "core/VehicleBoxFallback216.hpp"
+#include "core/VehicleHandoff317.hpp"
+#include "core/VehicleMapProjection317.hpp"
 #include "PixelConstants225.hpp"
+namespace ProxyShadows278 {bool EnablePostDraw372() noexcept;bool PostPrepared372() noexcept;}
 namespace VehicleBoxes216 {
 bool requested=false,prepared=false;
 std::atomic<bool> zeroLightGuard227{true};
 std::atomic<bool> active{false};
+std::atomic<bool> handoverActive278{false};
+bool pairedProxy278=false;
+thread_local std::array<float,2> proxyAuxiliary278{};
+// CAR_MARKER372_STATE_BEGIN
+thread_local bool markerPending372=false;
+thread_local IDirect3DDevice9* markerDevice372=nullptr;
+// CAR_MARKER372_STATE_END
 SafetyHookMid handover;
 vehicle_box216::Settings settings;
 uint32_t* builtList=nullptr;uint32_t* drawnList=nullptr;
@@ -40,7 +50,10 @@ bool Validate(const vehicle_box216::Car& car,uint32_t entity,uint32_t type) noex
 bool Position(uintptr_t entity,vehicle_box216::V& p) noexcept {
  uint32_t matrix{};return entity>=0x10000&&Copy(entity+0x20,matrix)&&matrix>=0x10000&&Copy(matrix+0x30,p)&&vehicle_box216::Finite(p);
 }
-void Capture(SafetyHookContext&) noexcept {
+void Capture(SafetyHookContext& regs) noexcept {
+ // This authenticated handover has one hook owner. Proxy capture still runs
+ // on all car-off/empty/refusal returns, after car capture releases its cell.
+ struct CaptureProxy278 {SafetyHookContext& regs;~CaptureProxy278(){ProxyShadows278::Capture(regs);}}proxy278{regs};
  if(!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||!builtList)return;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  const traffic_signal::fresh_page::Operation44 pages216(32);const immediate_region33::Scope regions216;
@@ -89,6 +102,7 @@ bool CurrentSnapshot(uint32_t frame,uint32_t now) noexcept {
  }
  return current.list==list&&current.count<=160&&now-current.tick<150u;
 }
+#include "VehicleMapHandoff317Runtime.inc"
 IDirect3DDevice9* Device() noexcept {
  const traffic_signal::fresh_page::LocalReadScope233 deviceReads233;
 
@@ -100,6 +114,20 @@ IDirect3DDevice9* Device() noexcept {
  IDirect3DDevice9* proxy{};auto* device=reinterpret_cast<IDirect3DDevice9*>(uintptr_t(pointer));
  return GpuProfiling39::Current(device)&&GpuProfiling39::DeviceSlots(device,proxy)?device:nullptr;
 }
+// CAR_MARKER372_HELPERS_BEGIN
+bool ClearMarker372(IDirect3DDevice9* device) noexcept {
+ const float off[4]{};
+ if(!device||FAILED(device->SetPixelShaderConstantF(150,off,1))){++refused;return false;}
+ if(markerDevice372==device){markerPending372=false;markerDevice372=nullptr;}
+ return true;
+}
+void AfterDraw372(IDirect3DDevice9* device) noexcept {
+ if(!markerPending372)return;
+ // Never call an old/foreign facade. Retain ownership on refusal so the next
+ // matching authenticated boundary can retry; an initial Lookup still clears.
+ if(device&&device==markerDevice372)(void)ClearMarker372(device);else ++refused;
+}
+// CAR_MARKER372_HELPERS_END
 bool Mapped(const rage::CLightSource& light) noexcept {
  if(!(light.mFlags&4u)||!light.mCastShadows)return false;
  uint32_t bank{};if(!Copy(game+0xd74794,bank)||bank>1)return false;
@@ -112,10 +140,13 @@ bool Mapped(const rage::CLightSource& light) noexcept {
 void Lookup(SafetyHookContext& regs) noexcept {
  if(!active.load(std::memory_order_acquire))return;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
- const traffic_signal::fresh_page::Operation44 pages216(32);const immediate_region33::Scope regions216;
  const auto thread=GetCurrentThreadId();if(owner&&owner!=thread){++refused;return;}owner=thread;
  auto* device=Device();if(!device){++refused;return;}
- const float off[4]{};if(FAILED(device->SetPixelShaderConstantF(150,off,1))){++refused;return;}
+ proxyAuxiliary278={};
+ if(!ClearMarker372(device))return;
+ vehicle_box216::Output out{};
+ {
+ const traffic_signal::fresh_page::Operation44 pages216(32);const immediate_region33::Scope regions216;
  if(!addonActive.load(std::memory_order_acquire)||!PlayerShadowAllocation::Enabled()||!bExtraNightShadows||regs.edi<0x10028||!CShadows::pFrameCounter)return;
  uint32_t frame{};rage::CLightSource light{};
  if(!Copy(uintptr_t(CShadows::pFrameCounter),frame)||!Copy(uintptr_t(regs.edi)-0x28,light))return;
@@ -127,11 +158,21 @@ void Lookup(SafetyHookContext& regs) noexcept {
  if(vp){fusionfix::shadows::ShadowView view=PlayerShadowAllocation::ReadGameplayView();if(view.valid){float e[3]{};for(unsigned i=0;i<3;++i)for(unsigned j=0;j<3;++j)e[i]-=view.view[3][j]*view.view[i][j];vehicle_box216::V camera{e[0],e[1],e[2]};if(vehicle_box216::Finite(camera))eye=camera;}}
  vehicle_box216::Light numeric{{light.mPosition.x,light.mPosition.y,light.mPosition.z},light.mRadius,light.mIntensity,
   uint32_t(light.mCastShadows),light.mFlags,uint32_t(light.mType),uint32_t(light.mInteriorIndex),uint32_t(light.mRoomIndex)};
- const auto out=state.Select(numeric,current.cars.data(),current.count,current.focus,eye,Mapped(light),settings,Validate);
+ out=Mapped(light)?ConsumePlan317(light,frame,now):
+  state.Select(numeric,current.cars.data(),current.count,current.focus,eye,false,settings,Validate);
+ }
  if(!out.count)return;
+ if(pairedProxy278){
+  proxy278::DecodeCarAuxiliary(out.constants[25],proxyAuxiliary278);
+  // Paired344 shader reads the existing decoded radius directly from C149.Y.
+  // Change this draw-local upload only after both auxiliary lanes are decoded.
+  out.constants[25]=proxyAuxiliary278[0];
+  const float auxiliary[4]{0.f,0.f,proxyAuxiliary278[0],proxyAuxiliary278[1]};
+  if(FAILED(device->SetPixelShaderConstantF(155,auxiliary,1))){++refused;return;}
+ }
  if(FAILED(device->SetPixelShaderConstantF(143,out.constants.data(),7))){++refused;return;}
  const float on[4]{216.f,-216.f,1.f,zeroLightGuard227.load(std::memory_order_relaxed)?1.f:0.f};
- if(SUCCEEDED(device->SetPixelShaderConstantF(150,on,1)))++draws;else ++refused;
+ if(SUCCEEDED(device->SetPixelShaderConstantF(150,on,1))){markerDevice372=device;markerPending372=true;++draws;}else ++refused;
 }
 bool Exclude(uint32_t key,uintptr_t entity,uint32_t type) noexcept {
  if(!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||GetCurrentThreadId()!=owner||entity>UINT32_MAX)return false;
@@ -140,12 +181,13 @@ bool Exclude(uint32_t key,uintptr_t entity,uint32_t type) noexcept {
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  uint32_t frame{};if(!CShadows::pFrameCounter||!Copy(uintptr_t(CShadows::pFrameCounter),frame))return false;
  state.Begin(frame,GetTickCount(),settings.perCar);
- if(state.Exclude(key,uint32_t(entity),type,Validate)){++excluded;return true;}return false;
+ if(ExcludePlan317(key,uint32_t(entity),type)){++excluded;return true;}return false;
 }
-void PrepareHooks() noexcept {
- if(!requested)return;
+void PrepareHooks(std::span<const uint8_t> normalizedImage) noexcept {
+ if(!requested&&!ProxyShadows278::prepared)return;
  try {
   Require(ConsumerShadow75::prepared,"boxes216_consumer_unavailable");
+  Require(!requested||ProxyShadows278::PostPrepared372(),"boxes372_post_draw_unavailable");
   constexpr uint32_t rva=0x6c2dd0,size=0x40;
   const auto bytes=ReadMemory(game+rva,size);
   Require(original&&rva+size<=original->bytes.size()&&!memcmp(bytes.data(),original->bytes.data()+rva,size),"boxes216_handover_changed");
@@ -159,13 +201,37 @@ void PrepareHooks() noexcept {
   const auto shader=pe::ModulePath(GetModuleHandleW(nullptr)).parent_path()/L"update/common/shaders/win32_30/deferred_lighting.fxc";
   const auto shaderHash227=pe::Hash(pe::Read(shader));
   Require(box_shader216::SupportsFallback(shaderHash227),"boxes216_paired_shader_missing");
+  pairedProxy278=box_shader216::SupportsProxy(shaderHash227);
+  if(requested){
+   const auto* image=reinterpret_cast<const uint8_t*>(game);
+   // Reuse Install's ownership-authenticated normalization for inherited
+   // backend/header guards; raw supported backend redirects are not pristine.
+   Require(vehicle_map317::ValidateMappedImage(normalizedImage.data(),normalizedImage.size(),game),"boxes319_normalized_map_layout_changed");
+   // Our local map ABI and reset body must STILL match the current raw image.
+   Require(vehicle_map317::ValidateLiveMapRanges(image,fusionfix::shadows::ce::ImageSize,game),"boxes319_live_map_layout_changed");
+   Require(vehicle_map317::ValidateResetLayout(image,fusionfix::shadows::ce::ImageSize,game),"boxes317_reset_layout_changed");
+   const auto copyBoundary317=ReadMemory(game+0x525b34,5);
+   Require(original&&0x525b39<=original->bytes.size()&&!memcmp(copyBoundary317.data(),original->bytes.data()+0x525b34,5)&&
+    copyBoundary317[0]==0x68&&U32(copyBoundary317.data()+1)==0x1000,"boxes317_copy_boundary_changed");
+   Prepare(mapCopy317,game+0x525b34,Copied317);Require(mapCopy317.original_bytes().size()==5,"boxes317_copy_boundary_span");Prepare(commandProducer317,game+0x977fd8,CommandProduced317);Require(commandProducer317.original_bytes().size()==6,"boxes317_command_producer_span");
+   Prepare(untrackedCommandProducer317,game+vehicle_map317::UntrackedCompletionProducerRva,UntrackedCommandProduced317);Require(untrackedCommandProducer317.original_bytes().size()==6,"boxes317_untracked_producer_span");
+   Prepare(atlasThunk317,game+vehicle_map317::CompletionThunkRva,AtlasThunk317);Require(atlasThunk317.original_bytes().size()==5,"boxes317_command_thunk_span");
+   Prepare(atlasCommit317,game+vehicle_map317::AtlasCommitAfterRva,AtlasCommitted317);Require(atlasCommit317.original_bytes().size()==5,"boxes317_atlas_commit_span");
+   Prepare(atlasCreate317,game+vehicle_map317::AtlasCreateRva,ResourceChanged317);Require(atlasCreate317.original_bytes().size()==5,"boxes317_atlas_create_span");
+   Prepare(tempCreate317,game+vehicle_map317::TempCreateRva,ResourceChanged317);Require(tempCreate317.original_bytes().size()==5,"boxes317_temp_create_span");
+   Prepare(resourcesRelease317,game+vehicle_map317::ResourcesReleaseRva,ResourceChanged317);Require(resourcesRelease317.original_bytes().size()==6,"boxes317_resource_release_span");
+   Prepare(resourceReset317,game+vehicle_map317::ResetObserverRva,ResourceChanged317);Require(resourceReset317.original_bytes().size()==5,"boxes317_resource_reset_span");
+   mapPrepared317=true;
+  }
   Prepare(handover,game+rva,Capture);Require(handover.original_bytes().size()==6,"boxes216_handover_span");prepared=true;
  }catch(const std::exception& e){Event(1,"VEHICLE_BOX216_REFUSED",e.what());prepared=false;}
 }
-void Disable() noexcept {active=false;OwnHeadlightCaster::boxExclude216=nullptr;if(handover)(void)handover.disable();prepared=false;}
+void Disable() noexcept {active=false;handoverActive278=false;OwnHeadlightCaster::boxExclude216=nullptr;OwnHeadlightCaster::boxPrepare317=nullptr;OwnHeadlightCaster::boxFinish317=nullptr;PlayerShadowAllocation::observeVehicleSelection317=nullptr;for(auto* hook:{&mapCopy317,&commandProducer317,&untrackedCommandProducer317,&atlasThunk317,&atlasCommit317,&atlasCreate317,&tempCreate317,&resourcesRelease317,&resourceReset317})if(*hook)(void)hook->disable();mapPrepared317=false;if(handover)(void)handover.disable();prepared=false;}
 void Enable() noexcept {
- if(!requested||!prepared||!ConsumerShadow75::active.load())return;
- if(handover.enable()){active=true;OwnHeadlightCaster::boxExclude216=Exclude;Event(1,"VEHICLE_BOX216_ACTIVE","credit=MrBulkinAleksey fallback=rounded_boxes maps_added=0 per_light_max=3 per_car_max=2 runtime_pixels_unverified=1");}
+ if(!prepared||!ConsumerShadow75::active.load())return;
+ if(requested&&!ProxyShadows278::EnablePostDraw372())return;
+ if(requested&&(!mapPrepared317||!mapCopy317.enable()||!commandProducer317.enable()||!untrackedCommandProducer317.enable()||!atlasThunk317.enable()||!atlasCommit317.enable()||!atlasCreate317.enable()||!tempCreate317.enable()||!resourcesRelease317.enable()||!resourceReset317.enable()))return;
+ if(handover.enable()){handoverActive278=true;if(requested){active=true;OwnHeadlightCaster::boxExclude216=Exclude;OwnHeadlightCaster::boxPrepare317=PreparePass317;OwnHeadlightCaster::boxFinish317=FinishPass317;PlayerShadowAllocation::observeVehicleSelection317=Selected317;Event(1,"VEHICLE_BOX216_ACTIVE","credit=MrBulkinAleksey fallback=rounded_boxes maps_added=0 per_light_max=3 per_car_max=2 runtime_pixels_unverified=1");}}
 }
 void Publish() {
  static uint32_t last{};if(!requested||GetTickCount()-last<5000u)return;last=GetTickCount();

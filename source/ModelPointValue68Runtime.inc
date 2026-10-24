@@ -16,6 +16,7 @@ thread_local std::array<Pending,MaxDepth> pending;
 // Integration wires this only to an authenticated, active constructor adapter
 // with its requested native model category and allocator/night gates enabled.
 bool (*canReplace)(uint32_t,uint32_t,uint32_t) noexcept=nullptr;
+void (*legacyFixture304)(const Invocation&,uint32_t,uint32_t,uint32_t) noexcept=nullptr;
 std::atomic<uint32_t> deferred{0},legacyFallback{0},associationRejected{0};
 std::atomic<uint32_t> matched77{0},matchRejected77{0};
 std::array<std::atomic<uint32_t>,9> mismatch77{};
@@ -54,10 +55,28 @@ bool Matches(const Binding& binding) noexcept {
  bool valid=true;for(unsigned i=0;i<checks.size();++i)if(!checks[i]){++mismatch77[i];valid=false;}
  if(valid)++matched77;else ++matchRejected77;return valid;
 }
+// A fallback consumes Matches() authority before fresh legacy registration.
+// Recheck its exact original witness afterward without reopening Matches() or
+// allowing a consumed constructor binding to create another shadow identity.
+bool FallbackWitness304(const Pending& witness,const Binding& binding) noexcept {
+ const auto depth=local.state.Depth();const auto* current=local.state.Current();
+ if(!witness.present||witness.consumed||!depth||depth>pending.size()||!current||witness.depth!=depth)return false;
+ const auto& p=pending[depth-1];const auto abi=model_light_submission20::Layout(p.site);
+ if(!p.present||!p.consumed||p.site!=witness.site||p.depth!=witness.depth||p.arguments!=witness.arguments||
+    p.regs.esp!=witness.regs.esp||p.regs.ebp!=witness.regs.ebp||p.regs.edi!=witness.regs.edi||
+    !abi||!SameInvocation(p.invocation,witness.invocation)||!SameInvocation(witness.invocation,*current)||
+    current->frame!=Frame())return false;
+ const auto slot=ReturnSlot(witness.regs.esp,witness.site);
+ return binding.caller==game+0x6bd194&&binding.returnSlot==slot&&binding.destination==slot+0xa8&&
+  binding.position==witness.arguments[5]&&binding.color==witness.arguments[6]&&binding.type==witness.arguments[1]&&
+  model_native_association77::SameFlags(witness.arguments[2],binding.flags,abi.words==16)&&
+  binding.key==witness.arguments[abi.keyOffset/4];
+}
 uint32_t Fallback(std::array<uint32_t,32>& owned,uint32_t frame,const Binding& binding) noexcept {
  const LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  if(frame!=Frame()||!Matches(binding)){++associationRejected;return 0;}
  const auto depth=local.state.Depth();auto& p=pending[depth-1];
+ const auto witness=p;
  p.consumed=true;++legacyFallback;
  const traffic_signal::fresh_page::Operation44 fallbackReads68;
  // No second Submission(): the pre-native callback already authenticated and
@@ -65,7 +84,14 @@ uint32_t Fallback(std::array<uint32_t,32>& owned,uint32_t frame,const Binding& b
  const auto abi=model_light_submission20::Layout(p.site);
  const PointEvidence evidence{frame,p.regs.ebp+8,DispatchReturn,p.arguments[0],
   uint32_t(p.regs.edi),p.site,p.arguments[1],p.arguments[2],p.arguments[abi.keyOffset/4]};
- return FinishPoint68(p.regs,p.site,p.arguments,evidence,local.state.Current(),local.samples[depth-1],&owned);
+ const auto key=FinishPoint68(p.regs,p.site,p.arguments,evidence,local.state.Current(),local.samples[depth-1],&owned);
+ // This key came from successful fresh legacy registration in this callback.
+ // The callback repeats registry/owner/descriptor/pose checks and records only the
+ // emitting fixture; it never grants a new key or changes native illumination.
+ if(key&&owned[24]==key&&owned[17]==witness.arguments[1]&&(owned[18]&4u)&&
+    legacyFixture304&&FallbackWitness304(witness,binding))
+  legacyFixture304(*local.state.Current(),key,owned[17],owned[18]);
+ return key;
 }
 void Completed(const Binding& binding) noexcept {
  const auto depth=local.state.Depth();if(!depth||depth>pending.size())return;

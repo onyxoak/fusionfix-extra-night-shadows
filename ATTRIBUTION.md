@@ -60,19 +60,15 @@ Matching ASI and shader source/build recipes are provided separately in
 not an official FusionFix release or endorsement.
 
 
-## Candidate2.0.1 build132 - October13,2026 (local playtest only)
-
-This candidate retains the original authorship and license notices. It adds
-a guarded official FusionFix5.1.1 shared-backend handoff for enabled owned
-presets while preserving the genuine saved preference and restoring it for
-Off/failure, successful-issued dual-key ownership, native Night Shadows
-prerequisite status and bounded startup-conflict reporting. The source and
-98-check receipt match build132. Actual rendered/author acceptance and public
-approval remain pending. Matching ASI and complete unchanged shader source
-are in Libertys-Shadows-2.0.1-test132-source.zip. No new dependency, geometry
-walker, native shadow-map capacity or universal FPS/lighting claim is added.
-
 
 ## Liberty's Shadows 2.0.5 — vehicle-shadow fallback
 
 Special thanks to **MrBulkinAleksey** for the original vehicle shadow-box fallback implementation in his FusionFix fork. Adapted and integrated into Liberty's Shadows by OnyxOak. See `source/vendor/MrBulkinAleksey/` and `licenses/2.0.5/` for the preserved source and GPL notices. This enhancement is enabled in the Full package and disabled in Fix Only.
+
+
+## Liberty's Shadows 2.1.0 — pedestrian and prop fallback
+
+Special thanks to **Alexey (MrBulkinAleksey)** for the pedestrian and prop shadow
+fallback, alongside his original vehicle fallback. Adapted and integrated by
+OnyxOak. See `licenses/Proxy278-attribution.txt` for source revisions and retained
+upstream notices. Current corresponding source: `Libertys-Shadows-2.1.0-source.zip`.

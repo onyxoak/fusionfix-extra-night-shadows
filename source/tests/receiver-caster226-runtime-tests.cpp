@@ -56,11 +56,23 @@ int main(){
  std::array<float,16> pose{};for(unsigned i=0;i<4;++i)pose[5*i]=1;pose[12]=100;pose[14]=10;
  memcpy(reinterpret_cast<void*>(matrix),pose.data(),sizeof(pose));
  requested242=true;prepared=false;EnableConfigured242();assert(!mode.load()&&!tightHull241.load());
- prepared=true;EnableConfigured242();assert(mode.load()&&tightHull241.load());
+ prepared=true;EnableConfigured242();assert(mode.load()&&!tightHull241.load());
+ startupTight271=true;EnableConfigured242();assert(mode.load()&&tightHull241.load());startupTight271=false;
  requested242=false;tightHull241=false;mode=false;EnableConfigured242();assert(!mode.load()&&!tightHull241.load());
  prepared=experimental=true;assert(LibertySetReceiverCull226(FALSE));
  {Scope s(reinterpret_cast<void*>(object));assert(!binding.valid&&!Visit(1,1));}
  assert(LibertySetReceiverCull226(TRUE));
+ // A distant object beside the view is admitted by the loose hull but lies
+ // beyond a supporting plane of the light/receiver convex hull. Exercise the
+ // production Scope and Visit callbacks, including the disabled control.
+ Put(game+0xd9f1c0+map,float(30));Put(matrix+12*4,float(1000));
+ unsigned looseCount{};
+ tightHull241=false;{Scope s(reinterpret_cast<void*>(object));assert(binding.valid);looseCount=binding.volume.count;assert(!Visit(entity,1));}
+ tightHull241=true;{Scope s(reinterpret_cast<void*>(object));assert(binding.valid&&binding.volume.count>looseCount);assert(Visit(entity,1));
+  for(float x:{0.f,15.f,30.f}){Put(matrix+12*4,x);assert(!Visit(entity,1));}
+ }
+ assert(tightenedScopes266.load()==1&&addedPlanes266.load()>0);
+ tightHull241=false;Put(game+0xd9f1c0+map,float(0));Put(matrix+12*4,float(100));
  const auto fp=_mm_getcsr();SetLastError(226);
  {
   Scope s(reinterpret_cast<void*>(object));assert(binding.valid);

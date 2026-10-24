@@ -71,6 +71,23 @@ uint32_t InternPlacement197(Packet& packet,uint32_t frame) noexcept {
 // The inline hook has a fastcall dummy EDX and the same stack cleanup. Only the
 // first authenticated constructor caller is adapted; alternate6BD23B retains
 // its intentional shadow suppression and every other caller passes through.
+// NATIVE368_PASS_BEGIN
+using NativeObserved368=void(*)(const native_projection66::ConstructorContext&) noexcept;
+std::atomic<NativeObserved368> nativeObserved368{nullptr};
+template<class Original368>
+uint32_t PassNative368(const native_projection66::ConstructorContext& context,Original368&& original368) noexcept {
+ // The original runs once, without a borrowed read/FP/error scope. Preserve
+ // its actual post-call state around the read-only ownership observer.
+ const auto observe368=nativeObserved368.load(std::memory_order_acquire);
+ const uint32_t result368=original368();
+ if(observe368){
+  const ModelEffectObserver::LastErrorScope error;
+  const fusionfix::shadows::FloatingPointState fp;
+  observe368(context);
+ }
+ return result368;
+}
+// NATIVE368_PASS_END
 __declspec(noinline) uint32_t __fastcall Constructor(void* destination,void*,uint32_t type,uint32_t flags,
  const void* direction,const void* tangent,const void* position,const void* color,
  float intensity,uint32_t texture50,uint32_t texture4c,float radius,float inner,float outer,
@@ -83,7 +100,11 @@ __declspec(noinline) uint32_t __fastcall Constructor(void* destination,void*,uin
   return constructorHook.unsafe_thiscall<uint32_t>(output,type,flags,direction,tangent,position,color,intensity,
    texture50,texture4c,radius,inner,outer,volumeIntensity,volumeScale,interior,room,key);
  };
- if(caller!=game+0x6bd194||(type!=0&&type!=2)||(flags&6u)||key)return original(destination);
+ if(caller!=game+0x6bd194||(type!=0&&type!=2))return original(destination);
+ if((flags&6u)||key){
+  if(!key||key==UINT32_MAX||!(flags&2u)||(flags&0x500u))return original(destination);
+  return PassNative368(context,[&]() noexcept {return original(destination);});
+ }
  bool currentModel=false;
  {const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
   currentModel=matchModelConstructor66&&matchModelConstructor66(context);

@@ -65,7 +65,7 @@ namespace ParentQueued53 {
  #undef TrafficSignal
 }
 bool disableAtCommit54=false,frameAtCommit54=false;
-void CertificateStage54(unsigned group) noexcept {if(frameAtCommit54&&group==0){frameAtCommit54=false;++CShadows::frame;}if(disableAtCommit54&&group==0){disableAtCommit54=false;const auto id=ModelLightShadow20::registry.entries[0].id;ModelLightShadow20::OnFree(id.pool,id.owner);assert(!ModelLightShadow20::active&&ModelLightShadow20::faults>0);}}
+void CertificateStage54(unsigned group) noexcept {if(frameAtCommit54&&group==0){frameAtCommit54=false;++CShadows::frame;}if(disableAtCommit54&&group==0){disableAtCommit54=false;const auto id=ModelLightShadow20::registry.entries[0].id;ModelLightShadow20::OnFree(id.pool,id.owner);assert(ModelLightShadow20::active&&!ModelLightShadow20::faults&&!ModelLightShadow20::registry.entries[0].active);}}
 constexpr unsigned Number49=639,Page49=4096,Storage49=((Number49*0x320+Page49-1)/Page49)*Page49;
 uint8_t *headers49{},*owners49{},*building49{},*flags49{},*model49{},*matrices49{},*descriptors49{};DWORD old49{};
 rage::VehiclePool *bp49{},*op49{};std::vector<rage::CLightSource> initial49;
@@ -143,7 +143,7 @@ int main(){
  Configure49();mutateAt49=5;mutate49=GuardGeneration49;candidate=Run49(true,16);assert(candidate[0].mFlags==0x40&&candidate[1].mFlags==0x40&&queries49>5);flags49[1]=7;assert(VirtualProtect(owners49,Page49,PAGE_READWRITE,&old49));
  Configure49();mutateAt49=5;mutate49=Revoke49;candidate=Run49(true,16);assert(candidate[0].mFlags==0x40&&queries49>5);for(unsigned i=6;i<16;++i)assert(candidate[i].mFlags==0x44);assert(VirtualProtect(owners49,Page49,PAGE_READWRITE,&old49));
  Configure49();frameAtCommit54=true;candidate=Run49(true,16);for(unsigned i=0;i<16;++i)assert(candidate[i].mFlags==0x40);assert(CShadows::frame==8);
- Configure49();disableAtCommit54=true;candidate=Run49(true,16);for(unsigned i=0;i<16;++i)assert(candidate[i].mFlags==0x40);assert(!ModelLightShadow20::active);
+ Configure49();disableAtCommit54=true;candidate=Run49(true,16);assert(candidate[0].mFlags==0x40);for(unsigned i=1;i<16;++i)assert(candidate[i].mFlags==0x44);assert(ModelLightShadow20::active&&!ModelLightShadow20::faults);
  // Region preference retains current per-entry commit instead of certificate.
  Configure49();traffic_signal::fresh_page::preferRegion=true;baseline=Run49(false,16);const auto regionQueries54=queries49;candidate=Run49(true,16);AssertSame49(baseline,candidate);assert(queries49==regionQueries54);traffic_signal::fresh_page::preferRegion=false;
  // Optional unavailable object peer preserves valid original building fallback.

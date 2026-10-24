@@ -17,5 +17,9 @@ out='// Generated from actual NativeGraphicsRuntime117.cpp. Do not hand-edit.\n'
 out+='// Source SHA256 '+hashlib.sha256(source.read_bytes()).hexdigest().upper()+'\n'
 out+='#if defined(NATIVE117_EXTRACT_MEMORY)\n'+preserve+memory+'\n#endif\n'
 out+='#if defined(NATIVE117_EXTRACT_CALLBACKS)\n'+helpers+callbacks+'\n#endif\n'
+out+='#if defined(NATIVE117_EXTRACT_FILL315)\n'+span('void OnFill(','uint8_t __cdecl Scroll(')+'\n#endif\n'
+out+='#if defined(NATIVE117_EXTRACT_REFUSE315)\n'+span('void Refuse() noexcept {','void Prepare(')+'\n#endif\n'
+startup=text[text.index('std::atomic<bool> menuPending117'):text.rfind('\n}')]
+out+='#if defined(NATIVE117_EXTRACT_STARTUP300)\n'+startup+'\n#endif\n'
 if not output.exists() or output.read_text()!=out:output.write_text(out)
 print(str(output))

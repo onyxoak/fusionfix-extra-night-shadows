@@ -13,6 +13,7 @@
 #include "ShadowFloatingPointState.hpp"
 #include "FreshPageReadable.hpp"
 #include "PerformanceWorkAvoidance224.hpp"
+#include "core/HeadlightCasterPolicy.hpp"
 #include "core/ShadowReceiver.hpp"
 
 namespace standalone {
@@ -72,8 +73,11 @@ namespace PoleDrawWitness145 {void SunCaster(uintptr_t,uint32_t,uint32_t,uintptr
 #undef GetTickCount
 struct SafetyHookContext {uintptr_t esi{},eax{},esp{},eip{},ebx{},ecx{},edx{},edi{},ebp{};};
 bool bVehicleNightShadows=true;
-namespace OwnHeadlightCaster {bool diagnosticCounters=true;bool skip=false;bool Exclude(uintptr_t,uint32_t,bool) noexcept{return skip;}}
+namespace OwnHeadlightCaster {fusionfix::shadows::caster::Context context{};bool diagnosticCounters=true;bool skip=false;bool Exclude(uintptr_t,uint32_t,bool) noexcept{return skip;}}
 bool (*receiverCull226)(uintptr_t,uint32_t) noexcept=nullptr;
+// No fixture issuer is bound in this independent pole-only fixture.
+namespace FixtureShadow244 {bool NeedsCaster373(uint32_t,uintptr_t) noexcept{return false;}}
+namespace FinalCaster374 {void Observe(uintptr_t,uint32_t,uintptr_t,uint32_t,bool,bool,bool,bool) noexcept{}}
 #include "caster134-extracted.inc"
 }
 

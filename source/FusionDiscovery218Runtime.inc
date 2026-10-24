@@ -2,7 +2,10 @@
 // Discovery uses code/argument/data relationships, not its release label/hash.
 void DiscoverFusion218(const std::vector<uint8_t>& raw,const std::string& hash,uint32_t process){
  detectedImage218=std::make_unique<pe::Image>(raw,ff);
- auto capabilities=fusion_discovery218::Discover(*detectedImage218);
+ const auto submits275=fusion_submit275::ReadInstalled(*detectedImage218,uint32_t(game),original->bytes,
+  uint32_t(game+fusionfix::shadows::ce::SubmitRva),{0x63dfeau,0x63e1cau,0x63dfffu,0x63e1dfu},
+  [](uint32_t address,size_t size){return ReadMemory(address,size);});
+ auto capabilities=fusion_discovery218::Discover(*detectedImage218,&submits275);
  const uint32_t processRva=uint32_t(process-ff);
  Require(process>=ff&&fusion_discovery218::Section(*detectedImage218,processRva,16,0x20000000u),"fusionfix_integration_game_loop_owner_mismatch");
  capabilities.process=processRva;capabilities.code.push_back({processRva,16});
@@ -30,4 +33,5 @@ void DiscoverFusion218(const std::vector<uint8_t>& raw,const std::string& hash,u
  shortlist_helper48::runtime::binding={game,ff,original->bytes.size(),detectedImage218->bytes.size(),true};
  RecordStartupExtra213("fusionfix_detection=required_code_and_bindings hash_allowlist=0 fusionfix_sha256="+hash);
  Event(1,"FUSIONFIX_CAPABILITIES218","detection=code_and_bindings version_allowlist=0 process=found lighting=found settings=found pool=found copier=found frame_overlay="+std::to_string(c.frame!=0)+" warning_hook="+std::to_string(c.warning!=0)+" startup_only=1");
+ Event(1,"SUBMIT_HOOKS275","binding=installed_native_call_pairs player_abi=native_submit npc_abi=native_submit version_allowlist=0");
 }

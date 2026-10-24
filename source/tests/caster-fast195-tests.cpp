@@ -22,6 +22,7 @@ unsigned visits=0;
 fusionfix::shadows::caster::Context context{};
 bool Exclude(uintptr_t entity,uint32_t type,bool artificial) noexcept {
  if(diagnosticCounters)++visits;
+ if(context.staticFixtureKey328&&entity==0x5678&&type==4&&artificial)return true;
  return fusionfix::shadows::caster::Exclude(context,entity,type,artificial);
 }
 }
@@ -44,7 +45,12 @@ bool Reclassify(uintptr_t,uint32_t type,uint32_t mode,uintptr_t,bool excluded,ui
 }
 }
 bool (*receiverCull226)(uintptr_t,uint32_t) noexcept=nullptr;
+// This historical equivalence fixture has no bound dynamic fixture source.
+// The actual bound/unbound production helper is exercised by fixture-caster373.
+namespace FixtureShadow244 {bool NeedsCaster373(uint32_t,uintptr_t) noexcept{return false;}}
 #include "caster189-reference.inc"
+namespace CaptureDiagnostic44 {std::atomic<bool> sampleSources{false};}
+namespace FinalCaster374 {void Observe(uintptr_t,uint32_t,uintptr_t,uint32_t,bool,bool,bool,bool) noexcept{}}
 #include "caster134-extracted.inc"
 }
 
@@ -82,6 +88,15 @@ int main(){
  addonActive=true;OwnHeadlightCaster::diagnosticCounters=false;
  PoleCasterDiagnostic134::requested=PoleStaticPartition141::requested=false;
  SafetyHookContext invalid{1,4,1,0};Caster(invalid);assert(invalid.eip==game+0x6e374f);
+ // An authenticated static-fixture pass must reach exclusion even with the
+ // optional pole partition and diagnostics off. Sun/other geometry still draw.
+ OwnHeadlightCaster::context.staticFixtureKey328=0x1234;
+ stack[11]=0;SafetyHookContext fixture328{0x5678,4,uintptr_t(stack),0};
+ Caster(fixture328);assert(fixture328.eip==game+0x6e3867);
+ fixture328.esi=0x9999;Caster(fixture328);assert(fixture328.eip==game+0x6e374f);
+ fixture328.esi=0x5678;stack[11]=1;Caster(fixture328);assert(fixture328.eip==game+0x6e374f);
+ OwnHeadlightCaster::context.staticFixtureKey328=0;
+ std::cout<<"PASS328 production caster honors authenticated static fixture without changing other geometry/Sun\n";
  // Isolated callback cost, not a game FPS benchmark. Indirect volatile calls
  // keep both extracted production bodies in the measured loop.
  unsigned char benchStack[32]{};SafetyHookContext regs{uintptr_t(entity),4,uintptr_t(benchStack),0};

@@ -1,5 +1,41 @@
 # Release history
 
+## 2.1.0
+
+- Added pedestrian and supported prop/pole fallback shadows to reduce visible
+  pop-in when detailed shadow maps are unavailable. Both fallback systems are
+  enabled in High; pedestrian/prop fallback has its own PROXY_SHADOWS setting.
+- Improved interior shadow stability, including hospital lighting and transitions
+  between rooms in the same interior.
+- Improved interior shadow draw distance and priority, addressing cases such as
+  the Chinatown gun-dealer shadow appearing only at close range.
+- Stabilized fallback selection and transitions between detailed and simplified
+  shadows. Added fallback support for more environmental and traffic lights.
+- Fixed temporary shadow settings carrying over between light draws and improved
+  building-caster checks to preserve relevant shadow geometry.
+- Extended fixture self-shadow fixes across additional light paths, preserving
+  port, airport and floodlight illumination when approaching the fixtures.
+- Added headlight shadow filtering that stays within each shadow map's tile.
+- Reduced repeated CPU and fallback shader work while retaining High lighting
+  and both fallback systems.
+- Improved rendering callback safety, FusionFix integration and menu startup.
+- Fixed world-light shadows shutting down when object unloading overlaps light
+  processing, which could leave High reporting "backend limited."
+- Clarified installation: keep both FusionFix and Liberty's Shadows ASIs, and
+  install the complete matching shader set.
+
+KNOWN ISSUES
+- A few lights are still positioned incorrectly.
+- Headlight shadows can flicker or cut off in some tunnels and on certain highway
+  turns/bridge roads. This remains a work in progress.
+- Some scenes remain demanding. I currently average around 65-70 FPS at night
+  on High at 1440p on my setup; results vary with hardware, settings and other mods.
+
+SPECIAL THANKS
+Special thanks to Alexey (MrBulkinAleksey) for the pedestrian and prop shadow
+fallback, alongside his original vehicle fallback. Adapted and integrated into
+Liberty's Shadows by OnyxOak. Full credits and licenses are included.
+
 ## 2.0.6
 
 - Fixed missing headlight shadows from supported street, park and breakable lamps.

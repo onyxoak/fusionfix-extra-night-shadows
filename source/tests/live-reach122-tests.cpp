@@ -49,6 +49,7 @@ namespace caller122 {
   bool volumeFrustum{};
  } state;
  uint64_t LampGeometry(const rage::CLightSource&){return 1;}
+bool OriginalIndex370(unsigned,bool) noexcept{return false;}
 #define EXTRACT122_LAMP
 #define EXTRACT122_REACH
 #include <live-reach122-extracted.inc>

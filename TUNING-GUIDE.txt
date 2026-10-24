@@ -1,8 +1,8 @@
-LIBERTY'S SHADOWS 2.0.5 - SETTINGS GUIDE
+LIBERTY'S SHADOWS 2.1.0 - SETTINGS GUIDE
 
 INSTALLATION
 Close GTA IV and back up your customized INI. Copy BOTH plugins and update
-folders into the folder containing GTAIV.exe. Keep the ASI and paired shaders
+folders into the folder containing GTAIV.exe. Keep both FusionFix and Liberty's Shadows ASIs. Keep this mod's ASI and shaders
 from the same package together. Restart after editing the INI.
 
 PRESETS
@@ -27,6 +27,12 @@ VEHICLE_BOX_SHADOWS / Enabled=1 keeps fallback vehicle silhouettes when a
 detailed shadow map is unavailable. Set0 and restart to disable the fallback.
 CarsPerLight, LightsPerCar and MaxDistanceMetres are explained in the INI.
 Special thanks to MrBulkinAleksey for the original implementation.
+
+PEDESTRIAN AND PROP FALLBACK
+PROXY_SHADOWS / Enabled=1 enables supported pedestrian and prop/pole fallback
+shadows when detailed native maps are unavailable. Both fallback systems are
+enabled in the included High setup. Restart after editing. Special thanks to
+Alexey (MrBulkinAleksey) for the pedestrian/prop and vehicle fallback work.
 
 PERFORMANCE COMPARISONS
 Compare the same parked view, time, weather, preset and graphics settings.

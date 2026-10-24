@@ -1,0 +1,14 @@
+Special thanks to Alexey (MrBulkinAleksey) for pedestrian capsule and prop-shape
+shadow fallback, selection and overlap protections, alongside his vehicle fallback.
+GTAIV.EFLC.FusionFix fork, GPL-3.0:
+https://github.com/MrBulkinAleksey/GTAIV.EFLC.FusionFix
+Pedestrian/prop source revision: 7416fdf99884ca617d8f56c41ad7ff1af5b38000
+source/vehicleboxshadows.ixx, source/comvars.ixx and pedestrian/prop shader patches.
+
+Adapted and integrated into Liberty's Shadows by OnyxOak with bounded snapshots,
+native integration, constant-only shader transport and shared shader math.
+Vehicle shadow fallback source revision: 16318f97a79939c53bb0abda1c6aa247dc6078e0.
+Development used OpenAI Codex assistance. FusionFix/FusionShaders, SafetyHook,
+Zydis and MrBulkinAleksey retain their original notices and licenses.
+This is an unofficial modification, not an upstream FusionFix release.
+Corresponding modified source and shader recipes: Libertys-Shadows-2.1.0-source.zip.

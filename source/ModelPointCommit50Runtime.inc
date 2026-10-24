@@ -24,7 +24,8 @@ uint32_t PublishFreshPointLocked50(SafetyHookContext& regs,const model_effect_ob
  std::array<uint32_t,32>* owned79=nullptr) noexcept {
  if(!requested||!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||!PlayerShadowAllocation::Enabled())return 0;
  const auto abi=model_light_submission20::Layout(site);
- if(!abi||(arguments[2]&6u)||arguments[abi.keyOffset/4]||!packetValid||c.invalid||!c.resolved||
+ const auto life389=registry.BeginLifetime389();
+ if(!life389.valid||!abi||(arguments[2]&6u)||arguments[abi.keyOffset/4]||!packetValid||c.invalid||!c.resolved||
     c.frame!=*CShadows::pFrameCounter||!std::isfinite(std::bit_cast<float>(arguments[10]))||std::bit_cast<float>(arguments[10])<=0){++refused;return 0;}
  rage::VehiclePool headers[2]{};std::array<uint8_t,0x30> owner{};uint8_t reference{};
  uint32_t model{};std::array<float,16> matrix{};std::array<uint8_t,0x6c> bytes{};
@@ -48,12 +49,13 @@ uint32_t PublishFreshPointLocked50(SafetyHookContext& regs,const model_effect_ob
  for(unsigned j=0;j<3;++j)if(!std::isfinite(matrix[12+j])){++refused;return 0;}
  if(!TailPointIdentity50(staged,reference)||!active.load(std::memory_order_acquire)||
     c.frame!=*CShadows::pFrameCounter){++refused;return 0;}
+ if(!registry.Current389(life389)){++refused;return 0;}
  const auto oldUsed=registry.used;
  auto* entry=registry.Observe(id,c.ordinal,c.descriptor,c.modelInfo,descriptor,c.frame);
  identitiesPublished32.store(registry.used,std::memory_order_relaxed);bool ok=entry!=nullptr;
  if(ok&&registry.used!=oldUsed&&Liberty20::Collision(entry->key)){entry->active=false;ok=false;}
  uint32_t key{};
- if(ok&&active.load(std::memory_order_acquire)&&c.frame==*CShadows::pFrameCounter&&registry.Publish(entry->key)){
+ if(ok&&active.load(std::memory_order_acquire)&&registry.Current389(life389)&&c.frame==*CShadows::pFrameCounter&&registry.Publish(entry->key)){
   // Constructor fallback owns a normalized temporary, not the pre-call stack.
   // Preserve native classification/FF metadata and every illumination field.
   // Legacy callers retain their exact original two stack stores.
@@ -71,9 +73,8 @@ uint32_t PublishFreshPoint50(SafetyHookContext& regs,const model_effect_observer
  const shadow_cpu29::Scope cpu(shadow_cpu29::Phase::ModelPromote,128);
  if(!requested||!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||!PlayerShadowAllocation::Enabled())return 0;
  if(lock.test_and_set(std::memory_order_acquire)){++refused;return 0;}
- // Serialize final current evidence with registry publication. A native free
- // racing this scope follows the existing fail-closed OnFree contention path
- // and clears active; the final gate refuses native key/flag publication.
+ // Serialize producers. Atomic retirement remains available to native free
+ // callbacks; the lifetime epoch refuses publication across a concurrent free.
  const auto key=PublishFreshPointLocked50(regs,c,staged,descriptor,site,arguments,packetValid,owned79);
  lock.clear(std::memory_order_release);return key;
 }

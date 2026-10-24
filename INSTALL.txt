@@ -1,36 +1,52 @@
-Liberty's Shadows 2.0.6
+Liberty's Shadows 2.1.0
 By OnyxOak
 
-INSTALLATION
+INSTALLATION / UPDATING
 Requires GTA IV Complete Edition, an ASI loader and a working FusionFix install.
-Close GTA IV and back up your customized OnyxOak.ExtraNightShadows.ini.
-Copy both plugins and update folders beside GTAIV.exe. Keep one copy of the ASI
-and install the matching shaders. FusionFix, Volumetric Lights and DLSS-IV are
-separate downloads.
+The established playtested setup is Windows, CE 1.2.0.59 and Vulkan/DXVK with
+FusionFix. Other game editions/rendering arrangements are not newly certified.
+Close GTA IV and back up replaced files and your customized INI.
+Copy BOTH plugins and update folders beside GTAIV.exe, merging folders and
+replacing this mod's matching files. Keep FusionFix and your other installed mods.
+KEEP BOTH plugins/GTAIV.EFLC.FusionFix.asi AND
+plugins/OnyxOak.ExtraNightShadows.asi. They are different mods and both are needed
+for this package. "One copy" means one Liberty's Shadows ASI, without older
+duplicate Liberty's Shadows copies. Do not delete FusionFix or its INI.
+Install the matching shaders; mixing an older shader set with the new ASI can
+break the shadows. If an ASI loader already works, check it before adding another.
+FusionFix, Volumetric Lights and DLSS-IV are separate downloads.
+Complete Edition 1.2.0.43 has not been verified for this package; the established
+playtested executable is 1.2.0.59. A previous standalone/replacement release is
+not the installation model for this package.
 
 SETTINGS
-High is included, with vehicle shadow fallback and conservative caster culling
-enabled. Choose a preset in Graphics or edit the commented INI, then restart.
-Routine logging and profiling are disabled for ordinary play.
+High is the included full-lighting default. Low and Medium remain available
+through Graphics > Liberty's Shadows. Restart after changing the preset, features,
+Off/On or INI. Back up custom settings before using the new defaults; the updated
+INI adds the enabled PROXY_SHADOWS group for pedestrian and prop fallback shadows.
+The existing VEHICLE_BOX_SHADOWS fallback also remains enabled.
+Keep Shadow Quality and Night Shadows above Off, and enable FusionFix's
+Lampposts and Headlights Extra Night Shadows and Vehicle Night Shadows.
+Routine logging/profiling is off. See the included changelog for changes vs 2.0.6.
 
-LATEST LIGHTING CHANGES
-Supported street and park lamps now cast headlight shadows. Selected industrial,
-dock and airport light families retain their ground illumination on approach.
-Independent emitting lamps keep separate self-shadow exclusions, preventing
-record collisions that caused the confirmed flicker. See the included changelog.
+KNOWN ISSUES
+The placement of a few lights is off. Headlight shadows can flicker or cut off
+in some tunnels and on certain highway turns/bridge roads; this is still WIP.
+Performance can remain heavy in some scenes. OnyxOak reports around 65-70 FPS
+on average at night on his current setup; this is not a guaranteed benchmark.
 
-PERFORMANCE AND SUPPORT
-Further performance work remains. The latest lighting repair was reported to
-run slightly slower in the tested scene; no FPS improvement is claimed for it.
-Indoor competition, other edge-case flicker and some fixture beam shapes remain
-under refinement. Compatibility follows actual hooks and bindings; changed
-interfaces or conflicting hooks can still require an update.
-For troubleshooting, set SUPPORT / Logging=1, restart, reproduce once and send
-the log with your preset, location and installed lighting mods. Return Logging=0
-afterwards. Official support: https://www.nexusmods.com/gta4/mods/1459
+SUPPORT
+Report reproducible issues at https://www.nexusmods.com/gta4/mods/1459
+Include the mod version, preset, location, time/weather, other lighting mods
+and a short clip when possible. For a support log set SUPPORT / Logging=1,
+restart, reproduce once and attach plugins/OnyxOak.ExtraNightShadows.log.
+Return Logging=0 after collecting the log.
 
 CREDITS
-Created and maintained by OnyxOak. Special thanks to MrBulkinAleksey for the
-vehicle shadow-box fallback. Upstream and dependency credits/licenses are in
-Libertys-Shadows-licenses. Please credit OnyxOak and link the original mod when
-using its source. Source: https://github.com/onyxoak/fusionfix-extra-night-shadows
+Created and maintained by OnyxOak, with OpenAI Codex development assistance.
+Special thanks to Alexey (MrBulkinAleksey) for the pedestrian and prop shadow
+fallback and his original vehicle shadow fallback. Adapted and integrated into
+Liberty's Shadows by OnyxOak. FusionFix is by ThirteenAG and contributors;
+FusionShaders and other upstream/dependency credits and licenses are included
+in Libertys-Shadows-licenses. This is an unofficial modification.
+Source: https://github.com/onyxoak/fusionfix-extra-night-shadows

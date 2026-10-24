@@ -1,12 +1,9 @@
-# Shader sources
+# Shader sources for Liberty's Shadows 2.1.0
 
-world-local contains the corresponding unchanged material-shadow shader sources,
-assembly, upstream sources, licenses and rebuilding tools. scenery-fade contains
-the scenery transition patch and portable rebuilding recipe. vehicle-fallback
-contains the matching deferred-lighting rebuild for 2.0.6.
-
-On Windows with Python3 and d3dcompiler_47.dll, run:
-python shader-source/vehicle-fallback/BuildShader.py
-
-Output: shader-source/vehicle-fallback/output/deferred_lighting.fxc.
-Special thanks to MrBulkinAleksey; see source/vendor/MrBulkinAleksey.
+See ../BUILD.md for the current paired receiver build.
+casters contains the exact unchanged material shader inputs shipped with this
+version. world-local retains the original local-material source/assembly chain.
+vehicle-fallback and scenery-fade retain the source chain for the base receiver;
+the current supplemental generator is ../shader/BuildProxy278.py and the final
+headlight filtering append step is headlight-filter/BuildReceiver.py.
+Keep the complete matched shader set with the ASI.

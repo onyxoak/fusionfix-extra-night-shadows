@@ -1,0 +1,5 @@
+add_executable(final-caster374-tests tests/final-caster374-tests.cpp ${FIXTURE373_OUTPUTS})
+target_include_directories(final-caster374-tests BEFORE PRIVATE "${FIXTURE373_DIR}" .)
+target_compile_features(final-caster374-tests PRIVATE cxx_std_20)
+target_compile_options(final-caster374-tests PRIVATE /UNDEBUG /W4 /WX)
+add_test(NAME final-caster374 COMMAND final-caster374-tests)

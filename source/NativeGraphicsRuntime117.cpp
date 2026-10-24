@@ -2,6 +2,7 @@
 #include "NativeGraphicsMenu117.hpp"
 #include "MenuChainGuard117.hpp"
 #include "MenuSnapshot117.hpp"
+#include "MenuStartupReadiness300.hpp"
 // Frontend integration follows current hook ownership. No UI failure disables lighting.
 namespace native_ui117 {
 using namespace native_graphics117;
@@ -40,7 +41,7 @@ SafetyHookInline scrollHook,selectHook,processHook,valueHook,labelHook;
 std::atomic<bool> active{false};std::once_flag once;
 std::optional<Controller> controller;std::filesystem::path ini;Memory memory;
 uint32_t game{},screenScalar{},screenTables{},fillEntry{},appendEntry{};
-DWORD frontendThread{};uint64_t generationSerial{};
+std::atomic<DWORD> frontendThread{0};uint64_t generationSerial{};
 std::array<Receipt,2> receipts{};std::array<std::array<wchar_t,66>,ControlCount> values{};
 std::array<Snapshot,2> snapshots{};
 thread_local InputRouter input;bool publishing{},blocked{};
@@ -62,7 +63,10 @@ void UpdateValues() noexcept {
  }}catch(...){OutputDebugStringW(L"Liberty's Shadows: menu text update refused.\n");}
 }
 std::optional<Control> Owned(int32_t row,int32_t s) noexcept {
- if(blocked||!controller||GetCurrentThreadId()!=frontendThread||row<0)return {};
+ // Prepare publishes controller/bindings through active. Only the claimed
+ // frontend thread may inspect its ordinary mutable row/controller state.
+ if(!active.load(std::memory_order_acquire)||GetCurrentThreadId()!=frontendThread.load(std::memory_order_acquire)||row<0)return {};
+ if(blocked||!controller)return {};
  const auto current=Current();const auto slot=Slot(s);if(!current||*current!=s||!slot)return {};
  const auto& receipt=receipts[*slot];return receipt.Own(memory,Address(s),receipt.generation,unsigned(row));
 }
@@ -71,8 +75,10 @@ uint32_t AppendOwned(uint32_t descriptor,int argument) noexcept {
  __try{return reinterpret_cast<Append>(uintptr_t(appendEntry))(reinterpret_cast<void*>(uintptr_t(descriptor)),argument);}__except(EXCEPTION_EXECUTE_HANDLER){return 0;}
 }
 void OnFill(SafetyHookContext&) noexcept {
- const Preserve preserve;if(blocked||publishing||!active.load(std::memory_order_acquire))return;
- const auto current=Current();if(!current)return;const auto thread=GetCurrentThreadId();if(!frontendThread)frontendThread=thread;if(thread!=frontendThread)return;
+ const Preserve preserve;if(!active.load(std::memory_order_acquire))return;
+ const auto current=Current();if(!current)return;const auto thread=GetCurrentThreadId();DWORD unclaimed=0;
+ frontendThread.compare_exchange_strong(unclaimed,thread,std::memory_order_acq_rel,std::memory_order_acquire);
+ if(thread!=frontendThread.load(std::memory_order_acquire)||blocked||publishing)return;
  publishing=true;const auto slot=*Slot(*current);auto& previous=receipts[slot];auto& snapshot=snapshots[slot];Screen32 now{};
  if(memory.Read(Address(*current),&now,sizeof(now))&&Graphics(now)&&ArrayValid(now.options)){
   std::array<Option,RowLimit> rows{};
@@ -94,19 +100,19 @@ void OnFill(SafetyHookContext&) noexcept {
 }
 uint8_t __cdecl Scroll(int32_t row,int32_t accepted,int32_t direction,uint8_t* adjusted) noexcept {
  {const Preserve preserve;const auto current=Current();
-  if(current&&controller){const auto& receipt=receipts[*Slot(*current)];const auto result=input.Scroll(*controller,Owned(row,*current),row,accepted,direction,Address(*current),receipt.generation,true);if(result.handled){if(result.change==Change::Changed)controller->Persist([](const preset117::State& pending){return preset117::Save(ini,pending);});return result.nativeReturn;}}}
+  if(current&&GetCurrentThreadId()==frontendThread.load(std::memory_order_acquire)&&controller&&!blocked){const auto& receipt=receipts[*Slot(*current)];const auto result=input.Scroll(*controller,Owned(row,*current),row,accepted,direction,Address(*current),receipt.generation,true);if(result.handled){if(result.change==Change::Changed)controller->Persist([](const preset117::State& pending){return preset117::Save(ini,pending);});return result.nativeReturn;}}}
  return scrollHook.unsafe_ccall<uint8_t>(row,accepted,direction,adjusted);
 }
 uint8_t __cdecl Select(int32_t menu,int32_t row,uint8_t adjusted) noexcept {
  {const Preserve preserve;const auto current=Current();
-  if(current&&controller){const auto& receipt=receipts[*Slot(*current)];const auto result=input.Select(*controller,Owned(row,*current),menu,row,adjusted,Address(*current),receipt.generation,true);
+  if(current&&GetCurrentThreadId()==frontendThread.load(std::memory_order_acquire)&&controller&&!blocked){const auto& receipt=receipts[*Slot(*current)];const auto result=input.Select(*controller,Owned(row,*current),menu,row,adjusted,Address(*current),receipt.generation,true);
    if(result.handled){if(result.change==Change::SaveRequested||result.change==Change::Changed)controller->Persist([](const preset117::State& pending){return preset117::Save(ini,pending);});return result.nativeReturn;}}}
  return selectHook.unsafe_ccall<uint8_t>(menu,row,adjusted);
 }
 uint8_t __cdecl Process(int32_t menu) noexcept {
  std::optional<int32_t> current;Receipt receipt{};bool routed=false;
  {const Preserve preserve;current=Current();
-  if(current&&controller&&!blocked&&GetCurrentThreadId()==frontendThread){receipt=receipts[*Slot(*current)];routed=bool(Owned(receipt.first,*current));}}
+  if(current&&GetCurrentThreadId()==frontendThread.load(std::memory_order_acquire)&&controller&&!blocked){receipt=receipts[*Slot(*current)];routed=bool(Owned(receipt.first,*current));}}
  if(routed){
   bool refresh=false,outer=false;std::optional<InputRouter::Scope> scope;
   {const Preserve preserve;scope.emplace(input,menu,Address(*current),receipt.generation,receipt.active);outer=processDepth++==0;}
@@ -125,7 +131,7 @@ wchar_t* __cdecl Value(int32_t menu,int32_t screen,int32_t mode,int32_t row) noe
 }
 const char* __cdecl Label(const char* label,wchar_t* destination) noexcept {
  {const Preserve preserve;const auto current=Current();
-  if(current&&label&&destination&&frontendThread==GetCurrentThreadId()){
+  if(current&&label&&destination&&frontendThread.load(std::memory_order_acquire)==GetCurrentThreadId()){
    const auto& receipt=receipts[*Slot(*current)];
    for(unsigned n=0;n<PublishedControlCount121;++n){const auto published=PublishedControl121(n);const auto row=receipt.first+n;const auto address=uint64_t(receipt.array.data)+uint64_t(row)*sizeof(Option)+offsetof(Option,label);
     if(address==reinterpret_cast<uintptr_t>(label)&&Owned(int32_t(row),*current)==published){
@@ -200,17 +206,19 @@ void RetryMenu117(uintptr_t game,const uint8_t* original,size_t bytes) noexcept 
  struct Unlock {~Unlock(){menuAttemptLock117.clear(std::memory_order_release);}} unlock;
  if(!menuPending117.load(std::memory_order_acquire))return;
  const auto now=GetTickCount64();if(menuAttempts117&&now-menuLastAttempt117<500)return;menuLastAttempt117=now;++menuAttempts117;
- if(backendOwner233Hook&&backendOwner233Hook()){
+ {
   // FF asynchronously installs its frontend hooks. Do not arm competing UI
   // hooks before its known entry chains exist. This bounded poll does no I/O.
-  bool ready=true,pendingNative=false;for(const auto rva:{0x4b5e30u,0x4bfe90u,0x4c0020u,0x4bae80u}){std::array<uint8_t,32> live{};
+  std::array<menu_startup300::Entry,4> entries{};unsigned index{};
+  for(const auto rva:{0x4b5e30u,0x4bfe90u,0x4c0020u,0x4bae80u}){std::array<uint8_t,32> live{};
    const bool read=original&&uint64_t(rva)+live.size()<=bytes&&native_ui117::memory.Read(uint32_t(game+rva),live.data(),live.size());
    const bool native=read&&!std::memcmp(live.data(),original+rva,live.size());
-   ready&=read&&(live[0]==0xe9||native);pendingNative|=native;
+   entries[index++]=!read?menu_startup300::Entry::Unreadable:native?menu_startup300::Entry::Native:
+    live[0]==0xe9?menu_startup300::Entry::Chained:menu_startup300::Entry::Changed;
   }
-  if(ready&&pendingNative&&menuAttempts117<40)return;
-  if(!ready&&menuAttempts117<40)return;
-  if(!ready){menuPending117=false;MenuEvent233("GRAPHICS_MENU233_REFUSED","menu_entry_chain_unreadable_or_changed lighting_stays_active=1");OutputDebugStringW(L"Liberty's Shadows: frontend owner not ready; lighting stays active.\n");return;}
+  const auto decision=menu_startup300::Evaluate(entries,menuAttempts117);
+  if(decision==menu_startup300::Decision::Wait)return;
+  if(decision==menu_startup300::Decision::Refuse){menuPending117=false;MenuEvent233("GRAPHICS_MENU233_REFUSED","menu_entry_chain_unreadable_or_changed lighting_stays_active=1");OutputDebugStringW(L"Liberty's Shadows: frontend owner not ready; lighting stays active.\n");return;}
  }
  menuPending117=false;
  try{std::call_once(native_ui117::once,[&]{try{native_ui117::Prepare(game,original,bytes,module);}catch(const std::exception& error){native_ui117::Refuse();MenuEvent233("GRAPHICS_MENU233_REFUSED",error.what());}catch(...){native_ui117::Refuse();MenuEvent233("GRAPHICS_MENU233_REFUSED","menu_hook_connection_failed lighting_stays_active=1");}});}catch(...){native_ui117::Refuse();MenuEvent233("GRAPHICS_MENU233_REFUSED","menu_hook_initialization_failed lighting_stays_active=1");}
@@ -223,8 +231,8 @@ void EngineActivated117(uintptr_t game,const uint8_t* original,size_t bytes) noe
  }catch(...){native_ui117::Refuse();}
 }
 DWORD FrontendOnly117(HMODULE addon) noexcept {
- // Reuse the loader's bounded startup worker. Off never starts a lighting
- // manager, preparation service, shadow frame observer or selection worker.
+ // Run on the existing startup worker, independently of the first gameplay
+ // frame. In Off this still starts no lighting or shadow-selection service.
  const native_ui117::Preserve preserve;
  try{
   const auto ini=native_ui117::image117::onyxoak::pe::ModulePath(addon).replace_extension(L".ini");

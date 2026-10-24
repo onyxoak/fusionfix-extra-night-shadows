@@ -55,7 +55,7 @@ alignas(64) uint8_t keyStorage[64]{};
 struct Registry {bool Configure(uint32_t){return true;}} lampRegistry;
 #include "startup129-prepare.inc"
 std::string Read(const std::filesystem::path& path){std::ifstream f(path);return {std::istreambuf_iterator<char>(f),{}};}
-void Reset(){startupDetails213.clear();startupMismatch129={};startupAdviceEvidence210={};startupFailureAttempt129.clear();freeObserver={};dualPre={};dualPost={};singlePre={};}
+void Reset(){startup_progress274::Set(startup_progress274::Stage::Unknown);startupDetails213.clear();startupMismatch129={};startupAdviceEvidence210={};startupFailureAttempt129.clear();freeObserver={};dualPre={};dualPost={};singlePre={};}
 int Run(){
  const auto folder=std::filesystem::current_path()/"startup129-output";
  assert(!std::filesystem::exists(folder));std::filesystem::create_directory(folder);
@@ -139,6 +139,24 @@ int Run(){
  startup_guidance210::Evidence unsafeHash210;unsafeHash210.SetHash("C:\\Users\\Private\\secret");
  assert(startup_guidance210::Help("user_secret_token",unsafeHash210).find("secret")==std::string::npos);
  unsafeHash210.SetHash(std::string(64,'z'));assert(startup_guidance210::Help("startup_exception",unsafeHash210).find("volumetric_sha256=")==std::string::npos);
+ // Newer production refusal codes must survive the quiet fatal path.
+ for(const char* code274:{"boxes216_paired_shader_missing","pole_depth244_registered_local_source_unavailable","pole_geometry251_native_call"}){
+  Reset();const auto file274=folder/(std::string(code274)+".log");
+  log=std::make_unique<SupportLog>(file274,0);
+  startup_progress274::Set(startup_progress274::Stage::PoleHooks);
+  StartupFailure129(code274);const auto actual274=Read(file274);
+  assert(actual274.find(std::string("error=")+code274)!=std::string::npos);
+  assert(actual274.find("startup_stage=lamp_shadow_hooks")!=std::string::npos);
+  assert(actual274.find("error=startup_exception")==std::string::npos);
+  assert(actual274.size()<512);
+ }
+ Reset();const auto unknown274=folder/"foreign274.log";log=std::make_unique<SupportLog>(unknown274,0);
+ startup_progress274::Set(startup_progress274::Stage::GameBindings);
+ StartupFailure129("C:\\Users\\Private\\secret");const auto actualUnknown274=Read(unknown274);
+ assert(actualUnknown274.find("error=startup_exception")!=std::string::npos);
+ assert(actualUnknown274.find("startup_stage=native_game_bindings")!=std::string::npos);
+ assert(actualUnknown274.find("Private")==std::string::npos&&actualUnknown274.find("secret")==std::string::npos);
+ assert(std::string(startup_progress274::Name(static_cast<startup_progress274::Stage>(999)))=="unknown");
  // Successful guard checks remain quiet; advice does not poll or open files.
  Reset();const auto quietPath210=folder/"success210.log";log=std::make_unique<SupportLog>(quietPath210,0);
  RecordVolumetric210(startup_guidance210::Volume::Accepted,volumeHash210);

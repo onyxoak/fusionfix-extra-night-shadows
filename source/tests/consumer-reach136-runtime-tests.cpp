@@ -15,7 +15,7 @@ namespace PlayerShadowAllocation {
  fusionfix::shadows::ShadowView ReadView(const rage::grcViewport*){fusionfix::shadows::ShadowView v{};v.valid=validView;for(unsigned i=0;i<4;++i)v.view[i][i]=v.projection[i][i]=1;return v;}
 }
 inline unsigned ownerCalls=0,denyOwnerAt=0;inline bool staleFrame=false;
-bool VisibleReceiverSource133(const rage::CLightSource& l,unsigned,rage::CLightSource*,uint32_t,uint32_t)noexcept{++ownerCalls;if(staleFrame)++CShadows::frame;return (l.mFlags&0x500)==0&&ownerCalls!=denyOwnerAt;}
+bool VisibleConsumerSource368(const rage::CLightSource& l,unsigned,rage::CLightSource*,uint32_t,uint32_t)noexcept{++ownerCalls;if(staleFrame)++CShadows::frame;return (l.mFlags&0x500)==0&&ownerCalls!=denyOwnerAt;}
 namespace ConsumerReach136 {inline bool requested=true;bool Authorize(const consumer_shadow75::Packet&,uint32_t)noexcept;}
 #include "consumer136-auth.inc"
 int main(){

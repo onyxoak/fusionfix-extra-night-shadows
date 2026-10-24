@@ -2,10 +2,12 @@
 // construction, map selection/resolution/refresh and illumination stay.
 #include "core/ReceiverCasterCull226.hpp"
 #include "core/NativeBounds229.hpp"
+#include "core/BuildingCasterBounds375.hpp"
 namespace ReceiverCull226 {
-bool requested242=false;
+bool requested242=false,startupTight271=false;
 std::atomic<bool> tightHull241{false};std::atomic<bool> mode{false};bool prepared=false,experimental=false;
 bool nativeBounds229=false;
+std::atomic<uint32_t> tightenedScopes266{},addedPlanes266{};
 struct Binding {bool valid{};uint32_t frame{},thread{};receiver_cull226::Volume volume{};uint32_t seen{},culled{},unknown{};std::array<uint32_t,4> types{},typeCulled{};};
 thread_local Binding binding;
 std::atomic<uint32_t> scopes{},validScopes{},seen{},culled{},unknown{},scopeThread{},allocationThread{};
@@ -49,18 +51,29 @@ bool Visit(uintptr_t entity,uint32_t type) noexcept {
   float p[3]{};memcpy(p,body.data()+0x10,sizeof(p));reject=receiver_cull226::OutsideRotatedOrigin(binding.volume,lo,hi,{p[0],p[1],p[2]});
  }
  if(!reject)return false;
+ //6314E0 supplies a model sphere, not the AABB above. Only omit a building
+ // when BOTH conservative native/model envelopes miss the receiver hull.
+ // Keep the extra read and math off the ordinary AABB-intersects path.
+ std::array<uint8_t,16> nativeSphere375{};
+ if(!read(uintptr_t(info)+0x10,nativeSphere375.data(),nativeSphere375.size())){++binding.unknown;return false;}
+ float origin375[3]{};memcpy(origin375,body.data()+0x10,sizeof(origin375));
+ if(!pose){float heading375{};memcpy(&heading375,body.data()+0x1c,4);if(!std::isfinite(heading375)){++binding.unknown;return false;}}
+ const auto envelope375=building_bounds375::Enclose(nativeSphere375,matrix,pose!=0,{origin375[0],origin375[1],origin375[2]});
+ if(!receiver_bounds229::Outside(binding.volume,envelope375))return false;
  // Re-read state before omitting a native draw. No persistent entity or model
  // pointer cache; streaming/replacements/poses cannot authorize later frames.
  std::array<uint8_t,0x34> again{};std::array<float,8> againBounds{};uint32_t againInfo{};
  if(!read(entity,again.data(),again.size())||again!=body||!read(game+0xe95cd8+uint32_t(model)*4,&againInfo,4)||againInfo!=info||
     !read(uintptr_t(info)+0x20,againBounds.data(),sizeof(againBounds))||againBounds!=bounds){++binding.unknown;return false;}
+ std::array<uint8_t,16> againSphere375{};
+ if(!read(uintptr_t(info)+0x10,againSphere375.data(),againSphere375.size())||againSphere375!=nativeSphere375){++binding.unknown;return false;}
  if(pose){std::array<float,16> againMatrix{};if(!read(pose,againMatrix.data(),sizeof(againMatrix))||againMatrix!=matrix){++binding.unknown;return false;}}
  if(*CShadows::pFrameCounter!=binding.frame){++binding.unknown;return false;}
  ++binding.culled;++binding.typeCulled[entityType-1];return true;
 }
 void EnableConfigured242() noexcept {
  if(!prepared||!requested242)return;
- tightHull241.store(true,std::memory_order_release);
+ tightHull241.store(startupTight271,std::memory_order_release);
  mode.store(true,std::memory_order_release);
 }
 void Prepare() noexcept {
@@ -75,7 +88,7 @@ void Prepare() noexcept {
   nativeBounds229=true;
   receiverCull226=Visit;prepared=true;EnableConfigured242();
   Event(1,"RECEIVER_CULL226_PREPARED","native_model_and_physical_bounds229=1 main_view_hull=1 receiver_reflection_validation_pending=1");
- if(requested242)Event(1,"CASTER_CULL242_CONFIG","enabled=1 tight_hull=1 restart_required=1");
+ if(requested242)Event(1,"CASTER_CULL242_CONFIG",startupTight271?"enabled=1 tight_hull=1 restart_required=1":"enabled=1 tight_hull=0 restart_required=1");
  }catch(const std::exception& e){prepared=false;mode.store(false);tightHull241.store(false);Event(1,"RECEIVER_CULL226_REFUSED",e.what());}
 }
 class Scope {
@@ -103,6 +116,13 @@ public:
   const auto view=PlayerShadowAllocation::ReadView(reinterpret_cast<const rage::grcViewport*>(uintptr_t(object)+0x4a0));
   if(!view.valid){++reasons[6];return;}
   auto volume=receiver_cull226::Prepare(view,{source[0],source[1],source[2]});
+  // Keep the complete light-to-visible-receiver hull. The switch must affect
+  // this queued view's geometry, rather than only its configuration state.
+  if(tightHull241.load(std::memory_order_relaxed)){
+   const auto before=volume.count;
+   receiver_cull226::Tighten241(volume,view,{source[0],source[1],source[2]});
+   if(volume.count>before){++tightenedScopes266;addedPlanes266+=volume.count-before;}
+  }
   if(!volume.count||*CShadows::pFrameCounter!=frame){++reasons[7];return;}
   binding.valid=true;binding.frame=frame;binding.thread=thread;binding.volume=volume;++validScopes;
  }

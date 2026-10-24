@@ -7,6 +7,7 @@
 #include <cstring>
 #include <iostream>
 #include "core/VehicleBoxFallback216.hpp"
+#include "core/VehicleHandoff317.hpp"
 #include "core/ShadowFloatingPointState.hpp"
 namespace rage{struct VehiclePool{void* m_aStorage{};void* m_aFlags{};int m_nSize{},m_nStorageSize{};};}
 namespace ModelEffectObserver{struct LastErrorScope{DWORD previous=GetLastError();~LastErrorScope(){SetLastError(previous);}};}
@@ -26,6 +27,14 @@ template<class T>bool Copy(uintptr_t at,T& out)noexcept{
  return false;
 }
 #include "fallback-validate224.inc"
+// This fixture isolates the production negative-owner gate and fresh vehicle/
+// occupant generation checks. Supply a fixed authenticated pass boundary using
+// the REAL plan exclusion policy; actual native source/atlas provenance is
+// exercised separately by vehicle-handoff317-runtime-tests.
+vehicle_handoff317::Plan fixturePlan317;
+bool ExcludePlan317(uint32_t key,uint32_t entity,uint32_t type) noexcept {
+ return fixturePlan317.Exclude(1,1,CShadows::frame,GetTickCount(),key,entity,type,Validate);
+}
 #include "fallback-exclude224.inc"
 }
 int main(){
@@ -39,8 +48,10 @@ int main(){
  settings.perCar=0;
  const auto start=GetTickCount()-1600u;
  vehicle_box216::Light lamp{{0,0,8},20,10,9,4,0,3,1};
- for(unsigned frame=1;frame<=100;++frame){state.Begin(frame,start+frame*16,0);state.Select(lamp,&fixtureCar224,1,{},{},false,settings,Validate);}
+ vehicle_box216::Output selected224{};
+ for(unsigned frame=1;frame<=100;++frame){state.Begin(frame,start+frame*16,0);selected224=state.Select(lamp,&fixtureCar224,1,{},{},false,settings,Validate);}
  CShadows::frame=100;
+ assert(selected224.count==1);fixturePlan317={1,1,CShadows::frame,GetTickCount(),lamp.key,selected224,{}};
  assert(state.MayContainOwner224(fixtureCar224.owner));
  uint32_t absent=0x70000000;while(state.MayContainOwner224(absent))absent+=0x320;
  pools=copies=frameReads=0;SetLastError(224);
@@ -49,6 +60,7 @@ int main(){
  assert(Exclude(9,fixtureCar224.owner,2));assert(pools>0&&frameReads==1);
  liveFlag=4;assert(!Exclude(9,fixtureCar224.owner,2));liveFlag=3;
  assert(Exclude(9,0x300000,3));
+ liveFlag=4;assert(!Exclude(9,0x300000,3));liveFlag=3;assert(Exclude(9,0x300000,3));
  state.Begin(1,GetTickCount()+5000,0);assert(!state.MayContainOwner224(fixtureCar224.owner));
- std::cout<<"PASS actual fallback Validate/Exclude: 20,000 negative calls avoid pool reads; absence filter avoids frame query; matching owner and occupant keep fresh generation checks. Not game FPS proof.\n";
+ std::cout<<"PASS actual fallback Validate/Exclude: 20,000 negative calls avoid pool reads; absence filter avoids frame query; matching owner and occupant keep fresh generation checks through the real317 plan policy at a fixed authenticated pass boundary. Native atlas provenance is tested separately. Not game FPS proof.\n";
 }

@@ -1,10 +1,17 @@
 # Configuration
 
-Close GTA IV before editing plugins/OnyxOak.ExtraNightShadows.ini, then restart.
-High is included, with full lighting, vehicle shadow fallback and conservative
-shadow-caster culling. Choose Low or Medium for a lighter preset; individual
-feature settings apply with Custom. The commented INI explains every setting.
+Settings are stored in `plugins/OnyxOak.ExtraNightShadows.ini` beside the ASI.
+Choose a preset through the game's Graphics menu or edit the INI after closing
+GTA IV. Restart after editing the INI.
 
-SUPPORT / Logging=1 enables a support log. Return it to0 after troubleshooting.
-Functional lamp repairs do not require diagnostic logging. See the player
-README and changelog for installation, credits and remaining limitations.
+The file groups settings by lighting feature and explains each option. High is
+the included preset. Lower presets reduce the lighting feature set and cost.
+Back up a customized INI before replacing it with a new package's defaults.
+
+The vehicle shadow-box fallback is controlled by the VEHICLE_BOX_SHADOWS
+section. Set Enabled to 0 or 1 to disable or enable it, then restart.
+
+For troubleshooting fresh-copy behavior, SUPPORT / ContainedReads236=0 uses
+the legacy mapping-query path. Lighting remains enabled.
+
+ReceiverCasterCulling=1 under [SUPPORT] enables the conservative receiver/light-hull test after native hook and bounds checks succeed. Default0; restart required. Set0 to disable it. Lighting and vehicle fallback have separate settings. Offscreen/reflection coverage is still being tested.

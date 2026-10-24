@@ -1,21 +1,431 @@
 {
-  "version": "2.0.6",
-  "corresponding_source_archive_sha256": "ec70cfaa2e84933bdb02a04e596c9f8558e74592e8ce2fd0f1a318ecc8fd662c",
+  "version": "2.1.0",
+  "corresponding_source_archive_sha256": "a5b9724099c3b5691cdac3cfa27a6c5b0c122afe5686a60f8cec6324ded66671",
   "files": [
     {
+      "path": "BUILD.md",
+      "bytes": 1623,
+      "sha256": "52e17f7e54f5fe5831a18b93fde6038d91b6590708e90921eed1fed3097d5a2f"
+    },
+    {
       "path": "Build.cmd",
-      "bytes": 298,
-      "sha256": "ce4da3b8d200cb5bf5115ca1fa13693eeac6e7ad7d6aedd5e67b901a929dccc1"
+      "bytes": 436,
+      "sha256": "60ad6b8e97dd1877770f78297997438cb13e273eae136ef09daa69eae7e54e38"
+    },
+    {
+      "path": "CHANGELOG-2.1.0.txt",
+      "bytes": 2141,
+      "sha256": "1ca38afd5a8196e18c43d994e3b8a0e05fd7f44afab8a615862a22efca71fa52"
     },
     {
       "path": "RunTests.py",
       "bytes": 1530,
-      "sha256": "72dc5a848156a38b987cf68d28728293e4dbec334b23775b4c7cbdf077c35eba"
+      "sha256": "79afef727918b07df9abda674bfd9dccffe12ebe889bc9b5487747b389b9d2b4"
+    },
+    {
+      "path": "licenses/ASI-attribution.md",
+      "bytes": 2934,
+      "sha256": "f18e80b0bb773a4b05ce02d02d2b93121fb78ce80dc241511584c3151220a052"
+    },
+    {
+      "path": "licenses/FusionShaders-GPL-3.0.txt",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "licenses/Libertys-Shadows-GPL-3.0.txt",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "licenses/MrBulkinAleksey-GPL-3.0.txt",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "licenses/Proxy278-attribution.txt",
+      "bytes": 961,
+      "sha256": "dac2f3483e1b3a4735218f7a7975e509cb32b03de2c644c8540205ffc5ca22e3"
+    },
+    {
+      "path": "licenses/SafetyHook-Boost-1.0.txt",
+      "bytes": 1359,
+      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951"
+    },
+    {
+      "path": "licenses/Shader-attribution.md",
+      "bytes": 1071,
+      "sha256": "e8a2be6d968efa550b9e26d5bbfc39058dcbc53bf8a5afc83985219167a18b0c"
+    },
+    {
+      "path": "licenses/Zydis-MIT.txt",
+      "bytes": 1145,
+      "sha256": "77f4584207ed4f10ca1455dfdd25264687321221692f37761e3c7d62100e3d9e"
     },
     {
       "path": "shader-source/README.md",
-      "bytes": 576,
-      "sha256": "e62b4152d560326e83309c417a2b4f6e416508180ed3f8761584c585c0fb96be"
+      "bytes": 540,
+      "sha256": "506a5905dd73233e8a3bd1b9bc22016035310e8ba22c65b3c72f2a0546cbee77"
+    },
+    {
+      "path": "shader-source/casters/gta_cubemap_reflect.fxc",
+      "bytes": 55776,
+      "sha256": "7e1e4fc2073d48e929a9197d1e251d7556eb860d04ecee5e391c0ab732158ee8"
+    },
+    {
+      "path": "shader-source/casters/gta_cutout_fence.fxc",
+      "bytes": 58609,
+      "sha256": "444812c7060bfca1b0dafefd6cbfdaaf02fc3bf256e7f2da59fe9a642cc16f70"
+    },
+    {
+      "path": "shader-source/casters/gta_decal.fxc",
+      "bytes": 56798,
+      "sha256": "c3bbd5f193bf879f2984c5da87581e426d020c6b8f83eecfc2374a5ecaa789cc"
+    },
+    {
+      "path": "shader-source/casters/gta_decal_amb_only.fxc",
+      "bytes": 54745,
+      "sha256": "39f0b99672d989b3de775d31ddf009998942a3699b499eb15fb6ce2861aa2ebf"
+    },
+    {
+      "path": "shader-source/casters/gta_decal_dirt.fxc",
+      "bytes": 56041,
+      "sha256": "a182fd4f594ad858d07246c96510b3265d6b205c918c4100ceee7bb619b606fa"
+    },
+    {
+      "path": "shader-source/casters/gta_decal_glue.fxc",
+      "bytes": 56958,
+      "sha256": "9a95e5575e86ca41ad0afa716c5a15856482ffcc33e2479affeaa5da6b30472b"
+    },
+    {
+      "path": "shader-source/casters/gta_decal_normal_only.fxc",
+      "bytes": 59567,
+      "sha256": "9c7452aedb0d77094fa0aad45ba4d4efeae10dbf82b7b9da924804b5cf9cc89d"
+    },
+    {
+      "path": "shader-source/casters/gta_default.fxc",
+      "bytes": 58672,
+      "sha256": "d359c2e218db93d8c4927c61f70e6e7fe1c775a3559a1f12dd6de34dcd1963a8"
+    },
+    {
+      "path": "shader-source/casters/gta_diffuse_instance.fxc",
+      "bytes": 33011,
+      "sha256": "2e7640743ffea61cf5017fc0b8b03f94c2c1a5cb9ea95c7e629f6850ac68e6c2"
+    },
+    {
+      "path": "shader-source/casters/gta_emissive.fxc",
+      "bytes": 35389,
+      "sha256": "d63e1d93e43ff01d7311b65f8e29647e5ccf1d4683a51939aa90792eefffbcec"
+    },
+    {
+      "path": "shader-source/casters/gta_emissivenight.fxc",
+      "bytes": 35858,
+      "sha256": "7aabe1c044e1e2c36679e53ecd2976d7fe512209186b874fa1f3f946f7ea9c97"
+    },
+    {
+      "path": "shader-source/casters/gta_emissivestrong.fxc",
+      "bytes": 35499,
+      "sha256": "0be573e2cb336c0321d10ee6d913f829907c7c1cf544263449e28943399c2485"
+    },
+    {
+      "path": "shader-source/casters/gta_glass.fxc",
+      "bytes": 60754,
+      "sha256": "e013bb82f1975de7f61f5f7fbccf84e71236fa5867411fad8ff4117d822bf4fd"
+    },
+    {
+      "path": "shader-source/casters/gta_glass_emissive.fxc",
+      "bytes": 36219,
+      "sha256": "58ffc4b6350b7ecb0193b02bdd60ae7fa58bb52ad09a10abf920300042aecba7"
+    },
+    {
+      "path": "shader-source/casters/gta_glass_emissivenight.fxc",
+      "bytes": 36495,
+      "sha256": "a02aa02e32673568f91b02e437242e177949c37202ade36d351c96b7ee8c8747"
+    },
+    {
+      "path": "shader-source/casters/gta_glass_normal_spec_reflect.fxc",
+      "bytes": 61657,
+      "sha256": "d6fbe76579069d8b01acd6a37be7bbc9325edb145d8a07286831fcb3b4955fc8"
+    },
+    {
+      "path": "shader-source/casters/gta_glass_reflect.fxc",
+      "bytes": 58019,
+      "sha256": "99f43db26c03b520dbe387f9a78117feb7ed2bd777dfe8ba8d2b4ffe7ed2d71b"
+    },
+    {
+      "path": "shader-source/casters/gta_glass_spec.fxc",
+      "bytes": 56852,
+      "sha256": "f9d190509558b0a3f8e76480d6a5a02776c3dc4c8f3344153038aa2a5f5a3f9b"
+    },
+    {
+      "path": "shader-source/casters/gta_hair_sorted_alpha.fxc",
+      "bytes": 44514,
+      "sha256": "9a7ba65b3c88f07194e589ee8f8ecb6285552322fbec318b1be365c3fdbef068"
+    },
+    {
+      "path": "shader-source/casters/gta_hair_sorted_alpha_exp.fxc",
+      "bytes": 43784,
+      "sha256": "ee62746091a52fff88f3548f14ab53cfcf75a196678b9a4dea8c02054618943b"
+    },
+    {
+      "path": "shader-source/casters/gta_normal.fxc",
+      "bytes": 63942,
+      "sha256": "5f3f32d45b88cf9eccf122e67f87f16e2c64fcec1f4ec394c6031216938b606a"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_cubemap_reflect.fxc",
+      "bytes": 62618,
+      "sha256": "8c2a8ed56550eb3f89e2a9174ebe68ba5bc868f6528b6fb76e6c3d972a92f676"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_decal.fxc",
+      "bytes": 64122,
+      "sha256": "b4cea972d82322ee74f7963a082e3f2d3e4acccf552536a47275dc8520fefd69"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_reflect.fxc",
+      "bytes": 62546,
+      "sha256": "a029a6cdd367b0a712707f9c5fd66caac5d63b9a11d7150f583a9416ce8212d3"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_reflect_alpha.fxc",
+      "bytes": 62482,
+      "sha256": "949edc0fe019918a0103006e44a78c8491354ab1328a1c9699fedcbc14fb947e"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_reflect_decal.fxc",
+      "bytes": 62742,
+      "sha256": "258169fd848f4ec1d8e5fd5c85fc8ff38301633af61a1b043e9467c2c5cf579a"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec.fxc",
+      "bytes": 64845,
+      "sha256": "c2139c57f817fdc9f4303e51febb79c7c36825fb04624dc5a2d80684bcf844c0"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec_cubemap_reflect.fxc",
+      "bytes": 66441,
+      "sha256": "a61a6dce6e4433cfe321c57db4e2baf0732330c631b8455dcd493dad40322f9e"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec_decal.fxc",
+      "bytes": 65025,
+      "sha256": "c39a4e99e25fbc8a83c38d6faa5e9d42fc720628ffe2b1f24013637f8569abe4"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec_reflect.fxc",
+      "bytes": 67417,
+      "sha256": "d045d6f0711fdea6e8bba43cb2f4b95470a9289c15aa1be8b1e3150a5732fbcb"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec_reflect_decal.fxc",
+      "bytes": 67613,
+      "sha256": "2898ed066a2a18a55a0c36562d982eef6627a784c84b8c9149a78b3979cd83f1"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec_reflect_emissive.fxc",
+      "bytes": 40898,
+      "sha256": "78c903b5dff4f54a51e1c6c7147bdb3794433da19ac9ba8a0a5403aee7cc477a"
+    },
+    {
+      "path": "shader-source/casters/gta_normal_spec_reflect_emissivenight.fxc",
+      "bytes": 41122,
+      "sha256": "d2e6d823c6a326bbcdfa08b04646ca07a80f574fc08af54ce74a00d4ff162ce9"
+    },
+    {
+      "path": "shader-source/casters/gta_parallax.fxc",
+      "bytes": 65721,
+      "sha256": "ab01044ac642ae1ef0c24cec8a32a67fbea01222f151604b437c17c98c6ee2c8"
+    },
+    {
+      "path": "shader-source/casters/gta_parallax_specmap.fxc",
+      "bytes": 66624,
+      "sha256": "ff3f8aa3959e47d8bef4b40dbc015e03e782492cf2bb100806f85993258ee8c9"
+    },
+    {
+      "path": "shader-source/casters/gta_parallax_steep.fxc",
+      "bytes": 66621,
+      "sha256": "6061593659828d462be96287366d9fb0be1d5f601dddf50983285f2c41958bef"
+    },
+    {
+      "path": "shader-source/casters/gta_ped.fxc",
+      "bytes": 45442,
+      "sha256": "ef201fd018543d346b9cb1014c41c4d82d4beba0eeccdbf20b0364cc39d53a90"
+    },
+    {
+      "path": "shader-source/casters/gta_ped_reflect.fxc",
+      "bytes": 46459,
+      "sha256": "11fed5921073343a6f998c05b6c58f235cf4d5fc2219b222bde1e1fa2e6fb447"
+    },
+    {
+      "path": "shader-source/casters/gta_ped_skin.fxc",
+      "bytes": 46095,
+      "sha256": "37c0b452acf2e72eb1a8eece49051e811b8aed8a3bcb98767dd002e34095d31e"
+    },
+    {
+      "path": "shader-source/casters/gta_ped_skin_blendshape.fxc",
+      "bytes": 52343,
+      "sha256": "336b9eadd9d9fa2911694de998980f9dcb412ae4ab6bbc87b28318cbb6640c01"
+    },
+    {
+      "path": "shader-source/casters/gta_projtex.fxc",
+      "bytes": 87094,
+      "sha256": "2b49e32cdc4c6bbe2d05a906ae09857869021959a63ba2a546aee930feed33f1"
+    },
+    {
+      "path": "shader-source/casters/gta_projtex_steep.fxc",
+      "bytes": 88106,
+      "sha256": "592dc27460eaca2af70d2ad18d5e1f1e602875dc4fffee01beedd04ef99bcbfc"
+    },
+    {
+      "path": "shader-source/casters/gta_reflect.fxc",
+      "bytes": 59882,
+      "sha256": "e5444d648d2044e2d06be967535cc886fc309d78af349be9ee03b14b95672427"
+    },
+    {
+      "path": "shader-source/casters/gta_reflect_decal.fxc",
+      "bytes": 59855,
+      "sha256": "9957b20cb3be979921f7fab1a5650d60b33910ac910811c60db77f7de6b4d9a9"
+    },
+    {
+      "path": "shader-source/casters/gta_rmptfx_mesh.fxc",
+      "bytes": 57772,
+      "sha256": "647a08f250d1843bc4040017f58f342a400b99356d1f0c29bb47696dad855615"
+    },
+    {
+      "path": "shader-source/casters/gta_spec.fxc",
+      "bytes": 62600,
+      "sha256": "1790419c4b72ce6ca76b65b4f3b7e9db7da6bc5eabdde33dbeb0bf35b2eee381"
+    },
+    {
+      "path": "shader-source/casters/gta_spec_decal.fxc",
+      "bytes": 62656,
+      "sha256": "5ba2f2d2197064afc1364a26f40fd457a62363a60ffd0ced09ef7273a2510be7"
+    },
+    {
+      "path": "shader-source/casters/gta_spec_reflect.fxc",
+      "bytes": 63738,
+      "sha256": "cc55c9af9d14c7cb3aa4beb65e5630396dd2386653e804cf4f5fa5cbba8e7183"
+    },
+    {
+      "path": "shader-source/casters/gta_spec_reflect_decal.fxc",
+      "bytes": 63806,
+      "sha256": "1894b2bf7ee9d9e5196b5676a7373a56731ba811cd76562b6f81bc01a3bffd3c"
+    },
+    {
+      "path": "shader-source/casters/gta_trees.fxc",
+      "bytes": 12226,
+      "sha256": "3ba661ffe1a913bd789b6ac65be493a90a2fc869c90f49bcff7ea7abe26f0f2a"
+    },
+    {
+      "path": "shader-source/casters/gta_trees_extended.fxc",
+      "bytes": 13796,
+      "sha256": "ee6a564b8d06b9d27cf0beaf6df30d196ef9ca40c3d77fe31aa55be779abc6e2"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_basic.fxc",
+      "bytes": 46275,
+      "sha256": "afcbbacb477b4abdc393349aed4447dca22f605cd0bbc6acd0698e3b24732701"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_chrome.fxc",
+      "bytes": 75062,
+      "sha256": "9c6cab9aba232e7692baa4d4bcc07b357a1c7ddd879e941a164913eba766a8d9"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_generic.fxc",
+      "bytes": 75725,
+      "sha256": "22678fe85addb4749acefb8b0aca88df79c4933318cf4d53d6c1c8e16a030259"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_interior.fxc",
+      "bytes": 75197,
+      "sha256": "901c29bf73e83d12a37fde73d64f9b67102b8bb40955f6234773168a572a17fb"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_interior2.fxc",
+      "bytes": 73388,
+      "sha256": "09992be10a8763fda6c62e12f405c1756f2ccc306b8d47164b5894269f816550"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_lightsemissive.fxc",
+      "bytes": 76962,
+      "sha256": "b665e449c9083b18dea372c3bf09e14acbda3b82658016c6d412116eb3202871"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_mesh.fxc",
+      "bytes": 76793,
+      "sha256": "d47f94221b9f9cd7fd8e40de7417a99d56dd1915a07c7d8646277169200207ab"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_paint1.fxc",
+      "bytes": 76342,
+      "sha256": "90e317ebba216a72aac2e3ff50d58ce6f5373229a2a4199351d6482c2db23a6b"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_paint2.fxc",
+      "bytes": 76058,
+      "sha256": "618232fafdec2803a2a681b187f67153bc2f8402302f6ff792a889d6ca24106d"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_paint3.fxc",
+      "bytes": 76952,
+      "sha256": "d9c96d71a1904f1460cbb93d9360d177073c3686d336a5c76e889224e4af995f"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_rims1.fxc",
+      "bytes": 47066,
+      "sha256": "394150cfba1c41ca5092a30305a080187aefd1cfa3e8d492ef9c6803960ae60c"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_rims2.fxc",
+      "bytes": 46782,
+      "sha256": "6b10984dd16850f1cb4197a4cfbfe1c65e8e58dcff8d6e04346fa16d4c148971"
+    },
+    {
+      "path": "shader-source/casters/gta_vehicle_tire.fxc",
+      "bytes": 48369,
+      "sha256": "e1055ebe25c7f91ba9ba9f26254b8374b369fbedc49bb821bd7c3521e3038c93"
+    },
+    {
+      "path": "shader-source/casters/gta_wire.fxc",
+      "bytes": 56962,
+      "sha256": "4c55d8a6e4254ee0a761c494c4e76e7d291d9a4f8f02f7c3dc52fe9c337dba1a"
+    },
+    {
+      "path": "shader-source/casters/rage_billboard_nobump.fxc",
+      "bytes": 10147,
+      "sha256": "895847ff1bc5e631cf1dc389b2f04d36c6a1c4ed3d05d29ca990a509744ec6ba"
+    },
+    {
+      "path": "shader-source/casters/rage_default.fxc",
+      "bytes": 56622,
+      "sha256": "bffa9713796373ce8a9720ce4b35a75fa87c41ea32937dea621c8a0384e7b72c"
+    },
+    {
+      "path": "shader-source/casters/shadowZ.fxc",
+      "bytes": 6344,
+      "sha256": "f984e540d74eb6458cac6bb2eb8a785fe678c31aa7bb3215f3ca6642bde2410f"
+    },
+    {
+      "path": "shader-source/casters/shadowZDir.fxc",
+      "bytes": 5428,
+      "sha256": "8e9c3efdf0f42f8166537ed76592a567c9a7342fb1df4c544fc20df8cd409025"
+    },
+    {
+      "path": "shader-source/headlight-filter/AppendReceiver.py",
+      "bytes": 4838,
+      "sha256": "5655f5d0aba90ba998d697af6b2e2c710454a8ff0ec2c9ccd9eed25116a654ae"
+    },
+    {
+      "path": "shader-source/headlight-filter/BuildReceiver.py",
+      "bytes": 1452,
+      "sha256": "0c840587a5fff64e84d217dd8d6badea65b856c8a018fb28f58ac4cd1b734952"
+    },
+    {
+      "path": "shader-source/headlight-filter/headlight-filter.asm",
+      "bytes": 14265,
+      "sha256": "74c9ecd3976170a391ea73a3a48a983385c8024d7f5a8359e71137f7614a190d"
     },
     {
       "path": "shader-source/scenery-fade/BuildShader198B.py",
@@ -96,6 +506,11 @@
       "path": "shader-source/vehicle-fallback/tools/inspect_fxc18.py",
       "bytes": 5236,
       "sha256": "ae360823ed09966fb0aa6ce941e4a781fb7458d3422e527c045c1925c546225a"
+    },
+    {
+      "path": "shader-source/world-local/LICENSE-GPL-3.0",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
     },
     {
       "path": "shader-source/world-local/assembly/gta_cutout_fence/wd_local_draw.ps.asm",
@@ -643,11 +1058,6 @@
       "sha256": "afcbbacb477b4abdc393349aed4447dca22f605cd0bbc6acd0698e3b24732701"
     },
     {
-      "path": "shader-source/world-local/LICENSE-GPL-3.0",
-      "bytes": 35149,
-      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
-    },
-    {
       "path": "shader-source/world-local/licenses/FusionShaders-GPL-3.0",
       "bytes": 35149,
       "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
@@ -958,31 +1368,6 @@
       "sha256": "091bbdd82251a3e73082d1b00095fc05c5322f7bb9378d99c2fcefb1c816edd0"
     },
     {
-      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/deferred_lighting.fxc.xml",
-      "bytes": 125846,
-      "sha256": "2730e29ec2ab0587478ff42d3879ce27f83ea48896091f96f66e2459178783b3"
-    },
-    {
-      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/gta_default.fxc.xml",
-      "bytes": 51325,
-      "sha256": "fc1a0d078b01b8b118fee5af34244cebcea6eeed35b195f065de3209815e4fe9"
-    },
-    {
-      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/gta_vehicle_basic.fxc.xml",
-      "bytes": 49755,
-      "sha256": "136092a56f6851a4703545b15de89dcb7a9c5126817488fe4fad5003351dc520"
-    },
-    {
-      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/LICENSE",
-      "bytes": 35149,
-      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
-    },
-    {
-      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/README.md",
-      "bytes": 763,
-      "sha256": "5178d6c2228cf0379a6c7a18bf4e76f50d809ccff6ffb3d353db536b1ef56775"
-    },
-    {
       "path": "shader-source/world-local/upstream/FusionFix-5.1.1-shader-sources/.gitmodules",
       "bytes": 604,
       "sha256": "b23ffef03bf8d3914aef59923eb384b27bae77c0d8e9a5dede22300e90771940"
@@ -1008,9 +1393,139 @@
       "sha256": "72f06f43b98170a90242d2f8687b2c8f5a6cceb1e67bc2fdedf881db45753227"
     },
     {
+      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/LICENSE",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/README.md",
+      "bytes": 763,
+      "sha256": "5178d6c2228cf0379a6c7a18bf4e76f50d809ccff6ffb3d353db536b1ef56775"
+    },
+    {
+      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/deferred_lighting.fxc.xml",
+      "bytes": 125846,
+      "sha256": "2730e29ec2ab0587478ff42d3879ce27f83ea48896091f96f66e2459178783b3"
+    },
+    {
+      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/gta_default.fxc.xml",
+      "bytes": 51325,
+      "sha256": "fc1a0d078b01b8b118fee5af34244cebcea6eeed35b195f065de3209815e4fe9"
+    },
+    {
+      "path": "shader-source/world-local/upstream/cached-FusionShaders-source/gta_vehicle_basic.fxc.xml",
+      "bytes": 49755,
+      "sha256": "136092a56f6851a4703545b15de89dcb7a9c5126817488fe4fad5003351dc520"
+    },
+    {
+      "path": "shader/BuildProxy278.py",
+      "bytes": 13020,
+      "sha256": "1005b4f8539f3ea37f55eb00cbc29c8182f3c5c3479ff4fb11254e19ba756471"
+    },
+    {
+      "path": "shader/LiveMath278.py",
+      "bytes": 5912,
+      "sha256": "371f890d2a67890c209809a55125a59b72a26b40d05dc8c58ca2c55bb6e39861"
+    },
+    {
+      "path": "shader/ProxyReference278.py",
+      "bytes": 11151,
+      "sha256": "2bcc14ead64ccd019773c7cd6e9c6e9374d6f5f9b345ec3757a581eeb52d5db7"
+    },
+    {
+      "path": "shader/ShaderMath278.py",
+      "bytes": 81231,
+      "sha256": "3bc5f47dc73f4e535bdae2fa3b580d108c46c53c8325abd62363b6e50e800718"
+    },
+    {
+      "path": "shader/SharedMath278.py",
+      "bytes": 66823,
+      "sha256": "e502e47b2a4c2a19dd6070369157197e51cefa22b9669d334a0cbea229e57e00"
+    },
+    {
+      "path": "shader/ValidateTerminal344.py",
+      "bytes": 2326,
+      "sha256": "36cfd8a883a185eae3c6b5e77d7fac0c64c65349083b2475a8a1c6cb35dcaf53"
+    },
+    {
+      "path": "shader/base-pixel10.asm",
+      "bytes": 5882,
+      "sha256": "68c24c47c102d34a591d430ee745ea36a9a2f2a7dc1658d3759c1a0e1a13ea10"
+    },
+    {
+      "path": "shader/base-pixel11.asm",
+      "bytes": 5882,
+      "sha256": "abfd30f884af357c10b941ad7d89bb5f41cea4eb5cec9c1b03c79eb663fc84f4"
+    },
+    {
+      "path": "shader/base-pixel13.asm",
+      "bytes": 12712,
+      "sha256": "f209838f6890ff335015bd79a95f2c0776ebd85fe60b56f13c31a7183b3082f2"
+    },
+    {
+      "path": "shader/base-pixel14.asm",
+      "bytes": 11942,
+      "sha256": "8b2343a7d15d2cc356b195f1dc95759159e2bb24a14d1f27a3836d0261b7ffa2"
+    },
+    {
+      "path": "shader/base-pixel15.asm",
+      "bytes": 6912,
+      "sha256": "e8d15b6adf5a6b4caddd7bc23a40619148a943db2dcf5bc6a35a2a1903d6938e"
+    },
+    {
+      "path": "shader/base-pixel16.asm",
+      "bytes": 13102,
+      "sha256": "b667fde25840cc6c03225c36c4c5354186fd6af5f1b194a1811a5066ab518097"
+    },
+    {
+      "path": "shader/base-pixel5.asm",
+      "bytes": 6180,
+      "sha256": "a15aa64a50dd981143e0a4a7f9c134cddca7dbb5913a5a1da9bab75c36d1d136"
+    },
+    {
+      "path": "shader/base-pixel6.asm",
+      "bytes": 6388,
+      "sha256": "eea649389055b114c19f1e25e7eca17dd980a0de2776646a1123b349069abdee"
+    },
+    {
+      "path": "shader/base-pixel7.asm",
+      "bytes": 6446,
+      "sha256": "9dd5bc95f090b4fa0142c02b3ae59e7add2a8987b07a707165e09c69b749bdcf"
+    },
+    {
+      "path": "shader/base-pixel8.asm",
+      "bytes": 6510,
+      "sha256": "d83709ccf41d334bd05a7e222f94633b7962425025197ec3633b85d8a2ae03ba"
+    },
+    {
+      "path": "shader/base-pixel9.asm",
+      "bytes": 5662,
+      "sha256": "1f8a6ea4b301f6c9fa4c0ba1408a1a2bcf471b8c9377aaf91ddd33b9570a04d7"
+    },
+    {
+      "path": "shader/deferred_lighting-base.fxc",
+      "bytes": 134482,
+      "sha256": "86db809154f3b1249bb4bb6ea3adaa388ff40ae5c91bb232cedc215eb09e1ba4"
+    },
+    {
+      "path": "shader/tools/disassemble_fxc18.py",
+      "bytes": 1684,
+      "sha256": "68d9e1bbdf068f5a802db61e84f77d75fd04f7c0b9a67044a95e6706ba1efd59"
+    },
+    {
+      "path": "shader/tools/inspect_fxc18.py",
+      "bytes": 5236,
+      "sha256": "ae360823ed09966fb0aa6ce941e4a781fb7458d3422e527c045c1925c546225a"
+    },
+    {
       "path": "source/44tests.cmake",
-      "bytes": 308,
-      "sha256": "17ec1decc210536c567628f7dea1eeef17e2cc4be95084f1aa9f745287bc2d66"
+      "bytes": 304,
+      "sha256": "b19afbe9ee490916ec46694cda9081135917a6c82b37fb96878208a416988227"
+    },
+    {
+      "path": "source/ATTRIBUTION.md",
+      "bytes": 3274,
+      "sha256": "7e096ee02e45690d71e62ef3f78bcbd827bf316779feed67bf789bf696227d3b"
     },
     {
       "path": "source/ArcadePlacement197.hpp",
@@ -1023,9 +1538,9 @@
       "sha256": "b5acd431e03af6b4cd741514a152c227c662c6351c3e306ced3ae9be1d633aeb"
     },
     {
-      "path": "source/ATTRIBUTION.md",
-      "bytes": 2734,
-      "sha256": "dbbf32a97d85b09639d84b6ef7f6d9fb3feebc88f896f90554558cd8fa49e61a"
+      "path": "source/BUILD.md",
+      "bytes": 73,
+      "sha256": "dea974e742e44e0b0640a5a014943d4282c90f1b89a10234921ed6f670b86f6c"
     },
     {
       "path": "source/BackendVersions213.hpp",
@@ -1034,23 +1549,28 @@
     },
     {
       "path": "source/BoxShaderIdentity216.hpp",
-      "bytes": 586,
-      "sha256": "56385764400b3f1fc506a366911068c4fe19338b7c59045658e3aa8e114e69f3"
+      "bytes": 816,
+      "sha256": "5e19ce224ef2226678a42f418acb45400d5fbf6ed67a98ef32f6d8c643444360"
     },
     {
-      "path": "source/brightness164-tests.cmake",
-      "bytes": 811,
-      "sha256": "d670632798a79dfa1362adf12c9189a1a0fb2e8eace46e06fd7bb9928222a1d2"
+      "path": "source/CHANGELOG.txt",
+      "bytes": 2141,
+      "sha256": "1ca38afd5a8196e18c43d994e3b8a0e05fd7f44afab8a615862a22efca71fa52"
     },
     {
-      "path": "source/BUILD.md",
-      "bytes": 1201,
-      "sha256": "6e51fe37579883f2375f00b0e2432d3e95d8d0b28efd855ea1060bebdd16a6f4"
+      "path": "source/CMakeLists.txt",
+      "bytes": 61907,
+      "sha256": "c99a2c6332396d4883a8872b7cd2e5c5f9bab1cddf8859e4366e0fa6a59e4bd0"
+    },
+    {
+      "path": "source/CONFIGURATION-2.0.md",
+      "bytes": 1033,
+      "sha256": "669bb321ba96e00dfba83ca547e51606ceb4aa3b7e05150a2b58c4d1e2f2ee48"
     },
     {
       "path": "source/Capture44tests.cmake",
-      "bytes": 707,
-      "sha256": "978f79038c0fde659c95bc4e1e15e40fd3e2c32bf3bede4b657c13ae4f283eff"
+      "bytes": 704,
+      "sha256": "2e3fed7b3e272930aa109a9b878f82dcfd78cd67ea151b2d56cb828e19c7bd49"
     },
     {
       "path": "source/CaptureDiagnostic44.hpp",
@@ -1073,44 +1593,14 @@
       "sha256": "1c194fdd3e284827a2f7ba39ad573770008113e40cd21c82c83c8bf7509da40e"
     },
     {
-      "path": "source/CHANGELOG.txt",
-      "bytes": 874,
-      "sha256": "abd7cb15fa49b949b18f441db995d0ab6ecd7d117704744b7eb4e5fdfd424b0e"
-    },
-    {
-      "path": "source/CMakeLists.txt",
-      "bytes": 45594,
-      "sha256": "27373487d8d17441cfc3eabd326a4c036c1dd2f1414b63837aaa7af06df9652b"
-    },
-    {
-      "path": "source/CONFIGURATION-2.0.md",
-      "bytes": 571,
-      "sha256": "bca42e0aa3f5489b5ad31a36238fd4898639bc472cd7b4c90628a674beb97bcd"
-    },
-    {
-      "path": "source/consumer-prefilter142-tests.cmake",
-      "bytes": 340,
-      "sha256": "0504ba39b8dd7eb1799ac475040f0c452d7be8b6c0793e374440ac39a6d95c75"
-    },
-    {
-      "path": "source/consumer-reach136-tests.cmake",
-      "bytes": 1283,
-      "sha256": "2e4af205ca3dcb0c6893acbcc500e98ee8f7eddfdd2f33e4cad5d7c0fd37c7e0"
-    },
-    {
-      "path": "source/consumer-scoped157-tests.cmake",
-      "bytes": 322,
-      "sha256": "745c0f45a6a57ddb491798bc366f2749f55e8941bb82459c2da9ecbadea27f35"
-    },
-    {
       "path": "source/ConsumerReachRuntime136.inc",
       "bytes": 4139,
       "sha256": "c021e16ce5610ca8ebc9f2e8330e5835e508b7fdab57c9527faad4583d62a68e"
     },
     {
       "path": "source/ConsumerShadow75Runtime.inc",
-      "bytes": 6770,
-      "sha256": "b60233af0c53bed1c3c60b69c2467b0839ccbf0970b3145479beb4cd2026bcaf"
+      "bytes": 7064,
+      "sha256": "74b922196215602a67d5f8b86d8196008b912ea894918de125e46abe7f301b61"
     },
     {
       "path": "source/ContainedReads236.hpp",
@@ -1121,6 +1611,836 @@
       "path": "source/CopyVersions213.hpp",
       "bytes": 512,
       "sha256": "9cd034af0ea95e4d60631ac8f4f76100a2a5380d8e340f9f990e6e374a7d2bf5"
+    },
+    {
+      "path": "source/CoronaLightPolicy20.hpp",
+      "bytes": 3460,
+      "sha256": "cd281e57d6f9910ae8057e691cc3dc075305025161759c59fea4767db4b5909d"
+    },
+    {
+      "path": "source/CoronaLightRuntime20.inc",
+      "bytes": 10406,
+      "sha256": "45fc2073c6d022bf7b4c5008d85ea232a939397b37c1b92c756b8bc16cb52133"
+    },
+    {
+      "path": "source/DualIssuedKeys127.hpp",
+      "bytes": 2075,
+      "sha256": "44592e9555423616f349ff74588d926edd5e985b962e3caf6f0ae470cde50cd9"
+    },
+    {
+      "path": "source/EffectAttribution199C.hpp",
+      "bytes": 3434,
+      "sha256": "5f5e9abe48e893e8a9e03f78fc46c635cdb5407f63e1faadfa05d2ac2a352224"
+    },
+    {
+      "path": "source/EffectAttribution199CRuntime.inc",
+      "bytes": 8224,
+      "sha256": "829275cc01cf475b18b2b151ba7265960517fbf882664b326ad8fda588f4591a"
+    },
+    {
+      "path": "source/EmissiveSurfacePolicy20.hpp",
+      "bytes": 6995,
+      "sha256": "01fdce17f350b6f6ef82195867b42f897a6b3232e7d8f6bd9d450e96570ec41a"
+    },
+    {
+      "path": "source/EmissiveSurfaceRegistry20.hpp",
+      "bytes": 2696,
+      "sha256": "e3c1f7850fd69a6453e7341dc47990d3a3c4a11d9eef4e167d92f76db11d872a"
+    },
+    {
+      "path": "source/EngineMetadata117.hpp",
+      "bytes": 3005,
+      "sha256": "44bdb8cdb11b9a63a5670bac94fc2124f1c7d3a52f7bc93712eb8c26a26e16bb"
+    },
+    {
+      "path": "source/EnginePlatform117.hpp",
+      "bytes": 1263,
+      "sha256": "cc8d02916e1701dbcbcd5c0b1a4ad4247ce8cb9e675fa5df68732f99437726ec"
+    },
+    {
+      "path": "source/ExperimentRuntimeOptions.hpp",
+      "bytes": 1320,
+      "sha256": "34bf63a4ef002149f9478b2bed3d7dbea7890ef1c62d2a4ab1bbd9cc908b1dfb"
+    },
+    {
+      "path": "source/FinalCaster374Runtime.inc",
+      "bytes": 2866,
+      "sha256": "56eb29ee830bc74a2b237d6899c78e7aeeb515340fd29afe1d066c272e65b9d4"
+    },
+    {
+      "path": "source/FixtureLight244.hpp",
+      "bytes": 957,
+      "sha256": "e190b38e143087b608ed266fca586f0335f9890b20eed782d721ca21253625c9"
+    },
+    {
+      "path": "source/FixtureLight244Runtime.inc",
+      "bytes": 2577,
+      "sha256": "6e0e9ef179f55995f87fed62bd0bb98990c1c940112d4d6e54e2cd80d19c79f5"
+    },
+    {
+      "path": "source/FixtureShadow244Runtime.inc",
+      "bytes": 20268,
+      "sha256": "7ae85c11fd907e42b2c74f23eaea3b5d7292cc414ddb6ab8540f8ff99f231057"
+    },
+    {
+      "path": "source/FrameBoundary154Runtime.inc",
+      "bytes": 3180,
+      "sha256": "832f63b0be121257ce98cdbf6b89208378c9eb2fcceda00d2b0b37ce232b3a30"
+    },
+    {
+      "path": "source/FreshPageReadable.hpp",
+      "bytes": 5871,
+      "sha256": "3e2756bf508a722097abdc0f373a34c31c32d44d2ce94d8a794a02f6e560abd9"
+    },
+    {
+      "path": "source/FreshReadBatch30.hpp",
+      "bytes": 6050,
+      "sha256": "a29b2f958e4814914131b477904d7d7ce25dad24f21d795c3327f78f3fa2921e"
+    },
+    {
+      "path": "source/FreshReadCertificate54.hpp",
+      "bytes": 5292,
+      "sha256": "4f21507eab7062c0d461362b13d40174a88f473c811015de6a9d091f21c894e5"
+    },
+    {
+      "path": "source/FreshReadCertificate59.hpp",
+      "bytes": 5752,
+      "sha256": "907d2e6950d5cd691e25c8e1f7f011f8216eb52ed0d07622ff227a67bb935007"
+    },
+    {
+      "path": "source/FreshReadGroup50.hpp",
+      "bytes": 4582,
+      "sha256": "5c4ba24bc7589819ef5ab62de83aa5afb9a57c42654f647da50dd7cdc0cf97d2"
+    },
+    {
+      "path": "source/FreshReadNativeCertificate115.hpp",
+      "bytes": 7478,
+      "sha256": "b4609c6fb4b3065334523dd912e5f80a1d9c32aae8b0694e426379289f4f5bc2"
+    },
+    {
+      "path": "source/FreshReadNativeWindow115.hpp",
+      "bytes": 4188,
+      "sha256": "c451d21fdc7a39986620894172af604ab451e598c9e7ded62c06b5311e160bd0"
+    },
+    {
+      "path": "source/FreshReadWindow49.hpp",
+      "bytes": 4193,
+      "sha256": "21e949c36399d06cbf4b9f963c7deb17c771c0c2644761ee1f313e60bfdb317f"
+    },
+    {
+      "path": "source/FreshReadWindow59.hpp",
+      "bytes": 4172,
+      "sha256": "dfc5e8b947cc4f5c069ed306f3015a361aca6ed462873d2ca43b6932872fdc62"
+    },
+    {
+      "path": "source/FusionBackend130Runtime.inc",
+      "bytes": 8024,
+      "sha256": "2d5a21f99905174935b1091d5063b3e121c8f6054e1bc41fbf7b581e5f1ba68a"
+    },
+    {
+      "path": "source/FusionBackendBytes130.hpp",
+      "bytes": 969,
+      "sha256": "846846cd74b0b675cc37fb9a6559c1187420a3098485648daa190ffe50f13f79"
+    },
+    {
+      "path": "source/FusionBackendGuard130.hpp",
+      "bytes": 3024,
+      "sha256": "978e2a82e89f8913e145b57efcd594d532e43e8de01d2a30402503ad86d9e6ae"
+    },
+    {
+      "path": "source/FusionBackendLease130.hpp",
+      "bytes": 3252,
+      "sha256": "f94d36bfe9f18a96b8f32817ef8f23b1314e4a27956939706439d16620c6ddd4"
+    },
+    {
+      "path": "source/FusionDiscovery218.hpp",
+      "bytes": 10288,
+      "sha256": "7c6b8b902e7422132431e24e79530c93ec5d505580d080180e76e140158944de"
+    },
+    {
+      "path": "source/FusionDiscovery218Runtime.inc",
+      "bytes": 3693,
+      "sha256": "916453a32d6d2c44c3ad770efe570f61b480187ec0ec1b6c9267363b2f0fb2ed"
+    },
+    {
+      "path": "source/FusionHooks213.hpp",
+      "bytes": 5758,
+      "sha256": "dd73aaf4d72544f54f93caacd49cf30481ef18ee8840f6f5294bdcd76e592d44"
+    },
+    {
+      "path": "source/FusionPatterns218.hpp",
+      "bytes": 17031,
+      "sha256": "9d47ed69035a5e49a2071f16e9841896b9168efb6ab6d6dbd5d9f0dffd1582c7"
+    },
+    {
+      "path": "source/FusionSubmitHooks275.hpp",
+      "bytes": 3628,
+      "sha256": "edaea40faaf820e06bd14274b75a681d4de7c4ead274cfc73578c50df7371543"
+    },
+    {
+      "path": "source/GenerateStartupErrors274.py",
+      "bytes": 1609,
+      "sha256": "7d9e94c8fa20c03ed0e7696c047cc0f510038f4276bf43beef872df96c27e943"
+    },
+    {
+      "path": "source/GpuProfiling39.hpp",
+      "bytes": 1695,
+      "sha256": "32e00d556cec6a619b87da28b941ee785386647f450671cf88e256c221d60a1a"
+    },
+    {
+      "path": "source/GpuProfilingRuntime39.inc",
+      "bytes": 18427,
+      "sha256": "d6ace0afdd8403e5caf3592f79dd3958ee7d1f29923c993705c1adba5cb5e90d"
+    },
+    {
+      "path": "source/GpuQueryRing39.hpp",
+      "bytes": 3413,
+      "sha256": "a811ed0372779c9b8f4b167dd89d4547cad428fb40c76eff610c1fa12196b560"
+    },
+    {
+      "path": "source/GpuResetGate39.hpp",
+      "bytes": 345,
+      "sha256": "f35e1795f36a470b7bbdcd8f881a3d5bab1f4042e6c034f4eff4a1266d0b7819"
+    },
+    {
+      "path": "source/GpuResetGuard39.hpp",
+      "bytes": 1320,
+      "sha256": "4bf08530bc652160176a66b0ca267ca6ce4854686569cda82a7e1777ef713fee"
+    },
+    {
+      "path": "source/GpuStageSchedule48.hpp",
+      "bytes": 1188,
+      "sha256": "e72600ecbf27a019d99d495b6d471785b8c0b51360ce2f4780f87210489ddd7c"
+    },
+    {
+      "path": "source/GpuTargets270.hpp",
+      "bytes": 1760,
+      "sha256": "7af34f57c73f4c6803946929d0b030d0afb5c12ef597fc267a7736caf7c226c2"
+    },
+    {
+      "path": "source/GpuTargets270Runtime.inc",
+      "bytes": 7882,
+      "sha256": "92f85bcfadb1798afc27cb6911a6bb959f6eeeb1a560013e1693f24cf6ebd4ef"
+    },
+    {
+      "path": "source/HeadlightAtlas388.hpp",
+      "bytes": 5755,
+      "sha256": "d119cf8e0bfa59609ae980568605b95f7f1fc4e2889b0ed3530c6faef7178af2"
+    },
+    {
+      "path": "source/HeadlightAtlas388Integration.inc",
+      "bytes": 3126,
+      "sha256": "beca92f4daf34353a7f30a90b966a6135c3d36ba327be1390f0a4a9ddf586db7"
+    },
+    {
+      "path": "source/HeadlightAtlas388Runtime.inc",
+      "bytes": 6811,
+      "sha256": "cc701df0cca5bf6ac6b81e776d11d7410325d3c6081faa4d2f0f3f549dfdf8e4"
+    },
+    {
+      "path": "source/HeadlightAtlasBody388.hpp",
+      "bytes": 4965,
+      "sha256": "404c519e1b27d0d17f4d53f36286b20ecab19024d9330ad638750c0fc919d4ad"
+    },
+    {
+      "path": "source/HeadlightFailure213.hpp",
+      "bytes": 2084,
+      "sha256": "8f1fbd944ba717f3cc1c4dcd99f6b0e1505e14050f941362a2390e8bba0cdeae"
+    },
+    {
+      "path": "source/ImmediateRegion33.hpp",
+      "bytes": 2579,
+      "sha256": "8da0eec9db0cdf8436d8fca113f0f44cd160e42626bd0eb57708a8d6611637d0"
+    },
+    {
+      "path": "source/IndoorBubble212Runtime.inc",
+      "bytes": 1276,
+      "sha256": "f386eeee199fc0829eef0127729841ea9691200f9cdae317ffa4d55785603b7d"
+    },
+    {
+      "path": "source/InteriorProducer347Runtime.inc",
+      "bytes": 8190,
+      "sha256": "a17c8fcfaa8982aa04fb5687f9f5da78bcd5d869a5d81adb91ada9a2bd23b77b"
+    },
+    {
+      "path": "source/LICENSE",
+      "bytes": 35823,
+      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+    },
+    {
+      "path": "source/LateDrawCull228Runtime.inc",
+      "bytes": 2580,
+      "sha256": "4bb217b58e5c2ccc95c29791a1d700445d12d7060a7dd4dc9544698996907055"
+    },
+    {
+      "path": "source/LibertyLighting20Runtime.inc",
+      "bytes": 22573,
+      "sha256": "3bad43d0d67dfd5c6e40feda48b96759d02bb51dee3ed69aca6dc3b7736ce95a"
+    },
+    {
+      "path": "source/Libertys-Shadows117.example.ini",
+      "bytes": 11559,
+      "sha256": "023a711a6f8b3ff18e7ad2a6a6b467f9601e91e1721280776c331c6c6b069443"
+    },
+    {
+      "path": "source/LightingCapabilities16.inc",
+      "bytes": 1870,
+      "sha256": "cedd68b8054ffba4183664833a1548acbadbd366f2e5a9a94559d2a036c5e242"
+    },
+    {
+      "path": "source/LiveReach122.hpp",
+      "bytes": 2950,
+      "sha256": "157edc73bdd8c97d90dd11c295290cc74e539dfa4175595e5ad62620f7f983e2"
+    },
+    {
+      "path": "source/LocalShader244Runtime.inc",
+      "bytes": 1192,
+      "sha256": "4d510ab1643d97228244649342f99b6d29a37a8ccae37322801143769a7646cb"
+    },
+    {
+      "path": "source/LocalShaderBinding244.hpp",
+      "bytes": 1862,
+      "sha256": "f695ce63bfd4dd5d2f7e23e03c48afa6537d778006b703974cf071ef1fcbcda1"
+    },
+    {
+      "path": "source/MapContribution198CRuntime.inc",
+      "bytes": 8186,
+      "sha256": "27c8ed31aeea48954c8fd8bd40b40c28b8681bbfb55524bad45c8dab46e92ffe"
+    },
+    {
+      "path": "source/MemoryReadProfile46.hpp",
+      "bytes": 1341,
+      "sha256": "0c4e1f9d4d0e89f6846cb8a188d5dcd9b0e47aab3a2b96611d28845faa6387a8"
+    },
+    {
+      "path": "source/MenuChainGuard117.hpp",
+      "bytes": 4183,
+      "sha256": "91de48bac96d077a70d6bc1494df420ac2df6a121e61d07bb936c3079d505511"
+    },
+    {
+      "path": "source/MenuSnapshot117.hpp",
+      "bytes": 1268,
+      "sha256": "74528b805c466c3c9c6521710414faee11ef01c86203f51602320bf0c6ff6ce4"
+    },
+    {
+      "path": "source/MenuStartupReadiness300.hpp",
+      "bytes": 691,
+      "sha256": "ccf8b85877eef40463d2cde13ba3e9708168b8b1a633f4add7f544c43536cabd"
+    },
+    {
+      "path": "source/ModelEffectGetterDiagnostic62.hpp",
+      "bytes": 3704,
+      "sha256": "3faa4c2fea2eb8d695c11f40e3455aecb6e31974714e4d7b24b6cb7b332cc407"
+    },
+    {
+      "path": "source/ModelEffectObserverRuntime.inc",
+      "bytes": 15159,
+      "sha256": "3eece0214de61be678d51deda69023d0cfd11c2d12034bf79735973309132fb3"
+    },
+    {
+      "path": "source/ModelEffectObserverState.hpp",
+      "bytes": 5482,
+      "sha256": "36c1270c5ba7f13f04c7e9456281da2057d26581ddf1d09aca5dae2a97bf15fd"
+    },
+    {
+      "path": "source/ModelLightCatalogRuntime20.inc",
+      "bytes": 29625,
+      "sha256": "f9311b9324b0e3a1bf22da91c2b36ef950d93a7e8467a39af900f3bdcc0ba429"
+    },
+    {
+      "path": "source/ModelLightRegistry20.hpp",
+      "bytes": 6628,
+      "sha256": "20e8decd0e57c7a85cfed3dfe116b2515051d5ec52ac09fd7195272db6ac8b81"
+    },
+    {
+      "path": "source/ModelLightShadowRuntime20.inc",
+      "bytes": 8660,
+      "sha256": "eeb13dcec8dd996907f23231a5c33fe55510377dc0534ef5afac387b4f37eb35"
+    },
+    {
+      "path": "source/ModelLightSubmission20.hpp",
+      "bytes": 1419,
+      "sha256": "76a5d86b37da60349395aa0b23a442271ce18176320f1ce8d2ba76719c6e51ee"
+    },
+    {
+      "path": "source/ModelNativeAssociation77.hpp",
+      "bytes": 869,
+      "sha256": "17e06522480b4a54fed205440519edbf17af7e7a95920d4dd7431fe4f0fc5926"
+    },
+    {
+      "path": "source/ModelOwnerScratch59Runtime.inc",
+      "bytes": 8433,
+      "sha256": "4b17f396460fa0918c5761b144fd844e53b9826ee15d44c8956abc36704fa537"
+    },
+    {
+      "path": "source/ModelOwnerTransformDiagnostic46.hpp",
+      "bytes": 1521,
+      "sha256": "66fce22e3d4cf103dbc3be482fb2a109e4cbb7d2e9b10b66bb24644b78be76db"
+    },
+    {
+      "path": "source/ModelOwnerWindow49Runtime.inc",
+      "bytes": 8994,
+      "sha256": "9a6842bf4fdf7178eee3753db87a25d431622eefffa9aa5d309551dadcd01347"
+    },
+    {
+      "path": "source/ModelPointCommit50Runtime.inc",
+      "bytes": 6094,
+      "sha256": "fc07f27a76137da1523a06e929fccc6103f1ecc749b8e809f7b992a2a7eaedf3"
+    },
+    {
+      "path": "source/ModelPointFusion50Runtime.inc",
+      "bytes": 6083,
+      "sha256": "3d8b43a4472f9d38a480a52f5aa5b1a0f7ba6c1255fd638e0ee693d263fe13a4"
+    },
+    {
+      "path": "source/ModelPointValue68Runtime.inc",
+      "bytes": 6609,
+      "sha256": "3fdda5f512fec1635534aebbacda8e040639c8e13c9754a8117d947667fdd857"
+    },
+    {
+      "path": "source/ModelPrevalidation40.hpp",
+      "bytes": 505,
+      "sha256": "cbcd497e6f2a8787e85e603ee9f4bf2cec82491be087b91593aaca0b113e886c"
+    },
+    {
+      "path": "source/ModelProjectionBridge69.inc",
+      "bytes": 1727,
+      "sha256": "7797fa8cd13243302492ba83f3bb65c957d3ad044ff6a582479b37d624c3d77c"
+    },
+    {
+      "path": "source/ModelQueuedScratch59Runtime.inc",
+      "bytes": 8063,
+      "sha256": "e352617b5dbf1635548c275ceeba694382ebf74b5d68444b5382ae3288e530e7"
+    },
+    {
+      "path": "source/ModelQueuedWindow49Runtime.inc",
+      "bytes": 5119,
+      "sha256": "81ddac266d707b441d5397b28d1c227af9245648a1a64a05188c232271e76266"
+    },
+    {
+      "path": "source/ModelReferenceQueue189Runtime.inc",
+      "bytes": 4126,
+      "sha256": "863f92b962534715200fad05271f2409dc403080ebe1785c523c2c12bb521a10"
+    },
+    {
+      "path": "source/NativeCachedIndoor368Runtime.inc",
+      "bytes": 15842,
+      "sha256": "f42b8ebab79ce91bd95e06e970079d1622245b63dfc3d18ad05b6797bc2cb8af"
+    },
+    {
+      "path": "source/NativeClassDomains105.hpp",
+      "bytes": 3796,
+      "sha256": "198d89f7ca0f1e2eedc8efdeb079d1d30eee8900a545a109ca42b76976e37a59"
+    },
+    {
+      "path": "source/NativeCopyGuard70.hpp",
+      "bytes": 3753,
+      "sha256": "ccc5fd00539b9159f24a95a0cf3b2930ae97858bb8bd1dd439ba31af423958e2"
+    },
+    {
+      "path": "source/NativeGraphicsMenu117.hpp",
+      "bytes": 23583,
+      "sha256": "2a0511a1e93f3ac0ae47215d800cbcc40c77b4a7dc2e13cb7bdc818e45b9aba3"
+    },
+    {
+      "path": "source/NativeGraphicsRuntime117.cpp",
+      "bytes": 20861,
+      "sha256": "0255c9e2db14ae586353985294daf19c480bd535d0d72bc5e98fadb9169e07a4"
+    },
+    {
+      "path": "source/NativeInteriorPriority370Runtime.inc",
+      "bytes": 8953,
+      "sha256": "0fc6bf6370dea1ee509aa6a2f5d2539e1e86f2cf447908ec4ef160f42070edf5"
+    },
+    {
+      "path": "source/NativeNightPrerequisite128.hpp",
+      "bytes": 5720,
+      "sha256": "27d37c3782d74557a2c2968803e66cde2d04213a75713624be0d27afd9dae621"
+    },
+    {
+      "path": "source/NativeNightPrerequisite128Runtime.inc",
+      "bytes": 1136,
+      "sha256": "a2e3e27a20adfd53ef9c3fa057dffdf7c7d665c10a6190b17d344b64a9e9c62f"
+    },
+    {
+      "path": "source/NativeOwnerBatch115Runtime.inc",
+      "bytes": 17335,
+      "sha256": "3042e880a3bfe8efb849c37bbca933be701c1cb95fe94856c19f9e637cbaebd0"
+    },
+    {
+      "path": "source/NativeOwnerClass109.hpp",
+      "bytes": 1609,
+      "sha256": "044fa0cdbdaa237a3a2d232906a9ecb7107c84248f9bfe9492e540db208bdc26"
+    },
+    {
+      "path": "source/NativeOwnerClass109Runtime.inc",
+      "bytes": 5090,
+      "sha256": "d6d6b672d380ed43c315ce67c635f7c8280f5bec21eead5d8853c3dfe2357e8c"
+    },
+    {
+      "path": "source/NativeOwnerClass114.hpp",
+      "bytes": 1003,
+      "sha256": "a7b60d0894cdb4cef403fbb25023de281a7724ce11f31a3499fb8f1c3290492b"
+    },
+    {
+      "path": "source/NativeOwnerClass114Runtime.inc",
+      "bytes": 5333,
+      "sha256": "49219924d259c85fd4883ef1d863661735077a9c254348336ecc16468ba4739c"
+    },
+    {
+      "path": "source/NativeProducerGate116Runtime.inc",
+      "bytes": 4415,
+      "sha256": "f84bfae2acc600f3f252dc456d7877796f20003083e432907a1f2b695b8b8e84"
+    },
+    {
+      "path": "source/NativeProjectionRead66.hpp",
+      "bytes": 4363,
+      "sha256": "60c81fae7af40e258bf27456e8390bfd395393701428662a5454bb6b0892dc36"
+    },
+    {
+      "path": "source/NativeProjectionRegistry66.hpp",
+      "bytes": 11634,
+      "sha256": "6232300978e539934075813e0ba0159b4e68c63b3f057317f525b6b747e9fb0c"
+    },
+    {
+      "path": "source/NativeProjectionRuntime101.inc",
+      "bytes": 14267,
+      "sha256": "bdb68f14264240afe175035d9c29af854418a69433dc398c16b51d36f2f226b5"
+    },
+    {
+      "path": "source/NativeProjectionRuntime105.inc",
+      "bytes": 18498,
+      "sha256": "475580f38d0222c228774aa1499cd3ec10e89204f659e881ff8adab0325e9a2b"
+    },
+    {
+      "path": "source/NativeProjectionRuntime66.inc",
+      "bytes": 13812,
+      "sha256": "58260734157dd60123f4ee024f52a1737490a6bd584f630320e062795d4fe9e5"
+    },
+    {
+      "path": "source/OwnedImageReads224.hpp",
+      "bytes": 3690,
+      "sha256": "6ab4545ade1d8ee115051a0da225e2b18bd3199c81e9ca54609ac05198f87ca2"
+    },
+    {
+      "path": "source/PerformanceWorkAvoidance224.hpp",
+      "bytes": 352,
+      "sha256": "81c884ca988fe18e56afe9be3128a6a6efef914e2b530d194c4437ea2db0113f"
+    },
+    {
+      "path": "source/PixelConstants225.hpp",
+      "bytes": 1434,
+      "sha256": "a8111e73d78a73ea9c4c40b357da1d19e1129fb328e3379c73f59901fd6e4a97"
+    },
+    {
+      "path": "source/PlayerInterior345Runtime.inc",
+      "bytes": 3877,
+      "sha256": "cb274a6b9293d749167df6b694f76d2224a7d90424cd3e7a5ae14908b885e395"
+    },
+    {
+      "path": "source/PoleCasterDiagnostic134Runtime.inc",
+      "bytes": 4992,
+      "sha256": "ce7b612fe17d31b82264c0740fe21ead72259a28941022db55ae30f5f07e4254"
+    },
+    {
+      "path": "source/PoleDepthRepair157.hpp",
+      "bytes": 512,
+      "sha256": "5c0695070cd24208d6fb63f3e2fc6a1ecb2ffc0547ff0e3cd4957e680eaa290d"
+    },
+    {
+      "path": "source/PoleDepthRepair157Runtime.inc",
+      "bytes": 18794,
+      "sha256": "813c0a9d04544c4ee33a9066472e67db4d1a51af60fe5094ed3ded3d8ec8cbfa"
+    },
+    {
+      "path": "source/PoleDrawWitness145Runtime.inc",
+      "bytes": 16549,
+      "sha256": "169b98b7eb748e9eab2dd841836dcaa27741d8fd0c0b68a0091fe7b462f3331b"
+    },
+    {
+      "path": "source/PoleStaticPartition141Runtime.inc",
+      "bytes": 8122,
+      "sha256": "a9c60ee6a01424c6e30fd2945d29ac1cc4037826fae5e5f62357c91eb65312ab"
+    },
+    {
+      "path": "source/PoleVolume142Runtime.inc",
+      "bytes": 4539,
+      "sha256": "26abb51eb14b8abeded196a1f058cb65afa2a7d3bbdf2d53c8191d0f6aa1dd02"
+    },
+    {
+      "path": "source/PoolDescriptorSnapshots.hpp",
+      "bytes": 3361,
+      "sha256": "14ef308cb6bad4b81ff24d905ccddfb157154385142abd4c17202ce3a70c57fb"
+    },
+    {
+      "path": "source/PresentFrameTime151Runtime.inc",
+      "bytes": 7252,
+      "sha256": "297d2884514ded64db91b78f0f3e3a30ea86b8c70bd47a5f4759dc48f0161c13"
+    },
+    {
+      "path": "source/PresetGeneration117.hpp",
+      "bytes": 3886,
+      "sha256": "2974d236b52735110ea15057121fa400bd372e5037a757f529e29aaa8f35e53e"
+    },
+    {
+      "path": "source/PresetIni117.hpp",
+      "bytes": 5061,
+      "sha256": "d7a8fa46f1998400ee4274044687c4db75c3fd091ffeb6ca0a345cfc0ff6551c"
+    },
+    {
+      "path": "source/ProjectionDomains101.hpp",
+      "bytes": 3666,
+      "sha256": "3b3c01cd6f39769ac5d7d31009aaf3a5a639438cb67c0b8a0d8126fc1d4845bd"
+    },
+    {
+      "path": "source/ProxyEmitter332Runtime.inc",
+      "bytes": 5268,
+      "sha256": "4c6da05ecf9a553aa24d6a6cdd679cd37a8eecab6cf3b2814fde49d4f8aab221"
+    },
+    {
+      "path": "source/ProxyInputGuard278.hpp",
+      "bytes": 2900,
+      "sha256": "df7d162ca367de97647d665ec74386147ad27c51fd966966c4013d20cefbf336"
+    },
+    {
+      "path": "source/ProxyShadows278Runtime.inc",
+      "bytes": 15757,
+      "sha256": "a85b599ee44d2532db99944a0b766f77a174dce4eda1a8efefc8ee6a50e0cb3d"
+    },
+    {
+      "path": "source/PublicLightingIni93.hpp",
+      "bytes": 4545,
+      "sha256": "3f5502ac7b8e5ce618031f2d273e0e632b869d5cfc2640afc6f78553e24a9f78"
+    },
+    {
+      "path": "source/PublicLightingSettings93.hpp",
+      "bytes": 4582,
+      "sha256": "5c4958853a999b9a321d3f88a0704a943ee51e94e5de0a34b1c0ce8191972da3"
+    },
+    {
+      "path": "source/PublicStartupDefaults124.hpp",
+      "bytes": 1837,
+      "sha256": "60d01d5d1786667fdcb56935e442b6f42941e8196dad7f803ae59ae709fed504"
+    },
+    {
+      "path": "source/README.md",
+      "bytes": 386,
+      "sha256": "810f49ddcc7eb19cd47bf5a4466ef68c9995be55f7964b8875c33070f46cc55f"
+    },
+    {
+      "path": "source/ReceiverCull226Runtime.inc",
+      "bytes": 11737,
+      "sha256": "f811a162458d97dc10356a6f1d5c5e45d8785314d979f63833b7b1e992956385"
+    },
+    {
+      "path": "source/RuntimeFeaturePolicy125.hpp",
+      "bytes": 1116,
+      "sha256": "24de8a894402b05a57df6109eecaf03c55d66ef09a553ea078c54aab264cbebf"
+    },
+    {
+      "path": "source/STANDALONE-ATTRIBUTION71.md",
+      "bytes": 948,
+      "sha256": "4229e602cb728aa9ee8178b8f9721c30863cf4690848178a4f9a2e196a703de7"
+    },
+    {
+      "path": "source/SceneryFade198BRuntime.inc",
+      "bytes": 4779,
+      "sha256": "fb25692e599c29b66bf16d282cdc75ae56288d1d021e0ed580fb22480bb40025"
+    },
+    {
+      "path": "source/ScratchCounterPayload59.hpp",
+      "bytes": 392,
+      "sha256": "fe3e17251b3ded12b42bb6fe0cc94af23e476dd99350fcc6c185343bdd56487d"
+    },
+    {
+      "path": "source/SettingsRuntime117.hpp",
+      "bytes": 1053,
+      "sha256": "b3fc6cfd2c22d0d1d08f6f11ffe54ca7b5b3cec9c83f88051f29831279abf0d5"
+    },
+    {
+      "path": "source/ShadowCopyChain233Runtime.inc",
+      "bytes": 4074,
+      "sha256": "bdd855abd01f21efb861e7dd749f5d8e61ff523cf320fda3f05fbd0099c8c62b"
+    },
+    {
+      "path": "source/ShortlistHelper48tests.cmake",
+      "bytes": 280,
+      "sha256": "0f9de4063687ed37e0568349f84dc1df763770e1a642b7731f8d29aaf061d9eb"
+    },
+    {
+      "path": "source/ShortlistHelperGuard48.hpp",
+      "bytes": 3817,
+      "sha256": "1d1026edb48eb32ecbb451b8ccc2dc335d56a6fcafd7b66fe24ec7eac444a5a3"
+    },
+    {
+      "path": "source/ShortlistHelperPatterns48.hpp",
+      "bytes": 3525,
+      "sha256": "cb9d7ab6a534f11fb3748b8cee351391d93690af25895c14e5711ff1dd87fb11"
+    },
+    {
+      "path": "source/ShortlistHelperRuntime48.hpp",
+      "bytes": 1043,
+      "sha256": "90f18aae978b8f2e7590973f2cbfcacfab7684208ac22d0935c591d5857a1485"
+    },
+    {
+      "path": "source/ShutdownResourceGuard235.hpp",
+      "bytes": 1546,
+      "sha256": "b7ae888d38ecfd317ff6117d2de4a3816c56b83eacff7c2a62faee44527dd16b"
+    },
+    {
+      "path": "source/ShutdownResourceGuard235Runtime.inc",
+      "bytes": 2439,
+      "sha256": "7c0f8a474765658dcd16bc097d4cd72402219cc6b3d2a39811dfb0df2bb42587"
+    },
+    {
+      "path": "source/StartupConflict129.hpp",
+      "bytes": 2285,
+      "sha256": "b0f5cb73fc14ad61cf80c5c74179b3ce62ef95e6e251f82616f6c841602f8e0f"
+    },
+    {
+      "path": "source/StartupConflict129Runtime.inc",
+      "bytes": 3185,
+      "sha256": "f8d2636c0ea3a827e2ecd7eefe9d83b9bec9c615303b459d1b2412d8a07424e2"
+    },
+    {
+      "path": "source/StartupErrorCodes129.hpp",
+      "bytes": 14403,
+      "sha256": "0928f8e69fcacccd9fb7574743c98cc636346b49059aeb1a700590c5fa5aad99"
+    },
+    {
+      "path": "source/StartupGuidance210.hpp",
+      "bytes": 1988,
+      "sha256": "651e6274f531e2a449feb0f8d2c64ce64dd56c22948652851451dd2072a78b62"
+    },
+    {
+      "path": "source/StartupProgress274.hpp",
+      "bytes": 2416,
+      "sha256": "bc6317ace2f21239a52d99988f23f4670cc4c3540207f99c71c8723aef2d3fbd"
+    },
+    {
+      "path": "source/TailLightPolicy20.hpp",
+      "bytes": 1540,
+      "sha256": "a4d0a4a57234fe5bc9979c724ff486a9885f74cebc49a2b849fffadeca5566a4"
+    },
+    {
+      "path": "source/TailLightRuntime20.inc",
+      "bytes": 6084,
+      "sha256": "a46f4fc989a83df983492e94545d0bc8b31bcd9df1b3e5a4c6a61fa28b66e9d1"
+    },
+    {
+      "path": "source/TrafficPoolHookGuard.hpp",
+      "bytes": 4226,
+      "sha256": "151f3d26e1fd1c5d3d9a293dfc3f1d76a0045a9cd92b1943c9fb5ab10e90bb4a"
+    },
+    {
+      "path": "source/TrafficSignalBrightness164.hpp",
+      "bytes": 1100,
+      "sha256": "d73d18b1ce88f462fe5e80aa3ec11c66ca33f84f0adf3962f68668a3d22e9d6d"
+    },
+    {
+      "path": "source/TrafficSignalDistanceGate.hpp",
+      "bytes": 999,
+      "sha256": "5d8c621b8fbe84513951d48f2c8663a505af02d9e056420ce61c225d3c7b6755"
+    },
+    {
+      "path": "source/TrafficSignalIdentity.hpp",
+      "bytes": 1585,
+      "sha256": "ab9a930f636f972fd9ff44d6984ab7d4d39bd9aff8a0e7117536b00f3e9ff371"
+    },
+    {
+      "path": "source/TrafficSignalNativeQueue.hpp",
+      "bytes": 1068,
+      "sha256": "959b94ed9c9c84d7ab41a9656dfa3ce3b62c79420fd86ba62f03f0545c20d886"
+    },
+    {
+      "path": "source/TrafficSignalPromotion.hpp",
+      "bytes": 2164,
+      "sha256": "43d628636721c42079aea57ddee3ca9f9d612e897ad249757d9e2ac76da13c3c"
+    },
+    {
+      "path": "source/TrafficSignalRegistry.hpp",
+      "bytes": 6422,
+      "sha256": "f99e1a041ba372f08262f78a5c88d25e72a92a891655a4d7fd8b5c1348653eac"
+    },
+    {
+      "path": "source/VehicleAtlasHandoff317Runtime.inc",
+      "bytes": 10528,
+      "sha256": "786e936adaf09f8193a8f678a608561fea5c7f0b4803e2deb28a52686c008367"
+    },
+    {
+      "path": "source/VehicleBoxes216Runtime.inc",
+      "bytes": 18922,
+      "sha256": "a8da0cc1d0835a34489ad7e19ce588f15d01a5d5475f09d8cb6c255de1a8f7ca"
+    },
+    {
+      "path": "source/VehicleLampIdentity20.hpp",
+      "bytes": 3124,
+      "sha256": "dbea891b2ffc8ecef66da7a75038607bda81cce8b22facaee8fca885c4dea8d7"
+    },
+    {
+      "path": "source/VehicleMapHandoff317Runtime.inc",
+      "bytes": 16736,
+      "sha256": "36400a09074c05941c0242f18456b8e8bf6c341e483c7bd53907e5182a8ce184"
+    },
+    {
+      "path": "source/VolumetricCompat199.hpp",
+      "bytes": 7099,
+      "sha256": "6730323b68cd2496907a84fd25f122b9c6e0b483628cad2657db1ba44045495d"
+    },
+    {
+      "path": "source/VolumetricCompat199Runtime.inc",
+      "bytes": 3755,
+      "sha256": "c41af4ac83da4525f16d65a6adf781f22b582550699006608875e865d99b62cd"
+    },
+    {
+      "path": "source/WorldCasterMask20.hpp",
+      "bytes": 1101,
+      "sha256": "aca00af60b5de03eda230354115ac0995732f7ecf230f7a307079d21a04f06ea"
+    },
+    {
+      "path": "source/WorldGeometry20Runtime.inc",
+      "bytes": 5865,
+      "sha256": "0c85b7d227d8f77e0166e29d6f7b49bb412a6bce41143627d4d85b6e3821403f"
+    },
+    {
+      "path": "source/WorldGeometryCatalogRuntime20.inc",
+      "bytes": 9106,
+      "sha256": "66735d79c18d4c4bb46d9b69914a9f6d35036ef08d84bdbfa0b4f7caf5b1be11"
+    },
+    {
+      "path": "source/brightness164-tests.cmake",
+      "bytes": 811,
+      "sha256": "d670632798a79dfa1362adf12c9189a1a0fb2e8eace46e06fd7bb9928222a1d2"
+    },
+    {
+      "path": "source/building-caster375-tests.cmake",
+      "bytes": 1317,
+      "sha256": "12b8353e3079ba354285324be888b836ca8d6eab6fbb23aed4c0aa9604c67e86"
+    },
+    {
+      "path": "source/consumer-prefilter142-tests.cmake",
+      "bytes": 339,
+      "sha256": "4f1bc411a7b62a600bcbef3252fd2b000061aa05d15985295eb7b5bf1398cad0"
+    },
+    {
+      "path": "source/consumer-reach136-tests.cmake",
+      "bytes": 1281,
+      "sha256": "ca86ad0019aca6439a34ba42cad3cfb267d9c6ca9dadecbf9da428f7219b40eb"
+    },
+    {
+      "path": "source/consumer-scoped157-tests.cmake",
+      "bytes": 321,
+      "sha256": "411694bec1f1c556995ffa72c46b47cbafee0f647053bcc5914633440155dac4"
+    },
+    {
+      "path": "source/core/BuildingCasterBounds375.hpp",
+      "bytes": 2807,
+      "sha256": "ba2bfb2aabd90bc2ff022d167b2960bc621799be7dea8debe2715ce1086d07fa"
+    },
+    {
+      "path": "source/core/CallbackFloatingPoint278.hpp",
+      "bytes": 1497,
+      "sha256": "8ded173f43a8eec9377f5225fe57210e447a8c4fdef29ef131ad03ea50189113"
     },
     {
       "path": "source/core/CloseHeadlightRelevance.hpp",
@@ -1158,14 +2478,24 @@
       "sha256": "c7c14825e9506e906e37976d6b1e78e3fefeeb3b50b406db6d94561d64264ab0"
     },
     {
+      "path": "source/core/FixturePassTrace326.hpp",
+      "bytes": 6640,
+      "sha256": "aa8cfeca909d7f76e8763d0835180011ff1f48c85d22cf6854e6dcc5b5542059"
+    },
+    {
+      "path": "source/core/FixtureRecordLock329.hpp",
+      "bytes": 584,
+      "sha256": "594e79012b90afe3e6bfb042634ad10bb5076f127eabf458c00836b31dc58b92"
+    },
+    {
       "path": "source/core/FrameBoundary154.hpp",
       "bytes": 1968,
       "sha256": "6c21aa84b8c23328631a85ac2a60c57decafd2fe474534b311a82b447ed95475"
     },
     {
       "path": "source/core/HeadlightCasterPolicy.hpp",
-      "bytes": 2362,
-      "sha256": "328845609d783fd0a5ce9bea1e47e34ff1dfe1940a5b45e517e051b7ee19d6b8"
+      "bytes": 2584,
+      "sha256": "51eaa70568dd7f99a8f3aae8f75ee2e8a8c52649c80d7e192270ea62576224bb"
     },
     {
       "path": "source/core/HeadlightEnhancementRuntime.inl",
@@ -1218,9 +2548,24 @@
       "sha256": "6f920c3e6c761d751055b6b548d22250242a04f1f7039b2323413a351f31e903"
     },
     {
+      "path": "source/core/NativeCacheBody368.hpp",
+      "bytes": 2026,
+      "sha256": "e641ae7eed225a485a09c7fd87855d63974f075bf988281591a96939a5c8b103"
+    },
+    {
       "path": "source/core/NativeCacheDependencies44.hpp",
       "bytes": 1381,
       "sha256": "f4efc005f79e651d4e5422e401026a60984cd6fad78ed181c980961b233dcbe8"
+    },
+    {
+      "path": "source/core/NativeCachedIndoor368.hpp",
+      "bytes": 13930,
+      "sha256": "3880b128b26a6d8837ef7a0a44ed525378acd8243f3760333f9cc18ab561976e"
+    },
+    {
+      "path": "source/core/NativeInteriorPriority370.hpp",
+      "bytes": 2389,
+      "sha256": "ef2f6a81a404c40bce4b07c8c856a9258c2e2ea3a5884d4c0a9a2a6566589439"
     },
     {
       "path": "source/core/NativeLampContinuity41.hpp",
@@ -1244,8 +2589,13 @@
     },
     {
       "path": "source/core/NativeShadowContinuity42.hpp",
-      "bytes": 6417,
-      "sha256": "d763c6bcf27c718f29fa63ea3de3e5611d367c45514ff9b748fbbe09f39f88cc"
+      "bytes": 6977,
+      "sha256": "8de8294a7d7599a3c7165b291bbf73fa331a5cb79585cd9cdd5ddf4336504ae6"
+    },
+    {
+      "path": "source/core/NativeStoreBindingBody369.hpp",
+      "bytes": 4700,
+      "sha256": "cf798bdc538e25d5b6653fb8613ef538a02f39b13363958c8df7138731a121e0"
     },
     {
       "path": "source/core/NearbyPoliceGuard.hpp",
@@ -1271,6 +2621,16 @@
       "path": "source/core/ParallelSelectionMath61.hpp",
       "bytes": 10752,
       "sha256": "951fc288b589f4d4e6831b5cbdd56737f6da1043468c1f31f0f767960c6784a1"
+    },
+    {
+      "path": "source/core/PlayerInterior345.hpp",
+      "bytes": 4385,
+      "sha256": "d9bf38c2be13b307a3f7256afa40c96849bd5175db3b2832eeefd696c7ad7832"
+    },
+    {
+      "path": "source/core/PlayerInteriorBinding345.hpp",
+      "bytes": 3079,
+      "sha256": "433f1cb4111fb1a05345cf361504bf11f7dfd97cc5c2b70683448bbb1afb75cd"
     },
     {
       "path": "source/core/PlayerShadowBudget.hpp",
@@ -1303,6 +2663,21 @@
       "sha256": "db10093af5e0f9d688492f199b482ab112780943f486e9587a71068c6dc0cf51"
     },
     {
+      "path": "source/core/ProxyCapture278.hpp",
+      "bytes": 10499,
+      "sha256": "d811310486affe00e8e4f7bc705fd9f8343686d8ae9878da05093c092d4d1578"
+    },
+    {
+      "path": "source/core/ProxyShadowShapes278.hpp",
+      "bytes": 15269,
+      "sha256": "4e1db37f2d7409c90659c3ab6d9fbf5a7926916126fef77fecfd02ea91f3ed92"
+    },
+    {
+      "path": "source/core/ProxyShapeBank278.hpp",
+      "bytes": 2474,
+      "sha256": "d4c3b90f353390821f916c93e7ce8f9a7bb9761d7ac759e8c37fc6521d708f1d"
+    },
+    {
       "path": "source/core/ReachSettings122.hpp",
       "bytes": 989,
       "sha256": "16d69b0068e54d0a96f940508fd4794632f410ee96abbd52a9660a3a0aeecfc4"
@@ -1318,11 +2693,6 @@
       "sha256": "08bb4c6fcb890c799b9e1c292709f9c688e258f0be318721fec508ab00cde83a"
     },
     {
-      "path": "source/core/SceneryFade198B.hpp",
-      "bytes": 4035,
-      "sha256": "7ed5f6c594748f97a8653eec80a7b33e9300060d1e2a176b6439c32ab80f8385"
-    },
-    {
       "path": "source/core/SceneScoreContinuity96.hpp",
       "bytes": 1905,
       "sha256": "707c7da55225b3b1ba93a24948e9f7b6bd5392a0fb25e37e9292fd645fa5a867"
@@ -1331,6 +2701,11 @@
       "path": "source/core/SceneShadowPriority21.hpp",
       "bytes": 7598,
       "sha256": "ac7c09005051a09a4c8eec08170d0a47d6019aeab7bb29a528c210d1a229fb7a"
+    },
+    {
+      "path": "source/core/SceneryFade198B.hpp",
+      "bytes": 4035,
+      "sha256": "7ed5f6c594748f97a8653eec80a7b33e9300060d1e2a176b6439c32ab80f8385"
     },
     {
       "path": "source/core/ShadowAdapterCE.hpp",
@@ -1344,13 +2719,13 @@
     },
     {
       "path": "source/core/ShadowAllocationPass.hpp",
-      "bytes": 10670,
-      "sha256": "c10886abc371cfcbac4f12edf4f9031a497b2f4b00e88e5cd3603001467479e1"
+      "bytes": 11817,
+      "sha256": "5fcd15b825749c3e0e3090e389751b41624e92328649f59f19f734c319ff803c"
     },
     {
       "path": "source/core/ShadowAllocationRuntime.inl",
-      "bytes": 77816,
-      "sha256": "deb807b38363c579d556d96e4ebebdcebb1d058fb48f0715af6325f821fad00e"
+      "bytes": 80180,
+      "sha256": "bfba4ee9889121467aaf6cb54b575a7f4c2fb60feaab05d68ea6e20cb2795be9"
     },
     {
       "path": "source/core/ShadowCacheDependenciesRuntime44.inl",
@@ -1364,8 +2739,8 @@
     },
     {
       "path": "source/core/ShadowCasterRuntime.inl",
-      "bytes": 13304,
-      "sha256": "52e5b45db60cbc507a3011ccbb8d4a384ddc03d7a03cc8ba0b8352e92ee5f055"
+      "bytes": 15084,
+      "sha256": "bf886d22084ad8657303bb08041ad784e5cfd3df2fca493f23e3c14fa4531e0f"
     },
     {
       "path": "source/core/ShadowCpuProfile29.hpp",
@@ -1384,8 +2759,8 @@
     },
     {
       "path": "source/core/ShadowFloatingPointState.hpp",
-      "bytes": 1123,
-      "sha256": "567dbab59d71b750e8f4e387fd929e4e3fefff8c45ebbbc7cc2d0ae00096b3f9"
+      "bytes": 1982,
+      "sha256": "1fe3fca0a06598ee66c31a1654846e43e20af10bcfb260699ad7d9ed3e1c8085"
     },
     {
       "path": "source/core/ShadowGuardDiagnostics.hpp",
@@ -1478,24 +2853,24 @@
       "sha256": "e34919721623ed3f5593af8e29fe410389ce92045ac56a726543967968b1ae72"
     },
     {
-      "path": "source/core/standalone-game-abi.hpp",
-      "bytes": 2507,
-      "sha256": "7fe38d505d78ef4d18f4f390f247c33a41a3ea3df075a2099758fbdd40fc7e0e"
-    },
-    {
-      "path": "source/core/standalone-shadow-core.cpp",
-      "bytes": 12691,
-      "sha256": "d7c955be3a3103b935025b6c11d049c49c844cbd03353b3b39d17170719b596c"
-    },
-    {
       "path": "source/core/SubmittedHeadlightHistory.hpp",
       "bytes": 1453,
       "sha256": "ad1f7e28be26a3820ac02ef2c07d62f68217e638ed71918412d32a5d06e965b8"
     },
     {
       "path": "source/core/VehicleBoxFallback216.hpp",
-      "bytes": 13728,
-      "sha256": "7dbbe9e757bca9df829eeebbd33e5d9fea67dfb0bd2511e8f6b3039cc4a07711"
+      "bytes": 14154,
+      "sha256": "57adeec595bbc2d8cbbcf0031ee7a2820d1721fcea6d9100401fb572c9f17a24"
+    },
+    {
+      "path": "source/core/VehicleHandoff317.hpp",
+      "bytes": 2106,
+      "sha256": "e97a406f42dbced2ab685b81a58dcc16b391d379df5e6c0c17f81d333bf5c0bd"
+    },
+    {
+      "path": "source/core/VehicleMapProjection317.hpp",
+      "bytes": 16169,
+      "sha256": "8305113cbed86dd9f9360d00e585fb28f287f6082a4bab2f6911c5db066c9317"
     },
     {
       "path": "source/core/VisibleReceiverRanking133.hpp",
@@ -1503,14 +2878,14 @@
       "sha256": "309ac5449566db4ad54430fb9188fb935a1ff0deab6016b99152dac9fb2ea5e2"
     },
     {
-      "path": "source/CoronaLightPolicy20.hpp",
-      "bytes": 3460,
-      "sha256": "cd281e57d6f9910ae8057e691cc3dc075305025161759c59fea4767db4b5909d"
+      "path": "source/core/standalone-game-abi.hpp",
+      "bytes": 2507,
+      "sha256": "7fe38d505d78ef4d18f4f390f247c33a41a3ea3df075a2099758fbdd40fc7e0e"
     },
     {
-      "path": "source/CoronaLightRuntime20.inc",
-      "bytes": 9437,
-      "sha256": "61ef15fce86ed5df47602e79556891df37b47a091db23976453be8a36e402aa3"
+      "path": "source/core/standalone-shadow-core.cpp",
+      "bytes": 13353,
+      "sha256": "1a3017e69d69f66e33fe0a1ca01328bc6bcddcb9ad2ede2bd2bc3fd63df29f22"
     },
     {
       "path": "source/dual-key-ownership127-tests.cmake",
@@ -1518,44 +2893,19 @@
       "sha256": "a550f1e29720a5f83cb4d8c4fdac1da17cf42551834c30cfc06c71605e9712a8"
     },
     {
-      "path": "source/DualIssuedKeys127.hpp",
-      "bytes": 2075,
-      "sha256": "44592e9555423616f349ff74588d926edd5e985b962e3caf6f0ae470cde50cd9"
+      "path": "source/empty-work371-tests.cmake",
+      "bytes": 1710,
+      "sha256": "92abc0e0be641d9695ef6820dc403da3ad5b10c5ed88833d1a53e60f13b372f3"
     },
     {
-      "path": "source/EffectAttribution199C.hpp",
-      "bytes": 3434,
-      "sha256": "5f5e9abe48e893e8a9e03f78fc46c635cdb5407f63e1faadfa05d2ac2a352224"
+      "path": "source/external/safetyhook/LICENSE",
+      "bytes": 1359,
+      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951"
     },
     {
-      "path": "source/EffectAttribution199CRuntime.inc",
-      "bytes": 8224,
-      "sha256": "829275cc01cf475b18b2b151ba7265960517fbf882664b326ad8fda588f4591a"
-    },
-    {
-      "path": "source/EmissiveSurfacePolicy20.hpp",
-      "bytes": 6995,
-      "sha256": "01fdce17f350b6f6ef82195867b42f897a6b3232e7d8f6bd9d450e96570ec41a"
-    },
-    {
-      "path": "source/EmissiveSurfaceRegistry20.hpp",
-      "bytes": 2696,
-      "sha256": "e3c1f7850fd69a6453e7341dc47990d3a3c4a11d9eef4e167d92f76db11d872a"
-    },
-    {
-      "path": "source/EngineMetadata117.hpp",
-      "bytes": 3005,
-      "sha256": "44bdb8cdb11b9a63a5670bac94fc2124f1c7d3a52f7bc93712eb8c26a26e16bb"
-    },
-    {
-      "path": "source/EnginePlatform117.hpp",
-      "bytes": 1263,
-      "sha256": "cc8d02916e1701dbcbcd5c0b1a4ad4247ce8cb9e675fa5df68732f99437726ec"
-    },
-    {
-      "path": "source/ExperimentRuntimeOptions.hpp",
-      "bytes": 1320,
-      "sha256": "34bf63a4ef002149f9478b2bed3d7dbea7890ef1c62d2a4ab1bbd9cc908b1dfb"
+      "path": "source/external/safetyhook/include/safetyhook.hpp",
+      "bytes": 606,
+      "sha256": "83889827c669f0feb3a832ef5be1b435d9416cde468289ca14cb3b91bde9d86a"
     },
     {
       "path": "source/external/safetyhook/include/safetyhook/allocator.hpp",
@@ -1601,16 +2951,6 @@
       "path": "source/external/safetyhook/include/safetyhook/vmt_hook.hpp",
       "bytes": 6811,
       "sha256": "b1b7fde5622a085c1d302bd196d0ff6e24ce9d971a2c06bf7cbbd2ce4c5a384e"
-    },
-    {
-      "path": "source/external/safetyhook/include/safetyhook.hpp",
-      "bytes": 606,
-      "sha256": "83889827c669f0feb3a832ef5be1b435d9416cde468289ca14cb3b91bde9d86a"
-    },
-    {
-      "path": "source/external/safetyhook/LICENSE",
-      "bytes": 1359,
-      "sha256": "36266a8fd073568394cb81cdb2b124f7fdae2c64c1a7ed09db34b4d22efa2951"
     },
     {
       "path": "source/external/safetyhook/src/allocator.cpp",
@@ -1683,154 +3023,29 @@
       "sha256": "3bdb00d1a3a5a21b2084cd0508c992d83c9d5a374a4a984782d266e77d64a8c7"
     },
     {
-      "path": "source/FixtureLight244.hpp",
-      "bytes": 957,
-      "sha256": "e190b38e143087b608ed266fca586f0335f9890b20eed782d721ca21253625c9"
+      "path": "source/final-caster374-tests.cmake",
+      "bytes": 377,
+      "sha256": "e0bb2540524483921d4c0de3342e6a1dd5d18bc8eb23d19fa959932e623e7540"
     },
     {
-      "path": "source/FixtureLight244Runtime.inc",
-      "bytes": 2577,
-      "sha256": "6e0e9ef179f55995f87fed62bd0bb98990c1c940112d4d6e54e2cd80d19c79f5"
-    },
-    {
-      "path": "source/FixtureShadow244Runtime.inc",
-      "bytes": 12692,
-      "sha256": "b7f0757d66c0be38120f153c37bc3ba1e1de17daf333734a37c4775d9e4d3a27"
+      "path": "source/fixture-caster373-tests.cmake",
+      "bytes": 1334,
+      "sha256": "3d66c4ffcbb44cb5e0e0e784217eee6e0d49d8b60bd60e7b5f92833e0df6bad5"
     },
     {
       "path": "source/frame-boundary154-tests.cmake",
-      "bytes": 290,
-      "sha256": "5e1b01db51541aad30aced630797bcd9b073be08d8adca7100206fa929edb46d"
-    },
-    {
-      "path": "source/FrameBoundary154Runtime.inc",
-      "bytes": 3180,
-      "sha256": "832f63b0be121257ce98cdbf6b89208378c9eb2fcceda00d2b0b37ce232b3a30"
+      "bytes": 286,
+      "sha256": "9ff55b31edc48fea95e0f8911f1648f2d22d0b830840ce564816820f12e2d493"
     },
     {
       "path": "source/fresh-window49-tests.cmake",
-      "bytes": 286,
-      "sha256": "963531dc4f8700655630d362163a94a048480b0627aa42be9ee310dc2ef4a3c4"
-    },
-    {
-      "path": "source/FreshPageReadable.hpp",
-      "bytes": 5842,
-      "sha256": "f8b6a86040622df7baea1217d70e7fc52c8607b02e276b9331f4b1f96db892f9"
-    },
-    {
-      "path": "source/FreshReadBatch30.hpp",
-      "bytes": 6050,
-      "sha256": "a29b2f958e4814914131b477904d7d7ce25dad24f21d795c3327f78f3fa2921e"
-    },
-    {
-      "path": "source/FreshReadCertificate54.hpp",
-      "bytes": 5292,
-      "sha256": "4f21507eab7062c0d461362b13d40174a88f473c811015de6a9d091f21c894e5"
-    },
-    {
-      "path": "source/FreshReadCertificate59.hpp",
-      "bytes": 5752,
-      "sha256": "907d2e6950d5cd691e25c8e1f7f011f8216eb52ed0d07622ff227a67bb935007"
-    },
-    {
-      "path": "source/FreshReadGroup50.hpp",
-      "bytes": 4582,
-      "sha256": "5c4ba24bc7589819ef5ab62de83aa5afb9a57c42654f647da50dd7cdc0cf97d2"
-    },
-    {
-      "path": "source/FreshReadNativeCertificate115.hpp",
-      "bytes": 7478,
-      "sha256": "b4609c6fb4b3065334523dd912e5f80a1d9c32aae8b0694e426379289f4f5bc2"
-    },
-    {
-      "path": "source/FreshReadNativeWindow115.hpp",
-      "bytes": 4188,
-      "sha256": "c451d21fdc7a39986620894172af604ab451e598c9e7ded62c06b5311e160bd0"
-    },
-    {
-      "path": "source/FreshReadWindow49.hpp",
-      "bytes": 4193,
-      "sha256": "21e949c36399d06cbf4b9f963c7deb17c771c0c2644761ee1f313e60bfdb317f"
-    },
-    {
-      "path": "source/FreshReadWindow59.hpp",
-      "bytes": 4172,
-      "sha256": "dfc5e8b947cc4f5c069ed306f3015a361aca6ed462873d2ca43b6932872fdc62"
+      "bytes": 282,
+      "sha256": "388dff93df5f6d83f9343c2112932bc95cfe120e6f442220aec4781d5f623217"
     },
     {
       "path": "source/fusion-backend130-tests.cmake",
       "bytes": 1552,
       "sha256": "52940db72fde2e0e9811ae05e69a60d032f46c51a9cf78f765055d1b9f696f07"
-    },
-    {
-      "path": "source/FusionBackend130Runtime.inc",
-      "bytes": 8024,
-      "sha256": "2d5a21f99905174935b1091d5063b3e121c8f6054e1bc41fbf7b581e5f1ba68a"
-    },
-    {
-      "path": "source/FusionBackendBytes130.hpp",
-      "bytes": 969,
-      "sha256": "846846cd74b0b675cc37fb9a6559c1187420a3098485648daa190ffe50f13f79"
-    },
-    {
-      "path": "source/FusionBackendGuard130.hpp",
-      "bytes": 3024,
-      "sha256": "978e2a82e89f8913e145b57efcd594d532e43e8de01d2a30402503ad86d9e6ae"
-    },
-    {
-      "path": "source/FusionBackendLease130.hpp",
-      "bytes": 3252,
-      "sha256": "f94d36bfe9f18a96b8f32817ef8f23b1314e4a27956939706439d16620c6ddd4"
-    },
-    {
-      "path": "source/FusionDiscovery218.hpp",
-      "bytes": 9814,
-      "sha256": "b2f712e6ee2f38e6f1327f7fdae523ea45609bfe209419f919c911bcb8cf5bb5"
-    },
-    {
-      "path": "source/FusionDiscovery218Runtime.inc",
-      "bytes": 3273,
-      "sha256": "babe65264a96970bc413912e8b9369c465e981d7b9de72b8af030e2c6c8281d2"
-    },
-    {
-      "path": "source/FusionHooks213.hpp",
-      "bytes": 5758,
-      "sha256": "dd73aaf4d72544f54f93caacd49cf30481ef18ee8840f6f5294bdcd76e592d44"
-    },
-    {
-      "path": "source/FusionPatterns218.hpp",
-      "bytes": 17031,
-      "sha256": "9d47ed69035a5e49a2071f16e9841896b9168efb6ab6d6dbd5d9f0dffd1582c7"
-    },
-    {
-      "path": "source/GpuProfiling39.hpp",
-      "bytes": 1695,
-      "sha256": "32e00d556cec6a619b87da28b941ee785386647f450671cf88e256c221d60a1a"
-    },
-    {
-      "path": "source/GpuProfilingRuntime39.inc",
-      "bytes": 17346,
-      "sha256": "fe66998be632afd2f42388da78034203b55913d5a861c16e273deccb15031cad"
-    },
-    {
-      "path": "source/GpuQueryRing39.hpp",
-      "bytes": 3413,
-      "sha256": "a811ed0372779c9b8f4b167dd89d4547cad428fb40c76eff610c1fa12196b560"
-    },
-    {
-      "path": "source/GpuResetGate39.hpp",
-      "bytes": 345,
-      "sha256": "f35e1795f36a470b7bbdcd8f881a3d5bab1f4042e6c034f4eff4a1266d0b7819"
-    },
-    {
-      "path": "source/GpuResetGuard39.hpp",
-      "bytes": 1320,
-      "sha256": "4bf08530bc652160176a66b0ca267ca6ce4854686569cda82a7e1777ef713fee"
-    },
-    {
-      "path": "source/GpuStageSchedule48.hpp",
-      "bytes": 1188,
-      "sha256": "e72600ecbf27a019d99d495b6d471785b8c0b51360ce2f4780f87210489ddd7c"
     },
     {
       "path": "source/grace-prefix108-tests.cmake",
@@ -1839,43 +3054,8 @@
     },
     {
       "path": "source/head-capture146-tests.cmake",
-      "bytes": 750,
-      "sha256": "e2bfad6572f5de156dabca11c7e16cf4b3db66410a441b347af836dbf5329539"
-    },
-    {
-      "path": "source/HeadlightFailure213.hpp",
-      "bytes": 2084,
-      "sha256": "8f1fbd944ba717f3cc1c4dcd99f6b0e1505e14050f941362a2390e8bba0cdeae"
-    },
-    {
-      "path": "source/ImmediateRegion33.hpp",
-      "bytes": 2579,
-      "sha256": "8da0eec9db0cdf8436d8fca113f0f44cd160e42626bd0eb57708a8d6611637d0"
-    },
-    {
-      "path": "source/IndoorBubble212Runtime.inc",
-      "bytes": 1276,
-      "sha256": "f386eeee199fc0829eef0127729841ea9691200f9cdae317ffa4d55785603b7d"
-    },
-    {
-      "path": "source/LateDrawCull228Runtime.inc",
-      "bytes": 2580,
-      "sha256": "4bb217b58e5c2ccc95c29791a1d700445d12d7060a7dd4dc9544698996907055"
-    },
-    {
-      "path": "source/LibertyLighting20Runtime.inc",
-      "bytes": 22573,
-      "sha256": "3bad43d0d67dfd5c6e40feda48b96759d02bb51dee3ed69aca6dc3b7736ce95a"
-    },
-    {
-      "path": "source/Libertys-Shadows117.example.ini",
-      "bytes": 11959,
-      "sha256": "ea28a9fa10f24f8547bb43fbd1ca4ed8cd9769cc54b36fd0d70e83911cfe3ef9"
-    },
-    {
-      "path": "source/LICENSE",
-      "bytes": 35823,
-      "sha256": "230184f60bae2feaf244f10a8bac053c8ff33a183bcc365b4d8b876d2b7f4809"
+      "bytes": 742,
+      "sha256": "b23a46c5608592be60ffb6312e154c77977d592fae01a495067dc29869a1a398"
     },
     {
       "path": "source/light-audit-instrument.inc",
@@ -1893,149 +3073,39 @@
       "sha256": "3179b92576b06ce6017d307caa518bf1d380f38f01d779f08fe2302f0c98fc14"
     },
     {
-      "path": "source/LightingCapabilities16.inc",
-      "bytes": 1870,
-      "sha256": "cedd68b8054ffba4183664833a1548acbadbd366f2e5a9a94559d2a036c5e242"
-    },
-    {
       "path": "source/live-reach122-tests.cmake",
       "bytes": 719,
       "sha256": "456b8ee972d4ce884fd5f6b521a0dbd847d7ba18ff7681fafe703636fc25bd5a"
     },
     {
-      "path": "source/LiveReach122.hpp",
-      "bytes": 2950,
-      "sha256": "157edc73bdd8c97d90dd11c295290cc74e539dfa4175595e5ad62620f7f983e2"
+      "path": "source/marker-lifetime372-tests.cmake",
+      "bytes": 2654,
+      "sha256": "b6f1b458bc01e3d8c6119a6dadd4640bfe513063583d0fe04493bd20ff348368"
     },
     {
-      "path": "source/LocalShader244Runtime.inc",
-      "bytes": 1192,
-      "sha256": "4d510ab1643d97228244649342f99b6d29a37a8ccae37322801143769a7646cb"
+      "path": "source/native-cache-body368-tests.cmake",
+      "bytes": 1365,
+      "sha256": "11bb99e32dc2c9613243b11bc4da999892c9059bf9c1936da8e51077d569e243"
     },
     {
-      "path": "source/LocalShaderBinding244.hpp",
-      "bytes": 1862,
-      "sha256": "f695ce63bfd4dd5d2f7e23e03c48afa6537d778006b703974cf071ef1fcbcda1"
+      "path": "source/native-cached-runtime368-tests.cmake",
+      "bytes": 1187,
+      "sha256": "ec9ba34cd8b46e9b4a5b056b1a3b964e8e965c5c0848f6e1fd47650b2ef75117"
     },
     {
-      "path": "source/MapContribution198CRuntime.inc",
-      "bytes": 8186,
-      "sha256": "27c8ed31aeea48954c8fd8bd40b40c28b8681bbfb55524bad45c8dab46e92ffe"
-    },
-    {
-      "path": "source/MemoryReadProfile46.hpp",
-      "bytes": 1341,
-      "sha256": "0c4e1f9d4d0e89f6846cb8a188d5dcd9b0e47aab3a2b96611d28845faa6387a8"
-    },
-    {
-      "path": "source/MenuChainGuard117.hpp",
-      "bytes": 4183,
-      "sha256": "91de48bac96d077a70d6bc1494df420ac2df6a121e61d07bb936c3079d505511"
-    },
-    {
-      "path": "source/MenuSnapshot117.hpp",
-      "bytes": 1268,
-      "sha256": "74528b805c466c3c9c6521710414faee11ef01c86203f51602320bf0c6ff6ce4"
-    },
-    {
-      "path": "source/ModelEffectGetterDiagnostic62.hpp",
-      "bytes": 3704,
-      "sha256": "3faa4c2fea2eb8d695c11f40e3455aecb6e31974714e4d7b24b6cb7b332cc407"
-    },
-    {
-      "path": "source/ModelEffectObserverRuntime.inc",
-      "bytes": 15159,
-      "sha256": "3eece0214de61be678d51deda69023d0cfd11c2d12034bf79735973309132fb3"
-    },
-    {
-      "path": "source/ModelEffectObserverState.hpp",
-      "bytes": 5482,
-      "sha256": "36c1270c5ba7f13f04c7e9456281da2057d26581ddf1d09aca5dae2a97bf15fd"
-    },
-    {
-      "path": "source/ModelLightCatalogRuntime20.inc",
-      "bytes": 29174,
-      "sha256": "b2b01443c47aa4ace4880e20bc1305083668df624646030e739694315c925a3a"
-    },
-    {
-      "path": "source/ModelLightRegistry20.hpp",
-      "bytes": 4590,
-      "sha256": "dadcbbc4c8263a319d42f655c9a1dc8b7329d648626edc4a2828c50707d06fd6"
-    },
-    {
-      "path": "source/ModelLightShadowRuntime20.inc",
-      "bytes": 8057,
-      "sha256": "8018b928363d32d8cea720b34957e7d03330232611aa6f569bf604c89e44712e"
-    },
-    {
-      "path": "source/ModelLightSubmission20.hpp",
-      "bytes": 1419,
-      "sha256": "76a5d86b37da60349395aa0b23a442271ce18176320f1ce8d2ba76719c6e51ee"
-    },
-    {
-      "path": "source/ModelNativeAssociation77.hpp",
-      "bytes": 869,
-      "sha256": "17e06522480b4a54fed205440519edbf17af7e7a95920d4dd7431fe4f0fc5926"
-    },
-    {
-      "path": "source/ModelOwnerScratch59Runtime.inc",
-      "bytes": 8433,
-      "sha256": "4b17f396460fa0918c5761b144fd844e53b9826ee15d44c8956abc36704fa537"
-    },
-    {
-      "path": "source/ModelOwnerTransformDiagnostic46.hpp",
-      "bytes": 1521,
-      "sha256": "66fce22e3d4cf103dbc3be482fb2a109e4cbb7d2e9b10b66bb24644b78be76db"
-    },
-    {
-      "path": "source/ModelOwnerWindow49Runtime.inc",
-      "bytes": 8994,
-      "sha256": "9a6842bf4fdf7178eee3753db87a25d431622eefffa9aa5d309551dadcd01347"
-    },
-    {
-      "path": "source/ModelPointCommit50Runtime.inc",
-      "bytes": 6097,
-      "sha256": "4aa89fe40fe98490d2a2c5e2348ee4c100e84aac2244c684db1b57403470e30c"
-    },
-    {
-      "path": "source/ModelPointFusion50Runtime.inc",
-      "bytes": 6083,
-      "sha256": "3d8b43a4472f9d38a480a52f5aa5b1a0f7ba6c1255fd638e0ee693d263fe13a4"
-    },
-    {
-      "path": "source/ModelPointValue68Runtime.inc",
-      "bytes": 4634,
-      "sha256": "361aca26099ab242c1fa68a22d49440cd4a477cf07e1245aada0d5470fe08b51"
-    },
-    {
-      "path": "source/ModelPrevalidation40.hpp",
-      "bytes": 505,
-      "sha256": "cbcd497e6f2a8787e85e603ee9f4bf2cec82491be087b91593aaca0b113e886c"
-    },
-    {
-      "path": "source/ModelProjectionBridge69.inc",
-      "bytes": 1727,
-      "sha256": "7797fa8cd13243302492ba83f3bb65c957d3ad044ff6a582479b37d624c3d77c"
-    },
-    {
-      "path": "source/ModelQueuedScratch59Runtime.inc",
-      "bytes": 8063,
-      "sha256": "e352617b5dbf1635548c275ceeba694382ebf74b5d68444b5382ae3288e530e7"
-    },
-    {
-      "path": "source/ModelQueuedWindow49Runtime.inc",
-      "bytes": 5119,
-      "sha256": "81ddac266d707b441d5397b28d1c227af9245648a1a64a05188c232271e76266"
-    },
-    {
-      "path": "source/ModelReferenceQueue189Runtime.inc",
-      "bytes": 4126,
-      "sha256": "863f92b962534715200fad05271f2409dc403080ebe1785c523c2c12bb521a10"
+      "path": "source/native-cached368-tests.cmake",
+      "bytes": 511,
+      "sha256": "cd532b6f27423d2de6a71ccb13af0e9ac393018eb14f6850ed3361b45261234c"
     },
     {
       "path": "source/native-copy70-tests.cmake",
       "bytes": 286,
       "sha256": "c9b440bbaf5b3f94d83f1f5c89c61d458125a9b5d0d10d9d4e5e3159357a4bac"
+    },
+    {
+      "path": "source/native-interior370-tests.cmake",
+      "bytes": 1630,
+      "sha256": "9c552787bc41adf37c261b26e1e952162629c0172e32eef0f7e488864c0f6a25"
     },
     {
       "path": "source/native-night128-tests.cmake",
@@ -2044,98 +3114,18 @@
     },
     {
       "path": "source/native-owner-batch115-tests.cmake",
-      "bytes": 4580,
-      "sha256": "06efbf6468fa0fbce37db7c94ce53baedc30e5c4c4911045418511972ea8535b"
+      "bytes": 4535,
+      "sha256": "d92058a4947be74693d09c037215c6851081c9581484de96b37378085e18b36a"
     },
     {
-      "path": "source/NativeClassDomains105.hpp",
-      "bytes": 3796,
-      "sha256": "198d89f7ca0f1e2eedc8efdeb079d1d30eee8900a545a109ca42b76976e37a59"
+      "path": "source/native-pass368-tests.cmake",
+      "bytes": 920,
+      "sha256": "be46048b5a15b526f7a23935eb3f3a2b2c8fe0771de064f42801c6aae12a3c71"
     },
     {
-      "path": "source/NativeCopyGuard70.hpp",
-      "bytes": 3753,
-      "sha256": "ccc5fd00539b9159f24a95a0cf3b2930ae97858bb8bd1dd439ba31af423958e2"
-    },
-    {
-      "path": "source/NativeGraphicsMenu117.hpp",
-      "bytes": 23583,
-      "sha256": "2a0511a1e93f3ac0ae47215d800cbcc40c77b4a7dc2e13cb7bdc818e45b9aba3"
-    },
-    {
-      "path": "source/NativeGraphicsRuntime117.cpp",
-      "bytes": 20039,
-      "sha256": "0733d65c5af6ed959dfd073b8c0c049ab22bb4c50b3d7821e9db4d8cbd482aca"
-    },
-    {
-      "path": "source/NativeNightPrerequisite128.hpp",
-      "bytes": 5720,
-      "sha256": "27d37c3782d74557a2c2968803e66cde2d04213a75713624be0d27afd9dae621"
-    },
-    {
-      "path": "source/NativeNightPrerequisite128Runtime.inc",
-      "bytes": 1136,
-      "sha256": "a2e3e27a20adfd53ef9c3fa057dffdf7c7d665c10a6190b17d344b64a9e9c62f"
-    },
-    {
-      "path": "source/NativeOwnerBatch115Runtime.inc",
-      "bytes": 17335,
-      "sha256": "3042e880a3bfe8efb849c37bbca933be701c1cb95fe94856c19f9e637cbaebd0"
-    },
-    {
-      "path": "source/NativeOwnerClass109.hpp",
-      "bytes": 1609,
-      "sha256": "044fa0cdbdaa237a3a2d232906a9ecb7107c84248f9bfe9492e540db208bdc26"
-    },
-    {
-      "path": "source/NativeOwnerClass109Runtime.inc",
-      "bytes": 5090,
-      "sha256": "d6d6b672d380ed43c315ce67c635f7c8280f5bec21eead5d8853c3dfe2357e8c"
-    },
-    {
-      "path": "source/NativeOwnerClass114.hpp",
-      "bytes": 1003,
-      "sha256": "a7b60d0894cdb4cef403fbb25023de281a7724ce11f31a3499fb8f1c3290492b"
-    },
-    {
-      "path": "source/NativeOwnerClass114Runtime.inc",
-      "bytes": 5333,
-      "sha256": "49219924d259c85fd4883ef1d863661735077a9c254348336ecc16468ba4739c"
-    },
-    {
-      "path": "source/NativeProducerGate116Runtime.inc",
-      "bytes": 4415,
-      "sha256": "f84bfae2acc600f3f252dc456d7877796f20003083e432907a1f2b695b8b8e84"
-    },
-    {
-      "path": "source/NativeProjectionRead66.hpp",
-      "bytes": 4334,
-      "sha256": "24f9d2bfa7f2bd5bb08dce6e50d4fa84e635ef577b98cf440472bafa03919cc9"
-    },
-    {
-      "path": "source/NativeProjectionRegistry66.hpp",
-      "bytes": 11634,
-      "sha256": "6232300978e539934075813e0ba0159b4e68c63b3f057317f525b6b747e9fb0c"
-    },
-    {
-      "path": "source/NativeProjectionRuntime101.inc",
-      "bytes": 14267,
-      "sha256": "bdb68f14264240afe175035d9c29af854418a69433dc398c16b51d36f2f226b5"
-    },
-    {
-      "path": "source/NativeProjectionRuntime105.inc",
-      "bytes": 17534,
-      "sha256": "e7616a6032bdf49c8a3a4aeb376c1a3f74873fdac7364d81dd7d70b50d6c1d68"
-    },
-    {
-      "path": "source/NativeProjectionRuntime66.inc",
-      "bytes": 13812,
-      "sha256": "58260734157dd60123f4ee024f52a1737490a6bd584f630320e062795d4fe9e5"
-    },
-    {
-      "path": "source/OwnedImageReads224.hpp",
-      "bytes": 3690,
-      "sha256": "6ab4545ade1d8ee115051a0da225e2b18bd3199c81e9ca54609ac05198f87ca2"
+      "path": "source/native-store-binding369-tests.cmake",
+      "bytes": 404,
+      "sha256": "e280423da24b8aa0013f3ad60c35d56986f6852c773e31a95bfb493dd01804f5"
     },
     {
       "path": "source/owner-transform46-tests.cmake",
@@ -2144,78 +3134,38 @@
     },
     {
       "path": "source/parallel61-tests.cmake",
-      "bytes": 1805,
-      "sha256": "0b0760859df68f17a4f648d2708e1e8a897a449444f98f0bee676496fe69a991"
+      "bytes": 1783,
+      "sha256": "fa1d3d1c081df90b9cc68897c0606312c10914dc0bee6c0c623ad80018cf96de"
     },
     {
       "path": "source/performance162-tests.cmake",
-      "bytes": 1357,
-      "sha256": "561b18c339045a06e209213f532150ad05b3d55177e9c7b1dd5fa20280a6abea"
-    },
-    {
-      "path": "source/PerformanceWorkAvoidance224.hpp",
-      "bytes": 352,
-      "sha256": "81c884ca988fe18e56afe9be3128a6a6efef914e2b530d194c4437ea2db0113f"
-    },
-    {
-      "path": "source/PixelConstants225.hpp",
-      "bytes": 1434,
-      "sha256": "a8111e73d78a73ea9c4c40b357da1d19e1129fb328e3379c73f59901fd6e4a97"
+      "bytes": 1345,
+      "sha256": "557d081be022acddf2bd3bbbbc9843e3906cf3f7a70493671933c816aaf74f1b"
     },
     {
       "path": "source/point-permissions47-tests.cmake",
-      "bytes": 4145,
-      "sha256": "8556ecadff46ba9c29c3a134e71f2096e53391974451161999a8f3bde13eedc6"
+      "bytes": 4097,
+      "sha256": "720ccc07df30f79d18eba3131f9e6416648398a814a8cd9debc9f9c13e16b6cd"
     },
     {
       "path": "source/point-production50-tests.cmake",
-      "bytes": 850,
-      "sha256": "141b667a10de91355f5d7ac215b1fff9ba6fbe66482d66de03acf30202cf0fad"
+      "bytes": 839,
+      "sha256": "62b9eea5c2aa286234202ed33d83e265dc2acf10ad80b1c6d8ca2a52eac992dd"
     },
     {
       "path": "source/pole-callback134-tests.cmake",
-      "bytes": 926,
-      "sha256": "a73f0b1de79e068a9697c44bc8cecb56ac267ad972f7827c45a71f3808ad018c"
+      "bytes": 917,
+      "sha256": "018f5eb91725470b7f10a7eb0ab5cfdee73aafda36b34952cd7308e396fba818"
     },
     {
       "path": "source/pole-draw145-tests.cmake",
-      "bytes": 464,
-      "sha256": "e2c1c604b57802f5f2eef0ede1ca47bd71d983e1b92824f0da3142ad2177fccb"
+      "bytes": 459,
+      "sha256": "9b5ad30d91cd99bcfd8d9eab5f5dee5b6de146e05f1e25c8f4d3d463918e8a8a"
     },
     {
       "path": "source/pole-prefilter160-tests.cmake",
-      "bytes": 288,
-      "sha256": "ef89b19e7414265cbc7bd15793a4395f639a0081e974b8fd1caa51ef37a18d31"
-    },
-    {
-      "path": "source/PoleCasterDiagnostic134Runtime.inc",
-      "bytes": 4992,
-      "sha256": "ce7b612fe17d31b82264c0740fe21ead72259a28941022db55ae30f5f07e4254"
-    },
-    {
-      "path": "source/PoleDepthRepair157.hpp",
-      "bytes": 512,
-      "sha256": "5c0695070cd24208d6fb63f3e2fc6a1ecb2ffc0547ff0e3cd4957e680eaa290d"
-    },
-    {
-      "path": "source/PoleDepthRepair157Runtime.inc",
-      "bytes": 18794,
-      "sha256": "813c0a9d04544c4ee33a9066472e67db4d1a51af60fe5094ed3ded3d8ec8cbfa"
-    },
-    {
-      "path": "source/PoleDrawWitness145Runtime.inc",
-      "bytes": 16549,
-      "sha256": "169b98b7eb748e9eab2dd841836dcaa27741d8fd0c0b68a0091fe7b462f3331b"
-    },
-    {
-      "path": "source/PoleStaticPartition141Runtime.inc",
-      "bytes": 8122,
-      "sha256": "a9c60ee6a01424c6e30fd2945d29ac1cc4037826fae5e5f62357c91eb65312ab"
-    },
-    {
-      "path": "source/PoleVolume142Runtime.inc",
-      "bytes": 4539,
-      "sha256": "26abb51eb14b8abeded196a1f058cb65afa2a7d3bbdf2d53c8191d0f6aa1dd02"
+      "bytes": 287,
+      "sha256": "b0d32c3621820711f6d44c89672e9107f5f188579a346f887ad8f347cafbe312"
     },
     {
       "path": "source/police-nearby.inc",
@@ -2223,44 +3173,19 @@
       "sha256": "c1a7993022c63707505d9144f700c34591e1394ac74f29972be019d2445aa75f"
     },
     {
-      "path": "source/PoolDescriptorSnapshots.hpp",
-      "bytes": 3361,
-      "sha256": "14ef308cb6bad4b81ff24d905ccddfb157154385142abd4c17202ce3a70c57fb"
-    },
-    {
       "path": "source/present-time151-tests.cmake",
-      "bytes": 748,
-      "sha256": "3908f785a200f58efb52c0a3b0a9c4111e232c48be1d7b50e3afc28904659811"
-    },
-    {
-      "path": "source/PresentFrameTime151Runtime.inc",
-      "bytes": 7252,
-      "sha256": "297d2884514ded64db91b78f0f3e3a30ea86b8c70bd47a5f4759dc48f0161c13"
-    },
-    {
-      "path": "source/PresetGeneration117.hpp",
-      "bytes": 3886,
-      "sha256": "2974d236b52735110ea15057121fa400bd372e5037a757f529e29aaa8f35e53e"
-    },
-    {
-      "path": "source/PresetIni117.hpp",
-      "bytes": 5061,
-      "sha256": "d7a8fa46f1998400ee4274044687c4db75c3fd091ffeb6ca0a345cfc0ff6551c"
+      "bytes": 740,
+      "sha256": "72236b1cb5e8100c515eda264fc9673d172045b6ed6d033245b119c579bcea07"
     },
     {
       "path": "source/projection66-tests.cmake",
-      "bytes": 2571,
-      "sha256": "93ed92e9407da051a7925c22fa7e783e1f2371beaa01b45d9f29be74235a76c8"
-    },
-    {
-      "path": "source/ProjectionDomains101.hpp",
-      "bytes": 3666,
-      "sha256": "3b3c01cd6f39769ac5d7d31009aaf3a5a639438cb67c0b8a0d8126fc1d4845bd"
+      "bytes": 2540,
+      "sha256": "f4046061123c784e806e39411e29be7dbeb660bfe8105e09f9287fa169a75b17"
     },
     {
       "path": "source/promote-batch49-tests.cmake",
-      "bytes": 1548,
-      "sha256": "61917c0ddd72212951ef2353c4137c8f4c496915af059fc247aacd87bb4cb619"
+      "bytes": 1529,
+      "sha256": "3e27d859bed777a12151e667e8ec40b02476767d6da3a34804fece7b754f6f91"
     },
     {
       "path": "source/proof6-transition.inc",
@@ -2293,119 +3218,39 @@
       "sha256": "733595620a820d89cef04172b1980eb9865be6bb152091593c2f02bdc831d0f0"
     },
     {
+      "path": "source/proxy-finite372-tests.cmake",
+      "bytes": 1073,
+      "sha256": "ffa4c5e3176918f092482b7e2a69480d91642d18be6e9e974a91100e9fd8911c"
+    },
+    {
       "path": "source/public-runtime125-tests.cmake",
-      "bytes": 893,
-      "sha256": "221423956998392677c86040c192ed049bf2ba3a4ec393179886f2d02337669a"
-    },
-    {
-      "path": "source/PublicLightingIni93.hpp",
-      "bytes": 4545,
-      "sha256": "3f5502ac7b8e5ce618031f2d273e0e632b869d5cfc2640afc6f78553e24a9f78"
-    },
-    {
-      "path": "source/PublicLightingSettings93.hpp",
-      "bytes": 4582,
-      "sha256": "5c4958853a999b9a321d3f88a0704a943ee51e94e5de0a34b1c0ce8191972da3"
-    },
-    {
-      "path": "source/PublicStartupDefaults124.hpp",
-      "bytes": 1837,
-      "sha256": "60d01d5d1786667fdcb56935e442b6f42941e8196dad7f803ae59ae709fed504"
+      "bytes": 885,
+      "sha256": "eef1ba0c9bfcb26a0c544e23004168938445f03c2c5d8c550ab5c14d3fd28cad"
     },
     {
       "path": "source/queued-permission54-tests.cmake",
-      "bytes": 858,
-      "sha256": "ddf43f22618d755f89e135778f53b39ce7033676920b6016f429b56b2c433ff9"
+      "bytes": 848,
+      "sha256": "70f67fa3f73772efd6369f5c0f65e85a4faf4160581795d9210f734e47f271fc"
     },
     {
       "path": "source/queued-window49-tests.cmake",
-      "bytes": 767,
-      "sha256": "6a96de7450f8c58a376abe15ba8f10717261f0141eba28e7ab75692506a3aa00"
-    },
-    {
-      "path": "source/README.md",
-      "bytes": 600,
-      "sha256": "560808da96278f7a3bd3231d757c4a65d1fce16e7817345ce22cdcf807d4b5b7"
-    },
-    {
-      "path": "source/ReceiverCull226Runtime.inc",
-      "bytes": 10137,
-      "sha256": "30078de262bc76ecc11fd8d0fdb041aa5d33326f73e09d54794e75d712847db8"
-    },
-    {
-      "path": "source/RuntimeFeaturePolicy125.hpp",
-      "bytes": 1116,
-      "sha256": "24de8a894402b05a57df6109eecaf03c55d66ef09a553ea078c54aab264cbebf"
-    },
-    {
-      "path": "source/SceneryFade198BRuntime.inc",
-      "bytes": 4779,
-      "sha256": "fb25692e599c29b66bf16d282cdc75ae56288d1d021e0ed580fb22480bb40025"
+      "bytes": 757,
+      "sha256": "4df7a8f6415e86d38fe9f99fc4d4f66002d88aed6356e22f73e84e5c8a7c9495"
     },
     {
       "path": "source/scratch59-tests.cmake",
-      "bytes": 302,
-      "sha256": "f86f2fd80f5eaaaa257693f216d53a529873fad679d169e1e5919738443c6f11"
-    },
-    {
-      "path": "source/ScratchCounterPayload59.hpp",
-      "bytes": 392,
-      "sha256": "fe3e17251b3ded12b42bb6fe0cc94af23e476dd99350fcc6c185343bdd56487d"
+      "bytes": 298,
+      "sha256": "69329d3d54c5347181be5afd0f947881609b53bb76a0f0090e5caaca641acecc"
     },
     {
       "path": "source/settings117-tests.cmake",
-      "bytes": 2125,
-      "sha256": "ff1cba61eb00d02140c1af1f2b28d86fdf08836712c1ebdba5a652cfa56d014b"
-    },
-    {
-      "path": "source/SettingsRuntime117.hpp",
-      "bytes": 1053,
-      "sha256": "b3fc6cfd2c22d0d1d08f6f11ffe54ca7b5b3cec9c83f88051f29831279abf0d5"
-    },
-    {
-      "path": "source/ShadowCopyChain233Runtime.inc",
-      "bytes": 4074,
-      "sha256": "bdd855abd01f21efb861e7dd749f5d8e61ff523cf320fda3f05fbd0099c8c62b"
+      "bytes": 2986,
+      "sha256": "df242f287cb6520dfaa17d43ead71fbb4879d08b18f7803205034f66768c6bef"
     },
     {
       "path": "source/shortlist48-tests.cmake",
-      "bytes": 2482,
-      "sha256": "82c2805891837e9ecddd8c45e91462cfd57ac7fb14b6b71af60aeafaf346f117"
-    },
-    {
-      "path": "source/ShortlistHelper48tests.cmake",
-      "bytes": 280,
-      "sha256": "0f9de4063687ed37e0568349f84dc1df763770e1a642b7731f8d29aaf061d9eb"
-    },
-    {
-      "path": "source/ShortlistHelperGuard48.hpp",
-      "bytes": 3817,
-      "sha256": "1d1026edb48eb32ecbb451b8ccc2dc335d56a6fcafd7b66fe24ec7eac444a5a3"
-    },
-    {
-      "path": "source/ShortlistHelperPatterns48.hpp",
-      "bytes": 3525,
-      "sha256": "cb9d7ab6a534f11fb3748b8cee351391d93690af25895c14e5711ff1dd87fb11"
-    },
-    {
-      "path": "source/ShortlistHelperRuntime48.hpp",
-      "bytes": 1043,
-      "sha256": "90f18aae978b8f2e7590973f2cbfcacfab7684208ac22d0935c591d5857a1485"
-    },
-    {
-      "path": "source/ShutdownResourceGuard235.hpp",
-      "bytes": 1546,
-      "sha256": "b7ae888d38ecfd317ff6117d2de4a3816c56b83eacff7c2a62faee44527dd16b"
-    },
-    {
-      "path": "source/ShutdownResourceGuard235Runtime.inc",
-      "bytes": 2439,
-      "sha256": "7c0f8a474765658dcd16bc097d4cd72402219cc6b3d2a39811dfb0df2bb42587"
-    },
-    {
-      "path": "source/STANDALONE-ATTRIBUTION.md",
-      "bytes": 721,
-      "sha256": "c36e362c31fb4f45be11451bafc942c973563ab226d9728a3cf8fe9fe5b37327"
+      "bytes": 2451,
+      "sha256": "d48bed6869a1f4d43ddd139d57e5146c0c19f307574e42fb97e2406abb878f31"
     },
     {
       "path": "source/standalone-midstub.hpp",
@@ -2424,8 +3269,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 101206,
-      "sha256": "ffebcb97b2a3bb203f1495d5d465da679f6a548387d369fe3d7c951891bbb5b0"
+      "bytes": 109742,
+      "sha256": "764ae2e89d0a367731febcf568884a176a452ae6f45fa050224f9cb3a513b2c2"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -2439,38 +3284,8 @@
     },
     {
       "path": "source/startup-conflict129-tests.cmake",
-      "bytes": 1202,
-      "sha256": "d2f575ee3d69674f2cd5f20f43b13fe6a45b00d1c29abf8ade34566b72b5d736"
-    },
-    {
-      "path": "source/StartupConflict129.hpp",
-      "bytes": 2285,
-      "sha256": "b0f5cb73fc14ad61cf80c5c74179b3ce62ef95e6e251f82616f6c841602f8e0f"
-    },
-    {
-      "path": "source/StartupConflict129Runtime.inc",
-      "bytes": 3019,
-      "sha256": "cd4fe7f8150024ec13f2ce4f4c69a1e598263a40a4eeb2032987b44fdc305419"
-    },
-    {
-      "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 6505,
-      "sha256": "283c6b7037760d258e8da332bf005287863923f44e514aced5ec62ac956f8c45"
-    },
-    {
-      "path": "source/StartupGuidance210.hpp",
-      "bytes": 1988,
-      "sha256": "651e6274f531e2a449feb0f8d2c64ce64dd56c22948652851451dd2072a78b62"
-    },
-    {
-      "path": "source/TailLightPolicy20.hpp",
-      "bytes": 1540,
-      "sha256": "a4d0a4a57234fe5bc9979c724ff486a9885f74cebc49a2b849fffadeca5566a4"
-    },
-    {
-      "path": "source/TailLightRuntime20.inc",
-      "bytes": 6084,
-      "sha256": "a46f4fc989a83df983492e94545d0bc8b31bcd9df1b3e5a4c6a61fa28b66e9d1"
+      "bytes": 1341,
+      "sha256": "0fe0e25131684804c60794e15870695c1f05968fd5e7cf794c9aecac92e1730f"
     },
     {
       "path": "source/test-baseline-v9/TrafficSignalIdentity.hpp",
@@ -2481,6 +3296,106 @@
       "path": "source/test-baseline-v9/TrafficSignalRegistry.hpp",
       "bytes": 6193,
       "sha256": "3b8f387d6e35e7a2b65fd390685bcac3fa83ea5485c4696942c3a5434c0176e7"
+    },
+    {
+      "path": "source/tests/CapturedTargetPackets105.hpp",
+      "bytes": 4359,
+      "sha256": "d8a446419176ac7737e696e4ed92b627f53bbc0c59acfe30fc7d34563bde1be6"
+    },
+    {
+      "path": "source/tests/CapturedWorldValues105.hpp",
+      "bytes": 954680,
+      "sha256": "c23f7d7de7af0edea60ae15d168f42c393dcd16ca21dac6c9c05d4380420e8f1"
+    },
+    {
+      "path": "source/tests/Extract-Brightness164.py",
+      "bytes": 436,
+      "sha256": "ec08316cb35fd0f7d8ece6dd6d8093fa2992ac0602999cd3d78812582d8c06c3"
+    },
+    {
+      "path": "source/tests/Extract-CoronaRuntime309.py",
+      "bytes": 482,
+      "sha256": "9e8a218c8beca84367437264b1e1088482cf91b8a915970b032dc275924d4685"
+    },
+    {
+      "path": "source/tests/Extract-FixtureCaster373.py",
+      "bytes": 4452,
+      "sha256": "6413bc42eba62f7d75ebd9e7a6f44b1c6af3b3dcce5e601809f1f798f25e0cc8"
+    },
+    {
+      "path": "source/tests/Extract-HeadCapture146.py",
+      "bytes": 313,
+      "sha256": "84acf14d9072513f92b4fb4db956f77684e97311dc51777d627b62f19c400997"
+    },
+    {
+      "path": "source/tests/Extract-LiveReach122.py",
+      "bytes": 1702,
+      "sha256": "a84cee142422bef84a749d8197a9f68443a970d08a80fbc34921e69122f6dce8"
+    },
+    {
+      "path": "source/tests/Extract-LogPublish150.py",
+      "bytes": 936,
+      "sha256": "e53e9f7568e49d53c303d979d3b68a17bf1e4627a9af083c21eb555952862b7e"
+    },
+    {
+      "path": "source/tests/Extract-NativeGraphicsRuntime117.py",
+      "bytes": 1601,
+      "sha256": "e7cc9ec1532ca53d918e099cb06b9e8b237b290220c7407bb25369ef02ed4a17"
+    },
+    {
+      "path": "source/tests/Extract-Performance162.py",
+      "bytes": 879,
+      "sha256": "3dfdf006109576215a852ec5a28dce39eab422e5e92c6818d661d772224b557d"
+    },
+    {
+      "path": "source/tests/Extract-PoleCallback134.py",
+      "bytes": 920,
+      "sha256": "42911b1ff1ce45da84962874e9e1b62f17705c933154d13a5a59e003d5750d46"
+    },
+    {
+      "path": "source/tests/Extract-Present151.py",
+      "bytes": 238,
+      "sha256": "c5adc398e46a5a3589f51e64b8959c42feac6479b5d2909b7cfe6c472e12b35d"
+    },
+    {
+      "path": "source/tests/Extract-PublicRuntime125.py",
+      "bytes": 1374,
+      "sha256": "5f5aa04888f48399b5901eacd2b170a1f9390bfb4403ff8e1f55a4df1985f1cb"
+    },
+    {
+      "path": "source/tests/Extract-SettingsRuntime117.py",
+      "bytes": 1005,
+      "sha256": "c0874ad25144a8588df13258c3ba139d469e4f673aa524951e7dfccd38600c09"
+    },
+    {
+      "path": "source/tests/NativeBytes77.hpp",
+      "bytes": 2362,
+      "sha256": "be79574862040f906ae2b94f5fb56655e1dd0e953dcba658e76199f455cd9837"
+    },
+    {
+      "path": "source/tests/NativeStoreMachine369.hpp",
+      "bytes": 4037,
+      "sha256": "4855b4122cc0bbc4a33d380c76970cf6e4017a218cdd030da4cf29144614bc8e"
+    },
+    {
+      "path": "source/tests/PlayerInteriorFixture345.hpp",
+      "bytes": 2095,
+      "sha256": "224a2573d9eb266bdb8f27c88fd52c1eeef6a2ea3297a8de897d8c0cdd58c991"
+    },
+    {
+      "path": "source/tests/ProxyFixture278.hpp",
+      "bytes": 1831,
+      "sha256": "88584de51eac82e71c4f193cb5ba95e91b46d415bce28e13290d2bd7fd81820c"
+    },
+    {
+      "path": "source/tests/RecordedWorldPackets101.hpp",
+      "bytes": 2212,
+      "sha256": "31ffe2b9c04acb29842bb918951beaab72f8e59ddf5b5d76696b85cfe67f5e5e"
+    },
+    {
+      "path": "source/tests/TechniquePixelMapping372.hpp",
+      "bytes": 7158,
+      "sha256": "48d5fad363056bb05616e59892e9722d80888727714e64b6d2445e241e557e3f"
     },
     {
       "path": "source/tests/alias-index91-tests.cpp",
@@ -2543,6 +3458,11 @@
       "sha256": "024353b63ed96b4f7662173e85f27794b54613da16634b30bd50ba7cb9eb3b87"
     },
     {
+      "path": "source/tests/building-caster375-tests.cpp",
+      "bytes": 9046,
+      "sha256": "ff2261376184601899834e75b4dad1589900d3802033bfd0b5094e1553d78f84"
+    },
+    {
       "path": "source/tests/capture-lease44-tests.cpp",
       "bytes": 479,
       "sha256": "06d11e4568a73c44465ad4623acd8e2faec2e617b4f9e0230ca9a9bb1131e209"
@@ -2558,19 +3478,14 @@
       "sha256": "72c5ec741cdf1ebfa20268c0b1cfb945a8ec72c6047703a3339a520c68cfe28a"
     },
     {
-      "path": "source/tests/CapturedTargetPackets105.hpp",
-      "bytes": 4359,
-      "sha256": "d8a446419176ac7737e696e4ed92b627f53bbc0c59acfe30fc7d34563bde1be6"
-    },
-    {
-      "path": "source/tests/CapturedWorldValues105.hpp",
-      "bytes": 954680,
-      "sha256": "c23f7d7de7af0edea60ae15d168f42c393dcd16ca21dac6c9c05d4380420e8f1"
+      "path": "source/tests/car-lookup371-reference.inc",
+      "bytes": 2673,
+      "sha256": "4e38a5b127a3245a4b7d73067b29d4df5796894823e9914da7513ded608a719c"
     },
     {
       "path": "source/tests/caster-fast195-tests.cpp",
-      "bytes": 4962,
-      "sha256": "297166d08c36412723185111eaac7eff5123ccc67791176ae3386da75a25d5b5"
+      "bytes": 6176,
+      "sha256": "5fe524c7de963b9daf1ab938f5a04dbbc70f3687cdcfc63429ea1be9b041a71e"
     },
     {
       "path": "source/tests/caster-gate224-tests.cpp",
@@ -2581,6 +3496,16 @@
       "path": "source/tests/caster189-reference.inc",
       "bytes": 829,
       "sha256": "6ab2bb65c0664dd3989f6053f4a83d722fc2901950e667c0162e88645154ff08"
+    },
+    {
+      "path": "source/tests/caster372-reference373.inc",
+      "bytes": 1554,
+      "sha256": "816383c35842dbc174814bafa674d7b678ebea3a04fe1de474f761dec8a92154"
+    },
+    {
+      "path": "source/tests/caster373-reference374.inc",
+      "bytes": 1653,
+      "sha256": "59b74dfa9c2c459a08a2a2063d8683203f2699358454e0f99648e1d94e8b4171"
     },
     {
       "path": "source/tests/certificate115-196-reference202.hpp",
@@ -2615,7 +3540,7 @@
     {
       "path": "source/tests/consumer-reach136-runtime-tests.cpp",
       "bytes": 3495,
-      "sha256": "399f2c234f695b61b59102ce3ccca6b639f543eb09874886e2ba79f9e9b0b885"
+      "sha256": "2f1758680f139e748331acd0bb49a09fbc02b40432670ce32ac4fbb826fbffdc"
     },
     {
       "path": "source/tests/consumer-reach136-tests.cpp",
@@ -2629,8 +3554,8 @@
     },
     {
       "path": "source/tests/consumer-shadow75-tests.cpp",
-      "bytes": 8579,
-      "sha256": "f1026733047f9cbc1443e674a1c28537ce3887158e9ef300cea5e51a6bc1caa7"
+      "bytes": 8720,
+      "sha256": "7b2fe7983f1d6aec22398d7eba2ea7defb928f83fd30fc8b835ab836982efbc9"
     },
     {
       "path": "source/tests/consumer-transition198-tests.cpp",
@@ -2658,6 +3583,11 @@
       "sha256": "0477229af1a9d6642d006ca9c039e15df2580ab435b9761673659972177b802b"
     },
     {
+      "path": "source/tests/corona-fixture309-tests.cpp",
+      "bytes": 16899,
+      "sha256": "f3125ca3054baf61edff21276982768126d119c393c2930e1b5a63d163a087ae"
+    },
+    {
       "path": "source/tests/corona-light20-tests.cpp",
       "bytes": 5049,
       "sha256": "25bda3cbb709139085aaa41cdb1d86b2c9c339dc361fdc763ba337b499a36b15"
@@ -2683,59 +3613,19 @@
       "sha256": "0733e8c11c68c6f0c20627a6988d8cba64b837bb7c907e89037ad2671bc29194"
     },
     {
-      "path": "source/tests/Extract-Brightness164.py",
-      "bytes": 436,
-      "sha256": "ec08316cb35fd0f7d8ece6dd6d8093fa2992ac0602999cd3d78812582d8c06c3"
+      "path": "source/tests/empty-work371-tests.cpp",
+      "bytes": 14094,
+      "sha256": "4916ca4aae7c3d720b4bf34a44edd469f09efab088acbbd8e47d60461e4cf1ac"
     },
     {
-      "path": "source/tests/Extract-HeadCapture146.py",
-      "bytes": 313,
-      "sha256": "84acf14d9072513f92b4fb4db956f77684e97311dc51777d627b62f19c400997"
-    },
-    {
-      "path": "source/tests/Extract-LiveReach122.py",
-      "bytes": 1702,
-      "sha256": "a84cee142422bef84a749d8197a9f68443a970d08a80fbc34921e69122f6dce8"
-    },
-    {
-      "path": "source/tests/Extract-LogPublish150.py",
-      "bytes": 936,
-      "sha256": "e53e9f7568e49d53c303d979d3b68a17bf1e4627a9af083c21eb555952862b7e"
-    },
-    {
-      "path": "source/tests/Extract-NativeGraphicsRuntime117.py",
-      "bytes": 1226,
-      "sha256": "fa6060eacc68b96301c4677e99faf1a1ecf436355a3c623184d2c0322f316c9d"
-    },
-    {
-      "path": "source/tests/Extract-Performance162.py",
-      "bytes": 879,
-      "sha256": "3dfdf006109576215a852ec5a28dce39eab422e5e92c6818d661d772224b557d"
-    },
-    {
-      "path": "source/tests/Extract-PoleCallback134.py",
-      "bytes": 920,
-      "sha256": "42911b1ff1ce45da84962874e9e1b62f17705c933154d13a5a59e003d5750d46"
-    },
-    {
-      "path": "source/tests/Extract-Present151.py",
-      "bytes": 238,
-      "sha256": "c5adc398e46a5a3589f51e64b8959c42feac6479b5d2909b7cfe6c472e12b35d"
-    },
-    {
-      "path": "source/tests/Extract-PublicRuntime125.py",
-      "bytes": 1374,
-      "sha256": "5f5aa04888f48399b5901eacd2b170a1f9390bfb4403ff8e1f55a4df1985f1cb"
-    },
-    {
-      "path": "source/tests/Extract-SettingsRuntime117.py",
-      "bytes": 1005,
-      "sha256": "c0874ad25144a8588df13258c3ba139d469e4f673aa524951e7dfccd38600c09"
+      "path": "source/tests/exclude370-reference.inc",
+      "bytes": 1088,
+      "sha256": "8acf404517a1808f06acd6c2bdada4bab8dc2e72fad782beaba04b55a7fd10cb"
     },
     {
       "path": "source/tests/fallback-negative224-tests.cpp",
-      "bytes": 3197,
-      "sha256": "0c20a373f7297549e3b94132882460aae2c38b2e2cc764e841f85090367e5ca1"
+      "bytes": 4114,
+      "sha256": "de69c5e9def7bb523d2d5c90cfdcd4c456248503dbb5695028a68688a0121d6c"
     },
     {
       "path": "source/tests/fallback-rank224-tests.cpp",
@@ -2748,14 +3638,34 @@
       "sha256": "486f2eee6b2d32716d37d6fc8a092541f510376cf77604478be3154c3cff6656"
     },
     {
+      "path": "source/tests/final-caster374-tests.cpp",
+      "bytes": 7591,
+      "sha256": "2464ead2e6e0310c71a0a7018781f160f8d7e615921308efbbc17eadd4b4c767"
+    },
+    {
+      "path": "source/tests/fixture-caster373-tests.cpp",
+      "bytes": 9030,
+      "sha256": "67f145ef9c0d22cee1ec232bb55c3454da4aa18a6e679e65124d0ffc38cc380c"
+    },
+    {
       "path": "source/tests/fixture-light244-tests.cpp",
       "bytes": 3383,
       "sha256": "dcc9944a6ce41680081235288e79f3b2f34af547d9e91fd934d23acc6b365616"
     },
     {
+      "path": "source/tests/fixture-pass326-tests.cpp",
+      "bytes": 6705,
+      "sha256": "c91ce65eb3188ddfccbe910b9fe8d06ebccdab7631aacd22763eae3c0ee8a393"
+    },
+    {
       "path": "source/tests/fixture-shadow244-tests.cpp",
-      "bytes": 10885,
-      "sha256": "73e2cd6f27d3327d6b551618070e3d2eedf46ef87960b6910c3e81f4d4a492e1"
+      "bytes": 15870,
+      "sha256": "e3d432b2754a42d58bc922bd0f575b2a41759a6686ba5b102f5197dac512949d"
+    },
+    {
+      "path": "source/tests/floating-point278-tests.cpp",
+      "bytes": 4318,
+      "sha256": "1f6a46702f32041bcafa06b2fe62b7527aa28fe87b700911eb09cf25cb2d5c6a"
     },
     {
       "path": "source/tests/frame-boundary154-tests.cpp",
@@ -2823,19 +3733,29 @@
       "sha256": "7e952881b8d192e73c928ec4008f191884ba12b19c8f332a638370a5bbd5ee7e"
     },
     {
+      "path": "source/tests/fusion-submit275-tests.cpp",
+      "bytes": 6943,
+      "sha256": "d91c985376496503973882a31be12416e617ce84b4506d147e7ed8d4449a1831"
+    },
+    {
       "path": "source/tests/gpu-query39-tests.cpp",
       "bytes": 6670,
       "sha256": "d1bb013119614b829da6e1867e32fc74b0181428348828900cc295853a027087"
     },
     {
       "path": "source/tests/gpu-stage48-production-tests.cpp",
-      "bytes": 5486,
-      "sha256": "25cd1851c41109bc9d78a306b2549b98193e42d08bad7cff072b8cb905e655a2"
+      "bytes": 5814,
+      "sha256": "22da525ea6c94550392de63e6c77bf8980f9bda4fe996669fef9d23484c70eda"
     },
     {
       "path": "source/tests/gpu-stage48-tests.cpp",
       "bytes": 1371,
       "sha256": "384db497b0d3c1f0f47343c50d68edfb78b6889ddc12ed06ef1bde426f2aed0f"
+    },
+    {
+      "path": "source/tests/gpu-target270-production-tests.cpp",
+      "bytes": 8652,
+      "sha256": "f267c79aed6566acc3cdc4f21a0670a2e52766abd570de6f9780820362733f1c"
     },
     {
       "path": "source/tests/grace-allocation105-reference.inl",
@@ -2849,8 +3769,8 @@
     },
     {
       "path": "source/tests/grace-prefix108-tests.cpp",
-      "bytes": 16709,
-      "sha256": "b9d82a87085a63226ee74d42f857ba78edc2a61b17e06f2c3378eefabe40f52b"
+      "bytes": 17007,
+      "sha256": "8e598d475090fcdb9b10fbdaece73128560b67ce05f9d34dc01a675bfbf98718"
     },
     {
       "path": "source/tests/head-capture143-baseline.inc",
@@ -2859,8 +3779,8 @@
     },
     {
       "path": "source/tests/head-capture146-tests.cpp",
-      "bytes": 5078,
-      "sha256": "7ae61e29d86137645648b72cac6da2d12dc34d4ea39b69a632ef33027b3b7090"
+      "bytes": 9631,
+      "sha256": "56a6a271518dcb12c625218f82b92d7abff57a1845511e4276e1adafa57309ed"
     },
     {
       "path": "source/tests/header-accepted-extracted.inc",
@@ -2903,14 +3823,29 @@
       "sha256": "c7a17fa273efab2a8f94ff0bd0de103712d6f7730b5aa87a22c3d083a99d7308"
     },
     {
+      "path": "source/tests/interior-producer347-tests.cpp",
+      "bytes": 20737,
+      "sha256": "ff3bfc0f0f433d4b63afde7af35cda47a76b5716d7696ac1922bffdfe1babaf5"
+    },
+    {
+      "path": "source/tests/interior-producer350-abi-tests.cpp",
+      "bytes": 3117,
+      "sha256": "2c03aef4f082f034c96c409ae17b17c6b0a85867701794f3eb886d42947b96cf"
+    },
+    {
       "path": "source/tests/late-draw228-tests.cpp",
       "bytes": 4657,
       "sha256": "e7d81063a3dceb07c2c90812daebcd6b457bf82b64e0702adc72d733ae80a271"
     },
     {
+      "path": "source/tests/legacy-fixture304-tests.cpp",
+      "bytes": 11124,
+      "sha256": "fd88c4351d75ac4e8496962ce572afc6ac105a5a83d6ce70d7c5325b37dc560a"
+    },
+    {
       "path": "source/tests/live-reach122-tests.cpp",
-      "bytes": 12202,
-      "sha256": "566bbd1006c707aa26f09bcb2875cd0c0d0da790e61573cddf3ac2db7e7dcb66"
+      "bytes": 12264,
+      "sha256": "70ee419c260c9d9ce068628870abb55376fe5fea4977c7142e2244acedc8badb"
     },
     {
       "path": "source/tests/local-shader244-tests.cpp",
@@ -2919,8 +3854,13 @@
     },
     {
       "path": "source/tests/log-publish150-tests.cpp",
-      "bytes": 4745,
-      "sha256": "9916d21f7080a87f379507c27ecdf90f435e35c7f977b8e8e22f8e727d05fbb0"
+      "bytes": 5240,
+      "sha256": "98e85107c199464de58c59f4b5faf1d643acb73c988bdf7ec7e7b42eebde8faf"
+    },
+    {
+      "path": "source/tests/lookup370-reference.inc",
+      "bytes": 4943,
+      "sha256": "27a1e4633fb28f86e193444aa3cd36fc7803d79052e7fbea181cfa807ef818e6"
     },
     {
       "path": "source/tests/map-contribution198C-tests.cpp",
@@ -2928,9 +3868,34 @@
       "sha256": "56a5b6fef63e27ae7d06195a1f0d6224d46dd0bac3271b0203fc380437e9ba1b"
     },
     {
+      "path": "source/tests/map-hook317-tests.cpp",
+      "bytes": 2296,
+      "sha256": "c1a41b9828c0fae3c6ddbc5cf29b21289b8fb3f244383eee3205281d21e65280"
+    },
+    {
+      "path": "source/tests/map-prepare319-tests.cpp",
+      "bytes": 7651,
+      "sha256": "1b6e838c3bcf20c966599a1f014474e911af5ba6c2f67febc22830beb6ae11b9"
+    },
+    {
+      "path": "source/tests/map-projection317-tests.cpp",
+      "bytes": 6224,
+      "sha256": "d9605a8a120b2234d3ebff5de05d4ee6a14b829b92658ebd74947012ff019a61"
+    },
+    {
+      "path": "source/tests/marker-lifetime372-tests.cpp",
+      "bytes": 16213,
+      "sha256": "11ac7180ceae48d35d851f25ed34ce49b99e54f234289dcc429d67f9090c9141"
+    },
+    {
       "path": "source/tests/memory-read-profile46-tests.cpp",
       "bytes": 2727,
       "sha256": "637b2335f50392993add28068749e04bd4f951edae2a2de16c25475dd13fc067"
+    },
+    {
+      "path": "source/tests/menu-bootstrap300-tests.cpp",
+      "bytes": 2869,
+      "sha256": "0fe18974d79e224c8d1bb896f66e4c9b39c05a1866b128dcec921ef260dbf53f"
     },
     {
       "path": "source/tests/menu-chain117-tests.cpp",
@@ -2941,6 +3906,16 @@
       "path": "source/tests/menu-hook233-tests.cpp",
       "bytes": 5955,
       "sha256": "9152bed3d12d2980fa67a63b2fe9bb218969eb94348318ceb91b13a7b17577cd"
+    },
+    {
+      "path": "source/tests/menu-startup300-tests.cpp",
+      "bytes": 1204,
+      "sha256": "2fc3b8220799e095114ea8847c1db1901330d2543f2c7e3fdb40128a788842b3"
+    },
+    {
+      "path": "source/tests/menu-synchronization315-tests.cpp",
+      "bytes": 9101,
+      "sha256": "0a244ea1fbd838a81d3632c4efb178ca77cf91e8632f780c6949e1f6ef672058"
     },
     {
       "path": "source/tests/menu233-live-fixture.hpp",
@@ -3004,8 +3979,8 @@
     },
     {
       "path": "source/tests/model-point-value68-tests.cpp",
-      "bytes": 36060,
-      "sha256": "7f6aa2ebfbef4c6536373c817527c72b834f448953aa499974edb7b9797ea319"
+      "bytes": 36764,
+      "sha256": "858138c467e53b230d7ee2a38dac004e3a15acf83432f92484dcc1537bcc6365"
     },
     {
       "path": "source/tests/model-publish143-reference.inc",
@@ -3023,6 +3998,11 @@
       "sha256": "3b2c7e562598403e4e2becb88bd3c8cb8fbfc6c51b6ce42ff35e79ff312d14dc"
     },
     {
+      "path": "source/tests/model-retirement389-tests.cpp",
+      "bytes": 2454,
+      "sha256": "df1ea4b3c7ebe92d369704d415e39db21e3c760bc2b691aa5f57474b3fe6dbcb"
+    },
+    {
       "path": "source/tests/native-batch115-cases.inc",
       "bytes": 26821,
       "sha256": "bdd3bc6dd8f584dc8f2189362663f925fc10be20c4b2fd77ed0ae902600f0ce5"
@@ -3033,9 +4013,39 @@
       "sha256": "1b1e10d06afb686a711024cdf12c25f873b896b3596713e95e3a18c45d5ff078"
     },
     {
+      "path": "source/tests/native-building375-reference.hpp",
+      "bytes": 1673,
+      "sha256": "9998867d5270073bf3117f9aca111c6479d08d082743c272308ceb8bfc35f536"
+    },
+    {
+      "path": "source/tests/native-cache-body368-tests.cpp",
+      "bytes": 4129,
+      "sha256": "ffb47aa6761333a7d02ae53b337d2430bc1882b6122aceeb2d79a134c24a4f4e"
+    },
+    {
+      "path": "source/tests/native-cached-binding368-tests.cpp",
+      "bytes": 8604,
+      "sha256": "94ca1d361879e6b9aa81f7e606877b609584c42a26cb1c28259e906e9ef9727f"
+    },
+    {
+      "path": "source/tests/native-cached-runtime368-tests.cpp",
+      "bytes": 21553,
+      "sha256": "04c0c5dc68d1bcb64fd3510112f8e8d784fdc42d4b545111833aa2e176b6a42f"
+    },
+    {
+      "path": "source/tests/native-cached368-tests.cpp",
+      "bytes": 16004,
+      "sha256": "73ebdc9ff67a9941f4cde6ef1f35e863f50790d5256ff4c72d9b91886e3055db"
+    },
+    {
       "path": "source/tests/native-class-domains105-tests.cpp",
       "bytes": 7196,
       "sha256": "66affbe57f5e793cc88faf6c22dd4c22143cc2e6d7c6b0959bc4cc72369a1ff5"
+    },
+    {
+      "path": "source/tests/native-consumer368-tests.cpp",
+      "bytes": 3619,
+      "sha256": "ee37d88b53f5fdbd2a651d87b75fc8f4027605f7d8673448081ef06bf31d2c5b"
     },
     {
       "path": "source/tests/native-copy-guard70-tests.cpp",
@@ -3048,14 +4058,24 @@
       "sha256": "ee734a8f1203007f4229a5c92ae8a15629b7f853594b37e7baa26f42cbbbc6b4"
     },
     {
+      "path": "source/tests/native-fixture299-tests.cpp",
+      "bytes": 8991,
+      "sha256": "57b1b9db3f602cbdca59650748bac832aebbf16108ec5fd039a9a4f83b4689da"
+    },
+    {
       "path": "source/tests/native-graphics-menu117-tests.cpp",
       "bytes": 18967,
       "sha256": "ece7dcefb2ad088ca3aaff26422da408976c9be8929faec27b2964fe710a19ad"
     },
     {
       "path": "source/tests/native-graphics-runtime117-tests.cpp",
-      "bytes": 15857,
-      "sha256": "7ac76aadf4b620a1362db073ace7616b1afc1a9888b4be39921551b55bbfa451"
+      "bytes": 15871,
+      "sha256": "c6e6f2c28d012e4c4452665dc51b11ccf5943cdbc35ff447e8c484e7cddbc34d"
+    },
+    {
+      "path": "source/tests/native-interior370-tests.cpp",
+      "bytes": 8202,
+      "sha256": "8105e7cabdb7b1d9999ae1f54eed5f064630d8ed3871f11ffc337593ddeb7849"
     },
     {
       "path": "source/tests/native-night-runtime128-tests.cpp",
@@ -3086,6 +4106,11 @@
       "path": "source/tests/native-owner196-reference202.inc",
       "bytes": 16939,
       "sha256": "3658c516a261a7c5d635853e383c94c9ce815f2cbe9713da219f0f4df3ab4b54"
+    },
+    {
+      "path": "source/tests/native-pass368-tests.cpp",
+      "bytes": 2152,
+      "sha256": "0f124acc3abb6ee100f3240bd56405b8e90dc51c1e00d13331c54164d5279df5"
     },
     {
       "path": "source/tests/native-pixel225.bin",
@@ -3134,18 +4159,18 @@
     },
     {
       "path": "source/tests/native-shortlist-collect48-tests.cpp",
-      "bytes": 4858,
-      "sha256": "e04db740e67341997bca32da98f90cf92f07b1f09edcb2060bf5ed138d77f30b"
+      "bytes": 5101,
+      "sha256": "27c656fdadbcd05728adcd113e987739f1fc6f8ac652ec5fcdca0633fe82911e"
     },
     {
       "path": "source/tests/native-shortlist-preview48-tests.cpp",
-      "bytes": 4641,
-      "sha256": "4a12afc6707363d8597c065d2b64529252c9428af498afdfc27bb141365a1d8b"
+      "bytes": 4884,
+      "sha256": "cecbb159315121db9bf6b4075765113c9652b333e97474fc04082998e81f4642"
     },
     {
-      "path": "source/tests/NativeBytes77.hpp",
-      "bytes": 2362,
-      "sha256": "be79574862040f906ae2b94f5fb56655e1dd0e953dcba658e76199f455cd9837"
+      "path": "source/tests/native-store-binding369-tests.cpp",
+      "bytes": 3382,
+      "sha256": "1c795f73a9aa1d9e9392c48f82e0d5a108d559986593ca24a3ed3a4fd6930570"
     },
     {
       "path": "source/tests/night-hook236-live-fixture.hpp",
@@ -3166,6 +4191,11 @@
       "path": "source/tests/owned-image224-tests.cpp",
       "bytes": 2977,
       "sha256": "c0e632042c00d41db59a46d59a047f62d27d729e2a09da70d4d912bb39624ca6"
+    },
+    {
+      "path": "source/tests/owner-init324-tests.cpp",
+      "bytes": 3761,
+      "sha256": "1c45614feabe77df857714e803120ad109474e53c125b034a64cee9b5662dce3"
     },
     {
       "path": "source/tests/owner-runtime32-tests.cpp",
@@ -3194,8 +4224,8 @@
     },
     {
       "path": "source/tests/paired-shader230-tests.cpp",
-      "bytes": 1244,
-      "sha256": "dc986edda538d4c1c8e5da9c72d42a5b0386ac7ecfc1d774f550a10c04842e69"
+      "bytes": 1867,
+      "sha256": "f8e1be6710d65c008fb945715cfa561c1d45bc9eb622d2656ecba81647da9428"
     },
     {
       "path": "source/tests/parallel-selection61-tests.cpp",
@@ -3233,6 +4263,11 @@
       "sha256": "943d16370342a1e9a7052d09851c869c6c3f44a63e7104aeb15681ce0683db17"
     },
     {
+      "path": "source/tests/player-interior345-tests.cpp",
+      "bytes": 9632,
+      "sha256": "5a82809b431d2a3b26596d96c5cbd7de705a03c57f6c44456141c94fd32a33d2"
+    },
+    {
       "path": "source/tests/point-permissions47-tests.cpp",
       "bytes": 13953,
       "sha256": "64289f9fb9e83f0e98cf31607ce820d66fce585d20a3e0f3bcd65828a9d95138"
@@ -3249,13 +4284,13 @@
     },
     {
       "path": "source/tests/pole-callback134-production-tests.cpp",
-      "bytes": 18174,
-      "sha256": "5c641b2627584800ac6c6338bc8dc04fc4eb726c12fcd392ac0996aae23ac084"
+      "bytes": 18538,
+      "sha256": "bbd5a9819ebf028f6a1447b6cba0546b2a61ffc5320ed60da9494ae6265ce095"
     },
     {
       "path": "source/tests/pole-draw145-runtime-tests.cpp",
-      "bytes": 29740,
-      "sha256": "539794b2fadab86a0bc9d3dd86ee9ea463ead7cf54b6948eb24e3f2223ff1786"
+      "bytes": 30107,
+      "sha256": "84022d495be982d65fff8515c3c966e20c65ffa44264aa1a4b44ee3c28c7e05d"
     },
     {
       "path": "source/tests/pole-hook252-native.hpp",
@@ -3281,6 +4316,11 @@
       "path": "source/tests/pole-snapshot143-reference.hpp",
       "bytes": 4541,
       "sha256": "fb09fac94f7cf1db89e0aeda10b0688f4793fba9b52868693f9e32f651ad218b"
+    },
+    {
+      "path": "source/tests/post371-reference.inc",
+      "bytes": 287,
+      "sha256": "ef1309c639b47f2ddf321132c9409d558a4ccf7903d1c0c44ee6575e4c6a2860"
     },
     {
       "path": "source/tests/present-time151-tests.cpp",
@@ -3318,9 +4358,69 @@
       "sha256": "8791f31093d95255565b977696505c1603c61f0990857611355367d8f7041279"
     },
     {
+      "path": "source/tests/proxy-capture278-tests.cpp",
+      "bytes": 6142,
+      "sha256": "5247436010c0b9f6f80f5ae8aa940e7f096a7c07730e1e088b0bd99196bbdb4e"
+    },
+    {
+      "path": "source/tests/proxy-car-rejection305-tests.cpp",
+      "bytes": 2278,
+      "sha256": "040cb73149ab80541f7ee701076a898c4b85d9d527dd333d529d398f9a5aba33"
+    },
+    {
+      "path": "source/tests/proxy-distance279-tests.cpp",
+      "bytes": 2475,
+      "sha256": "2dd0464a3e6c616a680121d245d8b17e8724348450cb7ee5a0c433e4c7fd82b9"
+    },
+    {
+      "path": "source/tests/proxy-emitter332-tests.cpp",
+      "bytes": 6339,
+      "sha256": "7b615e6e6e79111816fae49e14db9661d34793b05f54ae6f7a32f1cab76fc806"
+    },
+    {
+      "path": "source/tests/proxy-finite372-tests.cpp",
+      "bytes": 15549,
+      "sha256": "b13e34d727bafba99ae2b7f3dc2e41e6974e17614960b9f5b7b3fcdc9a9e24d9"
+    },
+    {
+      "path": "source/tests/proxy-input278-tests.cpp",
+      "bytes": 2704,
+      "sha256": "8f5c128817c9d1d81008d229b037c675bbd6286badb9bbb4c0b10c67f60f9b86"
+    },
+    {
+      "path": "source/tests/proxy-ped-retention334-tests.cpp",
+      "bytes": 7441,
+      "sha256": "dd6e910d5bbc9012108a447914f444d43c9f1b9fabbb45fa979abe05c0ef3f74"
+    },
+    {
+      "path": "source/tests/proxy-retention279-tests.cpp",
+      "bytes": 1946,
+      "sha256": "a68f42d583a8e0c8dd94316542f75715357d1b65d149e61b6b2794d05f6e3c7e"
+    },
+    {
+      "path": "source/tests/proxy-retention303-tests.cpp",
+      "bytes": 5021,
+      "sha256": "67ccb09b11e3a0e58d223882707526b9fef453b007c7bc4bcca105efe6a47302"
+    },
+    {
+      "path": "source/tests/proxy-runtime278-tests.cpp",
+      "bytes": 18731,
+      "sha256": "c5488d66704da2efab3dd78539b5b1655a51611ee2ebb6bc458155aa92d5ee46"
+    },
+    {
+      "path": "source/tests/proxy-shapes278-tests.cpp",
+      "bytes": 6649,
+      "sha256": "cd0db476dac62c582212e3678b46cef56ccaa2f9b0095f90f71262512699c643"
+    },
+    {
+      "path": "source/tests/proxy-shapes371-reference.hpp",
+      "bytes": 14690,
+      "sha256": "948e0f6fda74907c82bd8ac2b054000158da51b0e6bae66b434fbea7eaed69e2"
+    },
+    {
       "path": "source/tests/public-runtime125-tests.cpp",
-      "bytes": 7641,
-      "sha256": "50bc544c3887f022fa8b35d1843fe8d3eb10ecdf97ee3ade7f35fac4bc23702b"
+      "bytes": 8572,
+      "sha256": "e12b34d65b12293c4a08712ffa0197b5648444c60b5142f9a1bcbea5233a3ee8"
     },
     {
       "path": "source/tests/public-settings93-tests.cpp",
@@ -3334,18 +4434,18 @@
     },
     {
       "path": "source/tests/queued-permission54-tests.cpp",
-      "bytes": 20684,
-      "sha256": "25c0d2d3d229fb4157a4b631a44196a5978adb51e53d742dc710830e0a136893"
+      "bytes": 20605,
+      "sha256": "6ad3269d84364bea743fba1853ebebab812952b1cfd5f820657938fe7fe53363"
     },
     {
       "path": "source/tests/queued-scratch59-benchmark.cpp",
-      "bytes": 27474,
-      "sha256": "e0d0a826384ee697dc7272643df156b8da63772f0df93366e54775de44f01ffe"
+      "bytes": 27303,
+      "sha256": "bd78a333feb4e0d461b1ee53a86e3a0c0d58d08dd70feb63e010589225701a4a"
     },
     {
       "path": "source/tests/queued-scratch59-tests.cpp",
-      "bytes": 37442,
-      "sha256": "bd8cdaefe5ceb5b55ff2ea94a636347f594ecca4a5606a1552d06c9902ca93b6"
+      "bytes": 37349,
+      "sha256": "4da99c079a3d14c04ec6eba8fe92662a03f14c29192e5a8182e3d46a16d1a337"
     },
     {
       "path": "source/tests/queued-window49-tests.cpp",
@@ -3364,8 +4464,8 @@
     },
     {
       "path": "source/tests/receiver-caster226-runtime-tests.cpp",
-      "bytes": 8137,
-      "sha256": "aed82f5b939850eb173e0ee4014574aaa56f16749cf8e32887324b38050e4e44"
+      "bytes": 9083,
+      "sha256": "1d95056a0189e871808823de22735a49be46ca86a96e16d1374aedf642296e30"
     },
     {
       "path": "source/tests/receiver-caster226-tests.cpp",
@@ -3383,6 +4483,11 @@
       "sha256": "5dee371cc91a6c740ce6c5c130d91f70e00d2b27888b8a0304223b6fc5583c07"
     },
     {
+      "path": "source/tests/receiver374-reference375.inc",
+      "bytes": 3524,
+      "sha256": "cfdba910a2fc5c3b410273c51e26df9aabfe3b7657d396a64910ed6065b17606"
+    },
+    {
       "path": "source/tests/reclassify158-body.inc",
       "bytes": 4099,
       "sha256": "f192da59cb7003104486809fbd940c589a0d7d3e86f55023454f6136612a0a5a"
@@ -3391,11 +4496,6 @@
       "path": "source/tests/recorded-spacer124-tests.cpp",
       "bytes": 3470,
       "sha256": "49c08eeef98bbe8048a763a64a0e233960d18d5978c36005eafbbf95032af8fb"
-    },
-    {
-      "path": "source/tests/RecordedWorldPackets101.hpp",
-      "bytes": 2212,
-      "sha256": "31ffe2b9c04acb29842bb918951beaab72f8e59ddf5b5d76696b85cfe67f5e5e"
     },
     {
       "path": "source/tests/reference-certificate32.hpp",
@@ -3434,8 +4534,8 @@
     },
     {
       "path": "source/tests/settings-runtime117-tests.cpp",
-      "bytes": 11356,
-      "sha256": "1d99797f47af869ce152db57a16456943537d992842de38cd39a7f29be129f6b"
+      "bytes": 12790,
+      "sha256": "c193c943f1db91e8b2d6dfe67df9cdf4c52d088886ea0ae2b879aa60c22b7b43"
     },
     {
       "path": "source/tests/settings117-tests.cpp",
@@ -3509,8 +4609,8 @@
     },
     {
       "path": "source/tests/startup-conflict129-tests.cpp",
-      "bytes": 11635,
-      "sha256": "68bc42946df6fdb963adaf7d07ddf997513cda0e3bbe4b0463dfabf62c368777"
+      "bytes": 13093,
+      "sha256": "b7c3e9b20da0c8150362fa127bff7b59b0ac79f8dee47a4afb05dfbd7e298c29"
     },
     {
       "path": "source/tests/tail-light20-tests.cpp",
@@ -3553,6 +4653,11 @@
       "sha256": "964ce4af5bf446b9fcc4526ca1a60a118d36f9a822279cee6280e39abdb37ea3"
     },
     {
+      "path": "source/tests/vehicle-handoff317-runtime-tests.cpp",
+      "bytes": 24733,
+      "sha256": "dfb79686c2db0c3be8da0f78943d8e880a6a4ff8f9523a903f574d1cb2627fa5"
+    },
+    {
       "path": "source/tests/vehicle-lamps20-tests.cpp",
       "bytes": 1905,
       "sha256": "56c69a56de332e0f06a1e407672be625b2cbaa2eb5be6fac3bbec04b2d649125"
@@ -3564,8 +4669,8 @@
     },
     {
       "path": "source/tests/visible-receiver133-runtime-tests.cpp",
-      "bytes": 13175,
-      "sha256": "92c671f2457c35a2074afe562fba3ac355601c84c07158b728c675ff8ca3438b"
+      "bytes": 13237,
+      "sha256": "1d6e482e9a93b7f72bcae829db2222fa89251265d71cfdfc646d9948395c5dd7"
     },
     {
       "path": "source/tests/visible-receiver133-tests.cpp",
@@ -3623,49 +4728,9 @@
       "sha256": "ffcfe371e3c3466f6ce1e6614c2e057cc315275ccfb912e815c6a713870133a7"
     },
     {
-      "path": "source/TrafficPoolHookGuard.hpp",
-      "bytes": 4226,
-      "sha256": "151f3d26e1fd1c5d3d9a293dfc3f1d76a0045a9cd92b1943c9fb5ab10e90bb4a"
-    },
-    {
-      "path": "source/TrafficSignalBrightness164.hpp",
-      "bytes": 1100,
-      "sha256": "d73d18b1ce88f462fe5e80aa3ec11c66ca33f84f0adf3962f68668a3d22e9d6d"
-    },
-    {
-      "path": "source/TrafficSignalDistanceGate.hpp",
-      "bytes": 999,
-      "sha256": "5d8c621b8fbe84513951d48f2c8663a505af02d9e056420ce61c225d3c7b6755"
-    },
-    {
-      "path": "source/TrafficSignalIdentity.hpp",
-      "bytes": 1585,
-      "sha256": "ab9a930f636f972fd9ff44d6984ab7d4d39bd9aff8a0e7117536b00f3e9ff371"
-    },
-    {
-      "path": "source/TrafficSignalNativeQueue.hpp",
-      "bytes": 1068,
-      "sha256": "959b94ed9c9c84d7ab41a9656dfa3ce3b62c79420fd86ba62f03f0545c20d886"
-    },
-    {
-      "path": "source/TrafficSignalPromotion.hpp",
-      "bytes": 2164,
-      "sha256": "43d628636721c42079aea57ddee3ca9f9d612e897ad249757d9e2ac76da13c3c"
-    },
-    {
-      "path": "source/TrafficSignalRegistry.hpp",
-      "bytes": 6422,
-      "sha256": "f99e1a041ba372f08262f78a5c88d25e72a92a891655a4d7fd8b5c1348653eac"
-    },
-    {
-      "path": "source/VehicleBoxes216Runtime.inc",
-      "bytes": 13228,
-      "sha256": "aaa424a6f5a75edf813db972b048c9e85d8f62f0e74c0061ff68a59bc67c5200"
-    },
-    {
-      "path": "source/VehicleLampIdentity20.hpp",
-      "bytes": 3124,
-      "sha256": "dbea891b2ffc8ecef66da7a75038607bda81cce8b22facaee8fca885c4dea8d7"
+      "path": "source/vendor/MrBulkinAleksey/ORIGIN.txt",
+      "bytes": 198,
+      "sha256": "27af38443cbe769a21864c7c39609f6cf81405f6b433695c09bdbf7969c4f775"
     },
     {
       "path": "source/vendor/MrBulkinAleksey/license",
@@ -3678,9 +4743,19 @@
       "sha256": "b54bad82fb4ff7ad98e812cee546439b37d11dd4b9ac079042b58a8bb22bb8e4"
     },
     {
-      "path": "source/vendor/MrBulkinAleksey/ORIGIN.txt",
-      "bytes": 198,
-      "sha256": "27af38443cbe769a21864c7c39609f6cf81405f6b433695c09bdbf7969c4f775"
+      "path": "source/vendor/MrBulkinAleksey/proxy278/ped_capsule_shadows.patch",
+      "bytes": 19732,
+      "sha256": "a4d0782a5b2d561a004cba85fc53f0ac5ac41cc28868675c485fec2c67264c11"
+    },
+    {
+      "path": "source/vendor/MrBulkinAleksey/proxy278/prop_shape_shadows.patch",
+      "bytes": 49836,
+      "sha256": "e174642fbdc4d0bda16631a2ab5cf249fd7dce0d722131323963e12b50527e47"
+    },
+    {
+      "path": "source/vendor/MrBulkinAleksey/proxy278/vehicleboxshadows.ixx",
+      "bytes": 87858,
+      "sha256": "746e0d44af00761f68e87ed5308d3f757a33b0fd5a989aade005564e4a2d18c7"
     },
     {
       "path": "source/vendor/MrBulkinAleksey/vehicleboxshadows.ixx",
@@ -3689,33 +4764,8 @@
     },
     {
       "path": "source/visible-receiver133-tests.cmake",
-      "bytes": 3187,
-      "sha256": "d44dd8cb6a1c274f898b888673f47adcc5b086140813e3b7d465e0927c07dd13"
-    },
-    {
-      "path": "source/VolumetricCompat199.hpp",
-      "bytes": 7099,
-      "sha256": "6730323b68cd2496907a84fd25f122b9c6e0b483628cad2657db1ba44045495d"
-    },
-    {
-      "path": "source/VolumetricCompat199Runtime.inc",
-      "bytes": 3755,
-      "sha256": "c41af4ac83da4525f16d65a6adf781f22b582550699006608875e865d99b62cd"
-    },
-    {
-      "path": "source/WorldCasterMask20.hpp",
-      "bytes": 1101,
-      "sha256": "aca00af60b5de03eda230354115ac0995732f7ecf230f7a307079d21a04f06ea"
-    },
-    {
-      "path": "source/WorldGeometry20Runtime.inc",
-      "bytes": 5865,
-      "sha256": "0c85b7d227d8f77e0166e29d6f7b49bb412a6bce41143627d4d85b6e3821403f"
-    },
-    {
-      "path": "source/WorldGeometryCatalogRuntime20.inc",
-      "bytes": 9106,
-      "sha256": "66735d79c18d4c4bb46d9b69914a9f6d35036ef08d84bdbfa0b4f7caf5b1be11"
+      "bytes": 3146,
+      "sha256": "af9daba157ef0e157a0269ef1a3550b7d1c62c2a1b7be1829d0374230c4f7aad"
     }
   ]
 }

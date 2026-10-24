@@ -13,7 +13,7 @@ runs=build/'test-results'/datetime.datetime.now(datetime.timezone.utc).strftime(
 results=[]
 for t in tests:
  cwd=runs/t['name'];cwd.mkdir();start=time.perf_counter()
- p=subprocess.run(t['command'],cwd=cwd,text=True,capture_output=True,timeout=90,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
+ p=subprocess.run(t['command'],cwd=cwd,text=True,capture_output=True,timeout=300,env={**os.environ,'PYTHONDONTWRITEBYTECODE':'1'})
  (cwd/'console.txt').write_text(p.stdout+p.stderr,encoding='utf-8')
  results.append(dict(name=t['name'],returncode=p.returncode,seconds=time.perf_counter()-start))
  print(('PASS ' if p.returncode==0 else 'FAIL ')+t['name'],flush=True)

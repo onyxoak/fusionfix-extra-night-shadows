@@ -139,7 +139,7 @@ public:
         return false;
     }
     template<class Validate> Output Select(const Light& light,const Car* cars,unsigned count,V focus,V eye,
-                                           bool mapped,const Settings& s,Validate valid) noexcept {
+                                           bool mapped,const Settings& s,Validate valid,bool prepareMapped317=false) noexcept {
         Output out{};excludeCached_=false;
         if(!Finite(light.position)||!Finite(focus)||!Finite(eye)||!std::isfinite(light.radius)||light.radius<=0||
            !std::isfinite(light.intensity)||light.intensity<=0||(light.flags&0x100u)||
@@ -170,9 +170,13 @@ public:
         std::array<Pair,3> next{};unsigned nextCount=0;
         const auto step=[&](unsigned ms){return ms?dt/float(ms):1.f;};
         for(unsigned i=0;i<n;++i){Pair p{};p.car=*chosen[i].second;p.chosen=true;p.taken=tick_;
-            p.latch=mapped?Latch::Real:Latch::Pending;
+            p.latch=mapped&&!prepareMapped317?Latch::Real:Latch::Pending;
             for(unsigned j=0;j<state->count;++j)if(Same(p.car,state->pairs[j].car)){p=state->pairs[j];p.car=*chosen[i].second;p.chosen=true;break;}
-            if(p.latch==Latch::Pending)p.latch=mapped?Latch::Real:tick_-p.taken>=s.decideMs?Latch::Box:Latch::Pending;
+            // A guarded pre-raster plan can initiate the same decision/fade
+            // handoff without a preceding unmapped draw on this TLS domain.
+            // Ordinary mapped lighting retains native ownership unchanged.
+            if(prepareMapped317&&p.latch==Latch::Real){p.latch=Latch::Pending;p.taken=tick_;p.strength=0;}
+            if(p.latch==Latch::Pending)p.latch=mapped&&!prepareMapped317?Latch::Real:tick_-p.taken>=s.decideMs?Latch::Box:Latch::Pending;
             if(p.latch==Latch::Real&&!mapped){p.latch=Latch::Box;p.strength=1.f;}
             else if(p.latch==Latch::Real)p.strength=std::max(0.f,p.strength-step(600));
             else if(p.latch==Latch::Box)p.strength=std::min(1.f,p.strength+step(s.fadeInMs));
@@ -197,7 +201,7 @@ public:
         for(unsigned i=0;i<nextCount;++i){auto p=next[i];
             if(p.latch!=Latch::Box||p.strength<=0||!valid(p.car,p.car.owner,2))continue;
             // A real map gains this caster exclusion BEFORE fallback is drawn.
-            if(mapped&&(!state->excluded||frame_-state->excludedFrame>1))continue;
+            if(mapped&&!prepareMapped317&&(!state->excluded||frame_-state->excludedFrame>1))continue;
             const auto& car=p.car;float* a=out.constants.data()+out.count*8;
             const float dz=light.position.z-car.centre.z,flat=std::sqrt(std::max(0.f,D2(light.position,car.centre)-dz*dz));
             const float t=std::clamp((dz/std::max(.01f,std::sqrt(flat*flat+dz*dz))-.3f)/.6f,0.f,1.f);

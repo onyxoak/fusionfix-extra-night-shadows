@@ -1,6 +1,7 @@
 #define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include "PerformanceWorkAvoidance224.hpp"
+#include "core/HeadlightCasterPolicy.hpp"
 #include "LocalShaderBinding244.hpp"
 #include <windows.h>
 #include <array>
@@ -74,9 +75,12 @@ namespace native_projection66 {struct Permission142{bool allowed=true;};inline P
 #undef GetTickCount
 struct SafetyHookContext {uintptr_t esi{},eax{},esp{},eip{},ebx{},ecx{},edx{},edi{},ebp{};};
 bool bVehicleNightShadows=true;
-namespace OwnHeadlightCaster {bool diagnosticCounters=true;bool skip=false;bool Exclude(uintptr_t,uint32_t,bool) noexcept{return skip;}}
+namespace OwnHeadlightCaster {fusionfix::shadows::caster::Context context{};bool diagnosticCounters=true;bool skip=false;bool Exclude(uintptr_t,uint32_t,bool) noexcept{return skip;}}
 namespace PoleDrawWitness145 {void SunCaster(uintptr_t,uint32_t,uint32_t,uintptr_t,bool)noexcept;}
 bool (*receiverCull226)(uintptr_t,uint32_t) noexcept=nullptr;
+// This isolated pole-draw fixture has no bound dynamic fixture source.
+namespace FixtureShadow244 {bool NeedsCaster373(uint32_t,uintptr_t) noexcept{return false;}}
+namespace FinalCaster374 {void Observe(uintptr_t,uint32_t,uintptr_t,uint32_t,bool,bool,bool,bool) noexcept{}}
 #include "caster134-extracted.inc"
 namespace fixture145 {unsigned calls{},inputFP{},outputFP{};DWORD inputError{};uint32_t Native(void*) noexcept;uint32_t Call(void*);}
 struct SafetyHookMid {bool valid{};std::vector<uint8_t> bytes;std::vector<uint8_t> original_bytes()const{return bytes;}};

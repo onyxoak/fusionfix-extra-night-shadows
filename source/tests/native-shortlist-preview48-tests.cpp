@@ -11,6 +11,8 @@
 namespace s=fusionfix::shadows::shortlist48;
 struct Light{uint32_t mFlags;};
 struct State{std::array<Light,640> lights{};Light* shortlistLights48=lights.data();uint32_t shortlistCount48=640;std::array<s::Candidate,4096> nativeCandidates{};}state;
+bool InteriorPreview370() noexcept{return false;}
+int CompareInterior370(int native,int32_t ai,int32_t bi) noexcept{return fusionfix::shadows::NativeShadowContinuity42::Compare(native,state.nativeCandidates[ai],state.nativeCandidates[bi]);}
 #include "preview48-extracted.inc"
 int main(){
  std::mt19937 rng(480048);std::array<uint8_t,256> stack{};std::array<s::Record,640> tape{};std::array<int16_t,640> byIndex{};

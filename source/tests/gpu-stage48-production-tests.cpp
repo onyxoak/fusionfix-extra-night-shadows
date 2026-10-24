@@ -20,6 +20,7 @@ struct Backend {
  bool Issue(Query,unsigned flags){assert(flags==1||flags==2);++issues;return !fail;}
  int Get(Query q,void* out,unsigned n,unsigned flags){assert(flags==0);++reads;if(pending)return 1;std::memset(out,0,n);if(*q==12)*static_cast<uint64_t*>(out)=1000;return 0;}
 };
+bool targetStages270=false;std::atomic<uint32_t>lastStageThread270{};
 bool shadowStages=false;std::atomic<bool> enabled{false},stopRequested{false},unavailable{false};
 std::atomic<uint32_t> ownerThread{0},reason{0};
 std::atomic<uint64_t> stageRefused{0},contention{0},stageObserved{0},stageNested{0},stageBudgetSkipped{0};
@@ -47,6 +48,7 @@ void RenderOnce(unsigned& originals){StageScope span(reinterpret_cast<void*>(0x5
 }
 int main(){using namespace Fixture;unsigned originals=0;
  RenderOnce(originals);assert(originals==1&&copies==0&&Backend::issues==0&&Backend::allocations==0);
+ targetStages270=true;enabled=true;RenderOnce(originals);assert(lastStageThread270==GetCurrentThreadId()&&Backend::issues==0);enabled=false;lastStageThread270=0;RenderOnce(originals);assert(lastStageThread270==0&&Backend::issues==0);targetStages270=false;
  Start();auto before=Backend::issues;{StageScope span(reinterpret_cast<void*>(0x5000));assert(span.query>=0);assert(measurementMutex.try_lock());measurementMutex.unlock();++originals;
   {StageScope nested(reinterpret_cast<void*>(0x5000));assert(nested.query==-1);++originals;}assert(Backend::issues==before+3);}
  assert(Backend::issues==before+5);int emitted=0;ring.Poll(19,[&](auto r){++emitted;assert(r.tag.stageKind==4&&r.tag.mapSlot==3&&r.tag.callbackOrdinal==1&&r.tag.nativeFrame==777&&r.tag.deviceGeneration==1);});assert(emitted==1);

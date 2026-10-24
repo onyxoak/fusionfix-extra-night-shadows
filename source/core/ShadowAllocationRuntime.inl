@@ -7,6 +7,7 @@
 // adapter is opt-in and has not been run in GTA IV. No install occurs from the
 // offline build; the game integration activates only on a later chosen launch.
 #include "LabSirenLifetime.hpp"
+#include "NativeInteriorPriority370.hpp"
 #include "ShadowPrioritySmoothing20.hpp"
 #include "ShadowMapOrdinals20.hpp"
 #include "SignalShadowPriority20.hpp"
@@ -41,6 +42,7 @@ namespace PlayerShadowAllocation
     static uint64_t (*labLampGeneration)(const rage::CLightSource&) noexcept=nullptr;
     static void (*observeShadowResult)() noexcept=nullptr;
     static void (*observeSelected198C)() noexcept=nullptr;
+    static void (*observeVehicleSelection317)() noexcept=nullptr;
     static thread_local bool freshView198C=false;
     static void (*observeSubmittedLights)(const rage::CLightSource*,uint32_t) noexcept = nullptr;
     static SafetyHookMid collectHook, finalizeHook, lampDistanceHook, compareResultHook, cacheResultHook, stableOrdinalsHook;
@@ -63,6 +65,9 @@ namespace PlayerShadowAllocation
     static bool (*validateModelSource48)(rage::CLightSource&) noexcept=nullptr;
     static std::atomic<uint32_t> shortlistDeferred48{0},shortlistValidated48{0},shortlistInvalid48{0},shortlistFallback48{0},shortlistResident48{0},shortlistPasses48{0};
     static void FlushPending48() noexcept;
+    static bool (*captureInterior370)(native_interior370::Scope&) noexcept=nullptr;
+    static bool (*originalInterior370)(native_interior370::Scope&,unsigned,bool) noexcept=nullptr;
+    static bool (*currentInterior370)(native_interior370::Scope&,int32_t,int32_t) noexcept=nullptr;
     static bool nativeLampPriority=false;
     static std::atomic<uint32_t> lampDistanceAdjusted{0};
     static std::atomic<uint32_t> cacheDependencyChecks{0}, cacheDependencyRedirected{0}, cacheDependencyDeferred{0}, cacheDependencyRejected{0};
@@ -88,6 +93,7 @@ namespace PlayerShadowAllocation
     struct State
     {
         budget::ShadowAllocationPass pass;
+        native_interior370::Scope interior370;
         Vec3 player{}, drivingFocus{};
         fusionfix::shadows::ShadowDrivingFocus motionFocus;
         std::array<budget::PlayerShadowBudget::Slot,7> previousSelection{};
@@ -218,8 +224,24 @@ namespace PlayerShadowAllocation
         }
         state.shortlistLights48=lights;state.shortlistCount48=count;state.deferModels48=true;++shortlistPasses48;
     }
+    // NATIVE_INTERIOR370_HELPERS_BEGIN
+    static bool OriginalIndex370(unsigned index,bool ambiguous) noexcept {
+        return originalInterior370&&originalInterior370(state.interior370,index,ambiguous);
+    }
+    static bool InteriorPreview370() noexcept {return state.interior370.bank!=0;}
+    // One coherent original-interior priority group. No source/caster/map
+    // permission follows from this selection-only comparison.
+    static int CompareInterior370(int native,int32_t ai,int32_t bi) noexcept {
+        auto a=state.nativeCandidates[ai],b=state.nativeCandidates[bi];
+        if((a.nativeInterior370||b.nativeInterior370)&&
+           (!currentInterior370||!currentInterior370(state.interior370,
+             a.nativeInterior370?ai:-1,b.nativeInterior370?bi:-1)))
+            a.nativeInterior370=b.nativeInterior370=false;
+        return fusionfix::shadows::NativeShadowContinuity42::Compare(native,a,b);
+    }
+    // NATIVE_INTERIOR370_HELPERS_END
     struct GracePrefix108 {
-        struct Entry {int32_t index;uint32_t flags,key,distanceBits;std::array<uint32_t,9> candidate;};
+        struct Entry {int32_t index;uint32_t flags,key,distanceBits;std::array<uint32_t,10> candidate;};
         std::array<Entry,8> entries;
         uintptr_t stack,lights;
         uint32_t count,frame;
@@ -227,10 +249,10 @@ namespace PlayerShadowAllocation
         bool (*neutral)(int (*)(int,int,int,int) noexcept,uint32_t,uint32_t) noexcept;
     };
     static_assert(std::is_trivially_default_constructible_v<GracePrefix108>);
-    static std::array<uint32_t,9> GraceCandidateValues108(const fusionfix::shadows::NativeShadowContinuity42::Candidate& a) noexcept {
+    static std::array<uint32_t,10> GraceCandidateValues108(const fusionfix::shadows::NativeShadowContinuity42::Candidate& a) noexcept {
         // Named fields only: padding never supplies a stability certificate.
         return {a.flags,a.claim,uint32_t(a.ownBeam),uint32_t(a.observed),a.stableOrder,a.focusTier,a.identity,
-            std::bit_cast<uint32_t>(a.focusDistance),std::bit_cast<uint32_t>(a.visualImportance)};
+            std::bit_cast<uint32_t>(a.focusDistance),std::bit_cast<uint32_t>(a.visualImportance),uint32_t(a.nativeInterior370)};
     }
     template<class Lights> static bool CaptureGracePrefix108(uintptr_t stack,uint32_t index,Lights lights,uint32_t count,GracePrefix108& proof) noexcept {
         if(!Enabled()||!labCompareGrace||!labGracePairNeutral108||state.depth!=1||!state.pass.Active()||
@@ -276,6 +298,10 @@ namespace PlayerShadowAllocation
         return true;
     }
     template<class Lights> static bool PreviewWritesBank66(uintptr_t stack,uint32_t index,Lights lights,uint32_t count) noexcept {
+        // A370 pass cannot use the zero-write optimization: a later cache or
+        // scene revocation can change priority. Require the ordinary witness
+        // for every projected candidate instead of trusting an earlier preview.
+        if(InteriorPreview370())return true;
         namespace plan=fusionfix::shadows::shortlist48;
         plan::Cell carry{static_cast<int32_t>(index),lights[index].mFlags,
             *reinterpret_cast<const float*>(stack+0x20)};
@@ -289,7 +315,7 @@ namespace PlayerShadowAllocation
             if(carry.index>=0 && cell.index>=0 && uint32_t(carry.index)<count && uint32_t(cell.index)<count){
                 const auto& a=state.nativeCandidates[carry.index];const auto& b=state.nativeCandidates[cell.index];
                 if(a.observed&&b.observed&&a.flags==carry.flags&&b.flags==cell.flags)
-                    choice=fusionfix::shadows::NativeShadowContinuity42::Compare(choice,a,b);
+                    choice=CompareInterior370(choice,carry.index,cell.index);
             }
             if(choice==0 || (choice==1&&cell.distance>carry.distance)){carry=cell;wrote=true;}
         }
@@ -373,6 +399,7 @@ namespace PlayerShadowAllocation
     }
     static bool Prepare() noexcept
     {
+        state.interior370={};
         if (!Enabled() || !CShadows::pFrameCounter || !CTimer::m_snTimeInMilliseconds ||
             !CPlayer::getLocalPlayerPed || !CPlayer::findPlayerCar)
             return false;
@@ -434,6 +461,8 @@ namespace PlayerShadowAllocation
                           ped, state.occupiedCar != 0}, CurrentLights(), CurrentCount(),
                           publicationEnabled && nativeLampPriority);
         state.continuityActive=publicationEnabled && nativeLampPriority && state.pass.Active();
+        if(state.continuityActive&&!state.occupiedCar&&state.view.valid&&captureInterior370)
+            (void)captureInterior370(state.interior370);
         if(state.continuityActive && ShadowTrace34::enabled.load(std::memory_order_relaxed)) {
             const auto tick=GetTickCount();
             for(int row=0;row<4;++row) {
@@ -497,6 +526,9 @@ namespace PlayerShadowAllocation
         const auto& light=lights[index];
         if(!(light.mFlags&6u) || (light.mFlags&0x100u) ||
             *reinterpret_cast<const uint32_t*>(regs.esp+0x1C)!=light.mFlags) return;
+        // Preserve the native distance for the same authenticated originals
+        // that receive the current-interior tier in the comparator.
+        if(OriginalIndex370(index,state.keyMultiplicity.Ambiguous(index)))return;
         const Vec3 position{light.mPosition.x,light.mPosition.y,light.mPosition.z};
         float visibleWeight=fusionfix::shadows::ShadowViewWeight(state.view,position,
             {light.mDirection.x,light.mDirection.y,light.mDirection.z},light.mRadius,false);
@@ -638,6 +670,8 @@ namespace PlayerShadowAllocation
             // RECEIVER133_RELEVANCE_END
             labRelevant[index]=relevant?1:0; state.nativeCandidates[index]=state.continuity.Observe(
                 {key,generation},flags,relevant&&!state.keyMultiplicity.Ambiguous(index),kind==budget::Kind::PlayerBeam);
+            if(relevant)
+                state.nativeCandidates[index].nativeInterior370=OriginalIndex370(index,state.keyMultiplicity.Ambiguous(index));
             // Driving focus is a physical-distance prediction, not a camera
             // score. Apply the same camera scale to both branches; otherwise
             // a visible driving lamp loses up to9x priority against traffic.
@@ -808,7 +842,7 @@ namespace PlayerShadowAllocation
         ++continuityComparisons;
         const int original=static_cast<int>(regs.eax);
         if(labPointSource && labPointSource(CurrentLights()[challenger]) && original>=0 && original<3) ++labComparisons[original];
-        int result=fusionfix::shadows::NativeShadowContinuity42::Compare(original,a,b);
+        int result=CompareInterior370(original,challenger,incumbent);
         if(labCompareGrace)result=labCompareGrace(original,result,challenger,incumbent);
         if(labPointSource && labPointSource(CurrentLights()[challenger]) && result>=0 && result<3){++labResults[result];if(result==2 && original!=2){if(a.ownBeam!=b.ownBeam)++labOwnLoss;else if(a.claim>b.claim)++labClaimLoss;}}
         if(result!=original) {
@@ -1051,6 +1085,7 @@ namespace PlayerShadowAllocation
         selectionHook.unsafe_ccall<void>();
         if(observeShadowResult && state.depth==1)observeShadowResult();
         if(observeSelected198C && state.depth==1)observeSelected198C();
+        if(observeVehicleSelection317 && state.depth==1)observeVehicleSelection317();
         // Native copying marks holes inactive but leaves their previous keys.
         // Clear only those dead identities before native frame-buffer copying.
         // This prevents lighting lookup from finding a stale, unrendered map.

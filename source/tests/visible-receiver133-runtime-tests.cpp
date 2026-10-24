@@ -62,6 +62,7 @@ struct {
  struct {bool Ambiguous(unsigned)const noexcept{return false;}} keyMultiplicity;
  NativeLampContinuity41 lampContinuity;
 } state;
+bool OriginalIndex370(unsigned,bool) noexcept{return false;}
 #include "receiver133-adjust.inc"
 namespace budget {enum class Kind {Lamp,PlayerBeam,OtherBeam};}
 struct {float distanceSquared{};} geometry;

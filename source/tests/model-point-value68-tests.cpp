@@ -190,6 +190,7 @@ namespace ModelEffectObserver{
  void Queue(const Sample&) noexcept{}
  #include "model-value-post68-extracted.inc"
 }
+unsigned observedLegacy304{};
 struct Result{unsigned queries{},owners{};uint64_t elapsed{};unsigned batches{},pages{},bytes{};uint32_t flags{},key{};bool invalid{};};
 bool gate68=true;
 bool Gate68(uint32_t type,uint32_t flags,uint32_t key) noexcept{return gate68&&(type==0||type==2)&&!(flags&6u)&&!key;}
@@ -295,7 +296,15 @@ Result Run(bool scoped,Change requestedChange=Change::None,bool keyed=false,bool
   std::array<uint32_t,32> owned68{};for(unsigned k68=0;k68<owned68.size();++k68)owned68[k68]=0x1000+k68;
   owned68[17]=args[1];owned68[18]=binding68.flags;owned68[24]=0;
   const auto beforeOwned68=owned68;
-  if(outcome68==1){const auto key68=ModelValue68::Fallback(owned68,7,binding68);assert(key68==owned68[24]);
+  if(outcome68==1){
+   ModelValue68::legacyFixture304=[](const Invocation& source304,uint32_t key304,uint32_t type304,uint32_t flags304) noexcept {
+    assert(ModelLightShadow20::registry.Contains(key304));const auto* entry304=ModelLightShadow20::registry.Lookup(key304);
+    assert(entry304&&entry304->active&&entry304->key==key304&&entry304->lastFrame==Frame()&&entry304->descriptor==source304.descriptor&&entry304->modelInfo==source304.modelInfo&&entry304->id.owner==source304.owner);
+    assert((type304==0||type304==2)&&(flags304&4u));++observedLegacy304;
+   };
+   const auto observedBefore304=observedLegacy304;
+   const auto key68=ModelValue68::Fallback(owned68,7,binding68);assert(key68==owned68[24]);
+   assert(observedLegacy304==observedBefore304+(key68?1u:0u));
    const auto reads68=ownerReads;assert(!ModelValue68::Fallback(owned68,7,binding68));assert(ownerReads==reads68);
   }else {owned68[24]=0x50000000;owned68[18]|=4;}
   for(unsigned k68=0;k68<owned68.size();++k68)if(k68!=18&&k68!=24)assert(owned68[k68]==beforeOwned68[k68]);

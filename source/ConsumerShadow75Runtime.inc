@@ -18,6 +18,9 @@ void Emit(const consumer_shadow75::Sample& s) noexcept {
  ShadowTrace34::Emit({84,s.frame,s.tick,s.key,0,0,0,0,s.gateSource[0],s.gateSource[1],s.gateSource[2],s.gateRadius});
  ShadowTrace34::Emit({85,s.frame,s.tick,s.key,0,0,0,0,s.recomputedRatio,s.recomputedThreshold,0,0});
 }
+// Optional sampling observers are wired once before any hook is enabled.
+void(*lookupObserver388)(SafetyHookContext&)noexcept{};
+void(*gateObserver388)(SafetyHookContext&)noexcept{};
 void Observe(consumer_shadow75::Stage stage,SafetyHookContext& regs) noexcept {
  // Disabled diagnostics perform only atomic/integer checks and clear our
  // private context. Avoid saving/resetting FP state for every rendered light.
@@ -45,8 +48,8 @@ void Observe(consumer_shadow75::Stage stage,SafetyHookContext& regs) noexcept {
  const consumer_shadow75::Registers values{regs.esp,regs.edi,regs.eax,regs.esi,regs.xmm0.f32[0],regs.xmm1.f32[0]};
  if(!consumer_shadow75::Probe(context,stage,values,frame,GetTickCount(),game+0xc3efdc,read,Emit))++refused;
 }
-void Lookup(SafetyHookContext& r) noexcept {VehicleBoxes216::Lookup(r);ConsumerReach136::Observe(consumer_shadow75::Stage::Lookup,r);Observe(consumer_shadow75::Stage::Lookup,r);}
-void Gate(SafetyHookContext& r) noexcept {Observe(consumer_shadow75::Stage::Gate,r);ConsumerReach136::Observe(consumer_shadow75::Stage::Gate,r);}
+void Lookup(SafetyHookContext& r) noexcept {VehicleBoxes216::Lookup(r);ProxyShadows278::Lookup(r);ConsumerReach136::Observe(consumer_shadow75::Stage::Lookup,r);Observe(consumer_shadow75::Stage::Lookup,r);if(lookupObserver388)lookupObserver388(r);}
+void Gate(SafetyHookContext& r) noexcept {Observe(consumer_shadow75::Stage::Gate,r);ConsumerReach136::Observe(consumer_shadow75::Stage::Gate,r);if(gateObserver388)gateObserver388(r);}
 void Dispatch(SafetyHookContext& r) noexcept {Observe(consumer_shadow75::Stage::Dispatch,r);}
 void Disable() noexcept {active=false;for(auto* h:{&lookupHook,&gateHook,&dispatchHook})if(*h)(void)h->disable();prepared=false;context={};}
 void PrepareHooks() noexcept {

@@ -5,9 +5,11 @@
 inline constexpr char BOX227_SHADER_HASH[]="86db809154f3b1249bb4bb6ea3adaa388ff40ae5c91bb232cedc215eb09e1ba4";
 
 #include <string_view>
+#include "ProxyShader278Identity.hpp"
 namespace box_shader216 {
+inline bool SupportsProxy(std::string_view hash) noexcept {return hash==PROXY278_SHADER_HASH||hash=="acb300b0d83c34731101ef882a73520ec0604997612b1b34517fad8b8c1e45f7";}
 inline bool SupportsFallback(std::string_view hash) noexcept {
- return hash==BOX216_SHADER_HASH||hash==BOX227_SHADER_HASH;
+ return hash==BOX216_SHADER_HASH||hash==BOX227_SHADER_HASH||SupportsProxy(hash);
 }
 inline bool SupportsSceneryFade(std::string_view hash) noexcept {
  return hash=="2c2c8711e477d0ba2ceb9bdc493fc058f8f0bb3c0d497c8338d0e0e677631cfa"||SupportsFallback(hash);

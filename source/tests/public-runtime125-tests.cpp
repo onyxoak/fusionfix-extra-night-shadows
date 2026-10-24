@@ -16,7 +16,8 @@ namespace WorldGeometry20 {bool requested{};}
 namespace ModelLightShadow20 {bool requested{};}
 namespace CoronaLight20 {bool requested{};}
 namespace NativeProjection66 {bool requested{},replacementRequested{};}
-namespace ModelEffectObserver {bool requested{};}
+namespace ModelEffectObserver {bool requested{},nativeFixtures299{};}
+namespace FixtureShadow244 {bool requested=true;}
 namespace ConsumerReach136 {bool requested{};}
 namespace ConsumerShadow75 {bool requested{};}
 namespace NativeProducerGate116 {bool requested{};}
@@ -48,6 +49,8 @@ int main(){
  for(auto preset125:{Preset::Low,Preset::Medium,Preset::High}){
   assert(WritePrivateProfileStringW(L"LIBERTY_SHADOWS",L"SchemaVersion",L"3",pe::profile125.c_str()));assert(WritePrivateProfileStringW(L"LIBERTY_SHADOWS",L"Enabled",L"1",pe::profile125.c_str()));assert(WritePrivateProfileStringW(L"LIBERTY_SHADOWS",L"Preset",Name(preset125),pe::profile125.c_str()));
   startup=ReadStartup124(pe::profile125.c_str());assert(startup.ownBackend);Reset125();ConfigurePublic125();
+  assert(ModelEffectObserver::nativeFixtures299&&ModelEffectObserver::requested);
+  if(preset125!=Preset::High)assert(!ModelLightShadow20::requested&&!CoronaLight20::requested&&!NativeProjection66::requested&&!Liberty20::worldRequested&&!TailLight20::requested);
   const bool wanted125=preset125!=Preset::Low;TrafficSignal::registry.count=wanted125?4u:0u;
   for(unsigned frame125=0;frame125<40;++frame125){Tick125();assert(TrafficSignal::promotionRequested==wanted125&&!TrafficSignal::registry.Disabled()&&proofRequested==wanted125&&policePolicy==(wanted125?1u:0u)&&vacancyRequested==wanted125);}
   assert(!reads125&&!pathReads125&&!TrafficSignal::events125&&!TrafficSignal::registry.disables);
@@ -58,9 +61,13 @@ int main(){
   }
   assert(WritePrivateProfileStringW(L"LAB",nullptr,nullptr,pe::profile125.c_str()));assert(WritePrivateProfileStringW(L"LIGHTING20",nullptr,nullptr,pe::profile125.c_str()));
  }
+ // Explicit self-occlusion opt-out must not leave the native-only observer running.
+ auto low299=*Defaults(Preset::Low);assert(Save(pe::profile125,low299));startup=ReadStartup124(pe::profile125.c_str());
+ FixtureShadow244::requested=false;ConfigurePublic125();assert(!ModelEffectObserver::nativeFixtures299&&!ModelEffectObserver::requested);
+ FixtureShadow244::requested=true;ConfigurePublic125();assert(ModelEffectObserver::nativeFixtures299&&ModelEffectObserver::requested);
  // Custom and Off use the installed feature array, including repeat rereads.
  auto custom125=*Defaults(Preset::High);Change(custom125,Feature::TrafficSignals,false);Change(custom125,Feature::EmergencyLights,false);assert(Save(pe::profile125,custom125));startup=ReadStartup124(pe::profile125.c_str());Reset125();ConfigurePublic125();for(unsigned frame125=0;frame125<20;++frame125){Tick125();assert(!TrafficSignal::promotionRequested&&!proofRequested&&!policePolicy&&!vacancyRequested);}
- auto off125=*Defaults(Preset::High);off125.enabled=false;assert(Save(pe::profile125,off125));startup=ReadStartup124(pe::profile125.c_str());Reset125();ConfigurePublic125();Tick125();assert(!PlayerShadowAllocation::additionalFeatures&&!TrafficSignal::requested&&!proofRequested&&!NativeProjection66::requested&&!ModelEffectObserver::requested&&!reads125&&!pathReads125);
+ auto off125=*Defaults(Preset::High);off125.enabled=false;assert(Save(pe::profile125,off125));startup=ReadStartup124(pe::profile125.c_str());Reset125();ConfigurePublic125();Tick125();assert(!PlayerShadowAllocation::additionalFeatures&&!TrafficSignal::requested&&!proofRequested&&!NativeProjection66::requested&&!ModelEffectObserver::requested&&!ModelEffectObserver::nativeFixtures299&&!reads125&&!pathReads125);
  // The same recurring UpdateProof and UpdateNearby paths retain legacy keys.
  assert(WritePrivateProfileStringW(L"LIBERTY_SHADOWS",nullptr,nullptr,pe::profile125.c_str()));startup=ReadStartup124(pe::profile125.c_str());assert(!startup.ownBackend);Reset125();policeTestEnabled=nearbyPoliceEnabled=true;TrafficSignal::requested=true;TrafficSignal::promotionRequested=true;TrafficSignal::registry.count=4;
  Tick125();assert(!TrafficSignal::promotionRequested&&TrafficSignal::registry.Disabled()&&TrafficSignal::registry.disables==1&&TrafficSignal::events125==1&&!proofRequested&&!policePolicy&&!vacancyRequested&&reads125==5&&pathReads125==2);for(const auto& snapshot125:TrafficSignal::snapshots)assert(snapshot125.state==2);

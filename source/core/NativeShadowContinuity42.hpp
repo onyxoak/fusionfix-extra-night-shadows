@@ -26,6 +26,7 @@ public:
         unsigned focusTier=0;
         std::uint32_t identity=0; // Stable tie order, independent of producer traversal.
         float visualImportance=1.f; // Current authenticated receiver/photometric contribution.
+        bool nativeInterior370=false; // Current pass's original cached indoor request.
     };
     void Begin(std::uintptr_t session,std::uint32_t frame,std::uint32_t now) noexcept {
         if(session!=session_ || frame<frame_ || now-time_>2000u) claims_={};
@@ -70,6 +71,13 @@ public:
         const bool challengerForward=challenger.ownBeam && challenger.stableOrder>0;
         const bool incumbentForward=incumbent.ownBeam && incumbent.stableOrder>0;
         if(challengerForward!=incumbentForward) return challengerForward?0:2;
+        // Keep original interior requests ahead of added effects. Between two
+        // originals retain native ordering; no Niko-centred scene score replaces
+        // the native distance comparison. Exterior/unknown scopes leave false.
+        if(challenger.nativeInterior370||incumbent.nativeInterior370) {
+            if(challenger.nativeInterior370&&incumbent.nativeInterior370)return native;
+            return challenger.nativeInterior370?0:2;
+        }
         // A previously selected distant map must not pin out a new light
         // affecting the player or visible road. Retention is a bounded score
         // advantage, never permanent precedence across relevant sources.
