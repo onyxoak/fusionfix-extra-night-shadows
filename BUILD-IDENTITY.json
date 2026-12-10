@@ -7,5 +7,5 @@
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
   "regressions": "217/217 passed; header diagnostics added; not a visual pass",
   "binary_build_log_label": "2.1.0 inherited; artifact is identified by candidate receipt and SHA256",
-  "support_collector_sha256": "6bf90a0df80dcb18f0ccb74ba85f3150f21e841b6ac6bed95bfbe7ef18df8120"
+  "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09"
 }

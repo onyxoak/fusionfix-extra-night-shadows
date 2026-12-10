@@ -16,7 +16,10 @@ static class CollectSupport {
  static string Scrub(string text) {
   string[] paths={game,Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),Environment.MachineName};
   string[] tokens={"<GAME>","<USER>","<PC>"};
-  for(int i=0;i<paths.Length;i++) if(!String.IsNullOrEmpty(paths[i])) text=Regex.Replace(text,Regex.Escape(paths[i]),tokens[i],RegexOptions.IgnoreCase);
+  for(int i=0;i<paths.Length;i++) if(!String.IsNullOrEmpty(paths[i])) {
+   foreach(string spelling in new[]{paths[i],paths[i].Replace('\\','/'),paths[i].Replace("\\","\\\\")})
+    text=Regex.Replace(text,Regex.Escape(spelling),tokens[i],RegexOptions.IgnoreCase);
+  }
   return text;
  }
  static void Text(ZipArchive zip,string name,string text) {
@@ -55,22 +58,38 @@ static class CollectSupport {
    if(directory==null||!File.Exists(Path.Combine(directory.FullName,"GTAIV.exe"))) throw new IOException("Place support beside GTAIV.exe or use --game with your game folder.");
    game=directory.FullName;if(!Directory.Exists(output)) throw new IOException("Output folder does not exist.");
    var inventory=new List<object>();
+   var selectedNames=new HashSet<string>(StringComparer.OrdinalIgnoreCase) {"GTAIV.exe","d3d9.dll","vulkan.dll","ScriptHook.dll","dinput8.dll","dxgi.dll","d3d11.dll","d3d12.dll"};
    foreach(string folder in new[]{game,Path.Combine(game,"plugins")}) if(Directory.Exists(folder)) foreach(string path in Directory.GetFiles(folder)) {
     string name=Path.GetFileName(path);
-    if(!name.EndsWith(".asi",StringComparison.OrdinalIgnoreCase)&&name!="GTAIV.exe"&&name!="d3d9.dll"&&name!="vulkan.dll"&&name!="ScriptHook.dll") continue;
+    if(!name.EndsWith(".asi",StringComparison.OrdinalIgnoreCase)&&!selectedNames.Contains(name)) continue;
     try {inventory.Add(new {file=path.Substring(game.Length+1).Replace('\\','/'),bytes=new FileInfo(path).Length,version=System.Diagnostics.FileVersionInfo.GetVersionInfo(path).FileVersion,sha256=Hash(path)});}catch {errors.Add("Cannot identify "+name);}
    }
-   var identity=new {schema=1,utc=DateTime.UtcNow.ToString("o"),diskInventory=inventory,
+   var shaders=new List<object>();string shaderDirectory=Path.Combine(game,"update/common/shaders/win32_30");
+   if(Directory.Exists(shaderDirectory)) foreach(string path in Directory.GetFiles(shaderDirectory,"*.fxc")) {
+    try {var info=new FileInfo(path);shaders.Add(new {file=path.Substring(game.Length+1).Replace('\\','/'),bytes=info.Length,sha256=Hash(path),last_write_utc=info.LastWriteTimeUtc.ToString("o")});}
+    catch {errors.Add("Cannot identify shader "+Path.GetFileName(path));}
+   }
+   var identity=new {schema=2,utc=DateTime.UtcNow.ToString("o"),diskInventory=inventory,shaderInventory=shaders,
     cpu=Hardware("SELECT Name FROM Win32_Processor",new[]{"Name"}),gpu=Hardware("SELECT Name,DriverVersion FROM Win32_VideoController",new[]{"Name","DriverVersion"}),
     ram=Hardware("SELECT TotalPhysicalMemory FROM Win32_ComputerSystem",new[]{"TotalPhysicalMemory"}),windowsBuild=Environment.OSVersion.Version.ToString(),
     note="Files on disk; not loaded-module, runtime-activation or visual evidence."};
    string archive=Path.Combine(output,"Libertys-Shadows-support-"+DateTime.UtcNow.ToString("yyyyMMddTHHmmssfffZ")+".zip");
    using(var stream=new FileStream(archive,FileMode.CreateNew,FileAccess.Write,FileShare.None)) using(var zip=new ZipArchive(stream,ZipArchiveMode.Create)) {
     Text(zip,"identity.json",new JavaScriptSerializer().Serialize(identity));
-    foreach(string relative in new[]{"plugins/OnyxOak.ExtraNightShadows.ini","plugins/OnyxOak.ExtraNightShadows.log","plugins/GTAIV.EFLC.FusionFix.ini","plugins/GTAIV.EFLC.FusionFix.cfg","DLSS-IV.cfg","plugins/DLSS-IV.cfg","commandline.txt"}) {
+    var collected=new List<object>();
+    foreach(string relative in new[]{"plugins/OnyxOak.ExtraNightShadows.ini","plugins/OnyxOak.ExtraNightShadows.log","plugins/GTAIV.EFLC.FusionFix.ini","plugins/GTAIV.EFLC.FusionFix.cfg","DLSS-IV.cfg","plugins/DLSS-IV.cfg","commandline.txt","plugins/GTAIV_d3d9.log","GTAIV_d3d9.log"}) {
      string path=Path.Combine(game,relative);if(!File.Exists(path)) continue;
-     try {Text(zip,"files/"+relative,Tail(path));}catch {errors.Add("Cannot read "+relative);}
+     try {
+      var before=new FileInfo(path);long size=before.Length;DateTime written=before.LastWriteTimeUtc;
+      Text(zip,"files/"+relative,Tail(path));
+      var after=new FileInfo(path);
+      collected.Add(new {file=relative,source_bytes_before=size,source_last_write_utc=written.ToString("o"),
+       source_changed_during_read=after.Length!=size||after.LastWriteTimeUtc!=written,
+       tail_limit_bytes=2*1024*1024});
+     }catch {errors.Add("Cannot read "+relative);}
     }
+    Text(zip,"collected-files.json",new JavaScriptSerializer().Serialize(new {files=collected,
+     note="Check source_last_write_utc before attributing a log to a current run. A stale error does not establish a new crash. Logging=0 may leave an older mod log. DXVK can log in plugins or the game root; both are kept separately. Logs can change during collection; only bounded redacted tails are included."}));
     Text(zip,"REPORT.txt","What went wrong:\r\nLocation / time / weather:\r\nSteps to reproduce:\r\nExpected behavior:\r\nDid illumination disappear, or only its shadow?\r\nAttach a short clip for flicker with the road/floor visible.\r\n\r\nReview before posting. Known local paths are redacted, but custom settings/logs can contain information you want to remove.\r\nNo saves, account files, bindings, screenshots or dumps collected. Nothing uploaded or changed. Logs limited to last 2 MiB.\r\nLogging is not enabled by this collector. Startup failures are already recorded by the mod. For gameplay evidence temporarily use [SUPPORT] Logging=1, restart/reproduce/collect, then restore the old logging value. Keep logging off during FPS measurements.\r\n");
     Text(zip,"collection-errors.txt",String.Join("\r\n",errors));
    }

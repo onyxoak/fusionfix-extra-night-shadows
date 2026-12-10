@@ -26,7 +26,7 @@
     {
       "path": "BUILD-IDENTITY.json",
       "bytes": 671,
-      "sha256": "0905fcb734b1a5c73cfc327894b039551ef0ded1dcd7e2bdd3211b9dcfa96b54"
+      "sha256": "6cf0c8113741abf9e0d2185b9bcdaa178963c765855410a7622c435df8106709"
     },
     {
       "path": "BUILD.md",
@@ -120,8 +120,8 @@
     },
     {
       "path": "docs/performance-baseline391.md",
-      "bytes": 1973,
-      "sha256": "f26b02b444701ee7a8b4878b1473d36a9d7268e4b89d792790b661f2a7a30c7e"
+      "bytes": 4375,
+      "sha256": "98f06d98bcbd1bd8d9ab3a9be0a4b668fd1b45c4a50b25f43e2e74ec67a00060"
     },
     {
       "path": "historical/ce-1.6/ATTRIBUTION.md",
@@ -6255,8 +6255,8 @@
     },
     {
       "path": "support/Collect-Support.exe",
-      "bytes": 15872,
-      "sha256": "6bf90a0df80dcb18f0ccb74ba85f3150f21e841b6ac6bed95bfbe7ef18df8120"
+      "bytes": 21504,
+      "sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09"
     },
     {
       "path": "support/Collect-Support.ps1",
@@ -6265,13 +6265,13 @@
     },
     {
       "path": "support/CollectSupport.cs",
-      "bytes": 6064,
-      "sha256": "546a9ec90ca7c0ca7413c3d21b13b192d9ddc48831020ed78b7069a41bf7f57f"
+      "bytes": 7707,
+      "sha256": "84f4fc4a37fcfc461a9e8f0b2f3c1bb1c32f4e021196851efe9c9585005b25d9"
     },
     {
       "path": "support/README.md",
-      "bytes": 1498,
-      "sha256": "2045567a93d3c2d3930e7d84579d7c22bb6d1d070d5d85ea25c38b1ece90404f"
+      "bytes": 2061,
+      "sha256": "4c6cacd88a5422bb95fb3db7e424200e4d0c95e76e519fd2fde8f271bbebb785"
     },
     {
       "path": "tools/compatibility/AcceptShaderDevice392.cpp",

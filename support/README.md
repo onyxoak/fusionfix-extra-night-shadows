@@ -6,6 +6,15 @@ Add the location, time/weather, reproduction steps and a short clip showing the 
 
 The bundle identifies files on disk, not actual loaded modules or successful activation. Existing startup failures are retained by the mod even when routine logging is off. If the report needs gameplay diagnostics, temporarily use `[SUPPORT] Logging=1`, restart and reproduce, collect again, and restore the previous logging value. Keep detailed logging off during FPS benchmarks.
 
+The executable hashes the installed FXC shaders as well as selected mod/renderer
+binaries, so a report can expose an older shader package mixed with a newer ASI.
+It includes both possible DXVK log locations separately and records
+each collected file's UTC write time in `collected-files.json`. Check freshness
+before associating an error with the current run: logging off can leave old mod
+logs, and a root DXVK log may be stale while the active log is in `plugins`.
+Changing logs are flagged; collection is a bounded snapshot, not a synchronized
+frame capture.
+
 Advanced use: `./support/Collect-Support.ps1 -GameDirectory 'D:\Games\GTAIV' -OutputDirectory 'D:\Reports'`. It accepts Windows PowerShell5.1 or PowerShell7. If execution policy blocks the script, report that message; the launcher does not override machine policy.
 
 Build the executable from source with support\Build-Collector.cmd. Advanced executable usage: support\Collect-Support.exe --game <game folder> --output <existing output folder>. The optional PowerShell script follows machine policy and is not required by the launcher.
