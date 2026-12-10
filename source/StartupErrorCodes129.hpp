@@ -2,7 +2,7 @@
 #include <array>
 #include <string_view>
 namespace startup_conflict129 {
-inline constexpr std::array<std::string_view,383> KnownStartupErrors129{{
+inline constexpr std::array<std::string_view,394> KnownStartupErrors129{{
  "FusionFix_callback_code_changed",
  "FusionFix_code_modified",
  "activation_incomplete",
@@ -218,6 +218,17 @@ inline constexpr std::array<std::string_view,383> KnownStartupErrors129{{
  "model_reference189_native_guard",
  "model_reference189_prepare",
  "model_shadow_key_storage_invalid",
+ "modern_owner396_already_prepared",
+ "modern_owner396_binding_outside_image",
+ "modern_owner396_exclusion_arrays_disagree",
+ "modern_owner396_frame_bindings_disagree",
+ "modern_owner396_frame_target_disagrees",
+ "modern_owner396_live_code_changed",
+ "modern_owner396_module_mismatch",
+ "modern_owner396_setup_callback_disagrees",
+ "modern_owner396_skipped_slots_disagree",
+ "modern_owner396_slot_helpers_disagree",
+ "modern_owner396_tracking_bindings_disagree",
  "modern_submission_binding_out_of_range",
  "modern_submission_camera_components_disagree",
  "modern_submission_getref_disagrees",

@@ -57,10 +57,13 @@ An independent full copy of the current modded game is staged for FusionFix-only
 controls. The official156-file modern overlay and portable helper394 are staged
 there. Only that clone's Liberty's Shadows,external DLSS-IV and old test helper
 are retained under inactive filenames. The normal install remains unchanged.
-No modern control launch has occurred. Existing cfg is preserved; the new cfg
+The later modern control reached gameplay withoutLS loaded; see
+[ownership396 and control limitations](native-owners396.md). Existing cfg is preserved; the new cfg
 migrates valid existing cfg values before old INI values, retains volumetric
 fog/visual options, and explicitly selects Vulkan/uncapped/native AA Off.
-Stock resolution/traffic still need actual menu verification after launch.
+Stock1440p,traffic100,view55/detail57 and uncapped settings were verified in the
+actual menu. Native settings readback verifiedTAA3; requestedDLAA4 fell back to
+SMAA2 with requiredHub files absent. Sunset invalidates night-scene acceptance.
 
 Rejected/interrupted work remains recorded: a Windows macro collided with a
 test variable; an older extraction boundary needed the new function name;

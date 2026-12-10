@@ -130,8 +130,8 @@ control. These additions do not complete the runtime gates below.
 | Legacy callbacks safe to reuse unchanged | Unresolved; audit rejects them |
 | Additive material transformation preserves upstream bytes | Fixed and verified (offline transformation only) |
 | Native shadow manager integration and both fallback families | Unresolved |
-| Native TAA/DLAA, DXVK, external DLSS-IV comparison | Not yet tested on pinned revision |
-| Highway cutoff, Westminster tunnel, interiors, Bahama Mamas and other halos | Not yet tested on pinned revision |
+| Native TAA/DLAA, DXVK, external DLSS-IV comparison | FF-only Vulkan gameplay and TAA selection observed; combined LS untested. DLAA unavailable with Hub absent; request fell back to SMAA. |
+| Highway cutoff, Westminster tunnel, interiors, Bahama Mamas and other halos | Highway location/control captures excluded: sunset, traffic movement and approximate old pose. Other scenes not yet tested. |
 | Matched baseline/candidate performance and long sessions | Not yet tested |
 
 Each scene needs matched pose, actual rendered camera, weather/time/graphics,
@@ -140,6 +140,13 @@ successful initialization does not satisfy these gates. Do not merge into
 production or package a supported release until the runtime gates pass.
 
 ## Attribution
+
+Ownership adapter396 is described in[native-owners396.md](native-owners396.md).
+It is implemented and compiled but remains inactive until the complete modern
+manager/resource transaction is validated. The existing legacy installer stays
+in place; modern support must not replace older FusionFix compatibility. Current
+offline fixtures include5.0.1,5.1.0,5.1.1,5.1.2 and the modern pin. Fixture checks
+are separate from runtime support evidence for each version.
 
 FusionFix: ThirteenAG and contributors, GPL-3.0; FusionShaders: Parallellines0451
 and contributors, GPL-3.0. Liberty's Shadows' existing MrBulkinAleksey/Alexey

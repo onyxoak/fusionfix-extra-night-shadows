@@ -80,3 +80,13 @@ installation. It uses original ScriptHook SDK headers by Aru (2009), with their
 license and source-mirror revision retained in its vendor folder. The SDK's
 non-commercial terms apply there; those headers are not relicensed as original
 Liberty's Shadows work and are not linked into the mod ASI.
+
+## Modern ownership adapter development
+
+The instruction shapes in`source/FusionOwnerPatterns396.hpp` derive from
+ThirteenAG and FusionFix contributors'GPL-3.0 code at revision
+e9475a748b5d4c74de4e4a0e8858282ba648653f,source/nightshadows.ixx.
+The separate offline fixture executes those official exclusion/slot-reader
+bodies in owned memory. Existing upstream notices and corresponding-source
+requirements remain applicable. No original upstream authorship or endorsement
+is claimed. The optional audit generator preserves this origin in its output.

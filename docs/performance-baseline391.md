@@ -1,5 +1,11 @@
 # Baseline capture, December10
 
+Qualification correction: Austin identified sunset in the new21:00 highway
+controls. Native clock readback does not prove the actual timecycle is night.
+The21:00 measurements below are retained telemetry, not an admitted nighttime
+worst-case baseline or a matched candidate comparison. Resolve actual visual
+conditions before admitting the new night suite. See[native-owners396.md](native-owners396.md).
+
 Austin subsequently requested21:00. The18:00 observations below are retained
 as historical measurements, not matched controls for the new21:00 suite.
 A fresh21:00 baseline was captured as described below; candidate comparisons

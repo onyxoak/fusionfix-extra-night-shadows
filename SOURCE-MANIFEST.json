@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source snapshot; modern runtime integration and qualification incomplete",
+  "status": "Development source snapshot; modern submission and ownership prepared but inactive; qualification incomplete",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,13 +20,13 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 5648,
-      "sha256": "0ff97f042da51282565d76a970d9195feecd68daa3ead7e5f4838d1df3cba43b"
+      "bytes": 6199,
+      "sha256": "6c725f9f473be8a2aced544a81499702f771dd10985ab711e49621b10edc36b1"
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 777,
-      "sha256": "edb6b05d2b592317fa42ca37536ec4a8f46a35c1b927609e9e85280519f3439d"
+      "bytes": 884,
+      "sha256": "2fd51c3caf1c6620030da0ddd0a266864feb607652ccbfa0f17ecd812bcfc7ac"
     },
     {
       "path": "BUILD.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 10558,
-      "sha256": "60106e2374b6e1f33879088268467946240695ff71f7a7b47700112845730600"
+      "bytes": 11212,
+      "sha256": "61abb0a2e30821c4d039e2379f4b6fda1a12b9a08c4de7c6bce4da211e64c072"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -119,14 +119,19 @@
       "sha256": "367ef5d5a962789b9a89963aa2c7a395b0819f531719c86c29dbe4768a4bb35f"
     },
     {
+      "path": "docs/native-owners396.md",
+      "bytes": 3053,
+      "sha256": "b0e61d9b74a67f54bb273be12d2473bbeb6b8a9b99555d690d857ff7aa6b17fa"
+    },
+    {
       "path": "docs/performance-baseline391.md",
-      "bytes": 5120,
-      "sha256": "405d47a85fe0840cd1b885d6794121ced96613874b8b699b221d3833fe6e93cd"
+      "bytes": 5525,
+      "sha256": "bb414a980b70182d87ccc6e13b77e9a24a8a920e540d068b7de7463e96946e10"
     },
     {
       "path": "docs/submission394.md",
-      "bytes": 4746,
-      "sha256": "9b496474b84eef6af7e6b0f89de0bbe7a012a14447fa7271f5d217731a393479"
+      "bytes": 4998,
+      "sha256": "b038fa22b61f9a2b6c4a82ebb66a827f9a4a7d7ec3cb254545f7ea6142f7d89b"
     },
     {
       "path": "historical/ce-1.6/ATTRIBUTION.md",
@@ -3045,8 +3050,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 62875,
-      "sha256": "2512d040903ab4640ab06892843548c15f912ac67f3dfc6c96f2fc06ed535870"
+      "bytes": 63218,
+      "sha256": "02d188f045acee91eace9ff2ca1c44a60985bd03fed1a472ff950cf742780d2e"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3254,6 +3259,11 @@
       "sha256": "dd73aaf4d72544f54f93caacd49cf30481ef18ee8840f6f5294bdcd76e592d44"
     },
     {
+      "path": "source/FusionNativeOwners396.hpp",
+      "bytes": 4889,
+      "sha256": "f7860880787e8f09ed4b4ce5a0a86835d067c743abed5436ea40881d85983dae"
+    },
+    {
       "path": "source/FusionNativePatterns394.hpp",
       "bytes": 5763,
       "sha256": "cef5d649d377af7fed3df8aff31a9b6755bd92341e4c60084b3aac7c8d29cb1a"
@@ -3262,6 +3272,11 @@
       "path": "source/FusionNativeSubmission394.hpp",
       "bytes": 3871,
       "sha256": "542fcfbf15b5240826a621d1fc43697b7c64bed33338181d29bd3bbb8aecc90c"
+    },
+    {
+      "path": "source/FusionOwnerPatterns396.hpp",
+      "bytes": 9909,
+      "sha256": "813ebe018c9bf28d0ba5d3f98968f7f665a92ea3f9dd06f0428854ec3d9e0a63"
     },
     {
       "path": "source/FusionPatterns218.hpp",
@@ -3517,6 +3532,11 @@
       "path": "source/ModelReferenceQueue189Runtime.inc",
       "bytes": 4126,
       "sha256": "863f92b962534715200fad05271f2409dc403080ebe1785c523c2c12bb521a10"
+    },
+    {
+      "path": "source/ModernOwners396Runtime.inc",
+      "bytes": 5658,
+      "sha256": "2d0d1344a7402b49e4b4bdd844a6581472f31529ca7612326e8ba52f54c8d578"
     },
     {
       "path": "source/ModernSubmission394Runtime.inc",
@@ -3810,8 +3830,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 14960,
-      "sha256": "4fb3ee5f0d84445613452e9f6144bf078514d6594e06bd0440a2b63b5cdf4071"
+      "bytes": 15434,
+      "sha256": "dedec3267e40cc7c6f4dca050dbff17451abca957d756ceea96eb03b63d371c8"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -4775,8 +4795,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 108790,
-      "sha256": "2798bf70d04f7d7f40f9c7edee39815e3bed2ad6ab5add9c9871d871b2363f39"
+      "bytes": 108865,
+      "sha256": "4e9076abdf209ef711e44d6b9ff4e593d30683b1452f4fa20c06ddd295f6454a"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -6339,6 +6359,11 @@
       "sha256": "1e551a95df2dbae563f46eea8751bca2a9348c76a58fe2b67e5d42792a2f3274"
     },
     {
+      "path": "tools/compatibility/BuildOwners396.cmd",
+      "bytes": 377,
+      "sha256": "5415bca7230819f7a4b269c75f2a792165e051e0596ebd158eafbcdddc18c267"
+    },
+    {
       "path": "tools/compatibility/BuildSubmission394.cmd",
       "bytes": 389,
       "sha256": "40d89f9c3a0c33432b5c1a356091366ca1129afb6e99a45656028433e22bd14e"
@@ -6347,6 +6372,11 @@
       "path": "tools/compatibility/CheckDevice392.py",
       "bytes": 3750,
       "sha256": "4e73e14bb780b395cea00e325f4aaf6f2721c06e04918856f17f8a076047a254"
+    },
+    {
+      "path": "tools/compatibility/GenerateOwnerPatterns396.py",
+      "bytes": 2474,
+      "sha256": "d4583e1fbda24a67d1bfa6cfa5b73e50f87ff8520727f26d91d484e33f175653"
     },
     {
       "path": "tools/compatibility/InspectFusion391.cpp",
@@ -6377,6 +6407,11 @@
       "path": "tools/compatibility/TestFusionCfg394.py",
       "bytes": 3061,
       "sha256": "e5514c403cd9c62145f36f61fc1f211e4ca6caf1333dfb4298c8cd05c4997c2b"
+    },
+    {
+      "path": "tools/compatibility/TestNativeOwners396.cpp",
+      "bytes": 5541,
+      "sha256": "f85ec04e83921522069d3ea9ab71709326da38c37654edcfd9faec1050de9d4a"
     },
     {
       "path": "tools/compatibility/TestNativeSubmission394.cpp",
@@ -6415,8 +6450,13 @@
     },
     {
       "path": "tools/runtime/README.md",
-      "bytes": 2874,
-      "sha256": "3f702ea300aa375a8c4a9400ade07243e3302309937a7b7f6cf028633a62d3e8"
+      "bytes": 3498,
+      "sha256": "5f4ded0dabefe886fffd90166a163aa662436ba1ab158698e6ece59285fca43a"
+    },
+    {
+      "path": "tools/runtime/ReadFusionSettings395.ps1",
+      "bytes": 5576,
+      "sha256": "2bc00843996aeb44cbfafee28f73ca41b9a1871ef77c478ae5fb1c040ff3dcdc"
     },
     {
       "path": "tools/runtime/Scene394.cpp",

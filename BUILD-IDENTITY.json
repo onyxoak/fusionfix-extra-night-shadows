@@ -1,12 +1,12 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 394,
-  "status": "Development checkpoint; modern submission path prepared but inactive; manager and runtime qualification incomplete",
-  "asi_sha256": "96bb671ebf89d226bcdb4891c562a5e3763a17e620af1cf8166f888c386f28ee",
-  "pdb_sha256": "5fb756c59d4becfaa7075227af1b78e406e239a1913a5cbc0800644a8d8aaf81",
+  "candidate": 396,
+  "status": "Development checkpoint; modern submission and owner bridges inactive; manager/resource/shader integration and runtime qualification incomplete",
+  "asi_sha256": "b4dbff684bcc904288d8b6b40c18a6fc5bb30e9ea64281adb45fe05bf42a1f1a",
+  "pdb_sha256": "e359c15cf12d7582c292f58e4b243cfe77b260c0958bcfa7d662a84d0650efd7",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "220/220 passed, including 1440 official modern callback forwarding cases; no modern gameplay/AA pass",
-  "binary_build_log_label": "candidate394",
+  "regressions": "221/221 offline checks passed, including legacy fixtures, 1440 modern submission cases and 42 official native exclusion cases; no modern combined-install gameplay pass",
+  "binary_build_log_label": "candidate396",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09"
 }

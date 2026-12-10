@@ -45,3 +45,12 @@ Before replacing a running helper, record the existing player and actual camera
 and pass the project's DirectInput mouse gate. Restore before ending a test;
 an abrupt process exit cannot run the helper's restore routine. Preserve the
 original game saves/settings and previously qualified installation.
+
+`ReadFusionSettings395.ps1` is a separate portable read-only probe. Supply
+GameProcess,Creation (Windows FILETIME),GameExecutable,FusionSha256 and a new
+OutputPath. It authenticates loaded FF identity and the named-pipe server before
+querying the public settings protocol. It never sets/reloads settings, invokes
+actions or writes game memory. A missing pipe on older FF does not mean the
+legacy lighting integration is unsupported. Record unavailable AA backends as
+unavailable; a request for DLAA can be replaced by SMAA when dependencies are
+missing. Inspect the live value instead of inferring activation from the cfg.
