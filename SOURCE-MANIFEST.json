@@ -105,8 +105,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 7357,
-      "sha256": "135b86c70c0fae17c3ff3c01b76e7551753e8db4aeb6188db79200862bb00f57"
+      "bytes": 10329,
+      "sha256": "680a5bf799e25048f3cf45ed8b361c9dc48bec3b621a09438897321cc387b21f"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -6274,9 +6274,19 @@
       "sha256": "2045567a93d3c2d3930e7d84579d7c22bb6d1d070d5d85ea25c38b1ece90404f"
     },
     {
+      "path": "tools/compatibility/AcceptShaderDevice392.cpp",
+      "bytes": 5790,
+      "sha256": "75aee4d72ed14c23e17c2081f444dd648fcde44e4c6cc5349268698dc34289d9"
+    },
+    {
       "path": "tools/compatibility/AppendPrivate391.py",
       "bytes": 7366,
       "sha256": "46ae05511fab0d06489f763d75abb3fba501bf5c11bb42f48d348dd7274f26ed"
+    },
+    {
+      "path": "tools/compatibility/AppendReceiver392.py",
+      "bytes": 4081,
+      "sha256": "2b99c5c9d5ec2ae780077ff564366adc9b37aa4c90b92c7b50da0c9e03ca7172"
     },
     {
       "path": "tools/compatibility/AuditMotion391.py",
@@ -6294,19 +6304,39 @@
       "sha256": "5763308eb488f189552805cf6342ea4a4625e6477c41120f101de76ded849cb8"
     },
     {
+      "path": "tools/compatibility/BuildDevice392.cmd",
+      "bytes": 390,
+      "sha256": "1e551a95df2dbae563f46eea8751bca2a9348c76a58fe2b67e5d42792a2f3274"
+    },
+    {
+      "path": "tools/compatibility/CheckDevice392.py",
+      "bytes": 3750,
+      "sha256": "4e73e14bb780b395cea00e325f4aaf6f2721c06e04918856f17f8a076047a254"
+    },
+    {
       "path": "tools/compatibility/InspectFusion391.cpp",
       "bytes": 1009,
       "sha256": "8f82dcc65386fa46dbce7fb10d4c6f3751671246074957aff1df80c140512274"
     },
     {
+      "path": "tools/compatibility/PrototypeReceiver392.py",
+      "bytes": 7804,
+      "sha256": "f71e11711e77b575e986f9322dd553b93bc16be6a63ce645dc9d1f33cc61b644"
+    },
+    {
       "path": "tools/compatibility/README.md",
-      "bytes": 1763,
-      "sha256": "2c7cfa186ffc4c93b10f4488e940e26678bd79c71c03350a39ebeedb6d980f0f"
+      "bytes": 3173,
+      "sha256": "9ad04a2f503f5d43d945af0485297e3b688792b79a10b5bf288109c98a0b40c6"
     },
     {
       "path": "tools/compatibility/TestAppend391.py",
       "bytes": 2071,
       "sha256": "199ca439dd57ca52ddb482a0df84ea44c84ab884f07193c9aa795ec3e1449351"
+    },
+    {
+      "path": "tools/compatibility/TestReceiver392.py",
+      "bytes": 6977,
+      "sha256": "486f75aab754b429011d6220cffa0855361d0080a660d57dbeb77527c51c20c8"
     },
     {
       "path": "tools/performance/README.md",

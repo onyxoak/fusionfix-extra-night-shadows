@@ -66,10 +66,57 @@ material output preserves the exact modern programs containing those reads.
 
 Modern motion contract: COLOR3 R=stencil, GB=current-minus-previous texture
 coordinates, A=original stencil alpha; VS c240..246, PS c200..201. See upstream
-`shaders/MotionVectors.md` and `source/temporal.ixx`. Native shadow fade/projection
+`shaders/GTAIV.EFLC.FusionShaders-temp/snippets/MotionVectors.md` and
+`source/temporal.ixx`. Native shadow fade/projection
 uses PS c205. Preserve those contracts and both Liberty's Shadows fallback
 families when adapting the receiver. Do not force native TAA and an external
 temporal upscaler on simultaneously during comparison.
+
+The pin's buildshaders.bat explicitly builds the checked-in
+`GTAIV.EFLC.FusionShaders-temp` tree until the submodule catches up. Its shader
+submodule is a8514056851f60b9332d772f37d536be9bc61883; that separate archive was
+also downloaded (SHA-256788fa71b6e74fb5cce9c81bf904bbf069ab5ecdf109b8eea8901c40a9e11b7a9).
+Do not mistake the submodule alone for the shaders shipped by this Actions build.
+
+## Receiver392 experiment
+
+The modern point-shadow receiver and accepted receiver use the same binding
+table. The experiment runs the modern native lighting, projection/fade and
+depth output, then the retained reachable vehicle and pedestrian/prop fallback
+bodies. The existing equivalent16-tap PCF loop reduces static size without
+changing tap order or reduction. No new textures, renderer or shadow-map bank
+is introduced. An unreferenced old native-only leaf is omitted; retained fallback
+bodies are unchanged. The prototype assembles to560 conservative static slots.
+
+Differential execution of actual disassembled programs passed192 neutral cases
+(162 with nonzero native RGB), including software filtering and perspective/fade
+settings.96 active fallback cases passed against the unshared modern receiver
+plus the same fallback bodies, using the compiled production bank/auxiliary
+packer;36 changed RGB. A changed-sample-order mutant was detected. These are
+synthetic CPU tests, not hardware comparison-sampler or rendered-pixel proof.
+
+An owned hidden device using the current installed proxy/DXVK chain reports
+32768 PS3 slots, accepts the560-slot program, returns identical GetFunction
+bytecode, and refuses an invalid-version mutant. The standalone helper made
+zero Draw/Present calls and changed no game files. This verifies device bytecode
+admission only, on the current chain;560 exceeds the512-slot minimum and cannot
+be claimed portable without a device-capability guard and testing.
+
+`AppendReceiver392.py` appended the experimental program/technique to a separate
+modern FXC container. All21 upstream vertex records,41 pixel records,19 original
+techniques and parameter bytes remain identical. The appended technique is
+`lightVolumeShadowTexPointLiberty392`, private pixel42; its game binding still
+requires a validated adapter. Bytecode SHA-256
+e2b214aa3b8828db524601c944a3173c6c85d8817ba9f8ee6af513fd16663970;
+container54f3ac57572e4284368ae0967a4f586223093aef8f39db8fcc2ec62477ea5bbc.
+Nothing from this experiment is installed or a supported release candidate.
+
+Rejected intermediate attempts are retained locally: the first donor-tail
+boundary assumed unoptimized syntax and safely refused; the next assembly
+refused an unreferenced native-only leaf. A first randomized equivalence fixture
+produced only black native RGB and was rejected as insufficient. Revised finite,
+illuminated fixtures produced nonzero RGB and the results above. No failed test
+was relabeled as passing and no runtime safety check was weakened.
 
 ## Qualification gates
 
