@@ -1,0 +1,41 @@
+{
+  "repository": "https://github.com/violetfrost/gtaiv-scripthook-sdk",
+  "commit": "c2a3b386356172aa2132b36a88bef40b0ed7f239",
+  "copyright": "Copyright (C) 2009 Aru",
+  "license": "ScriptHook/ScriptHook-License.txt",
+  "purpose": "Original SDK headers required by separate opt-in scene test helper; not linked into Liberty Shadows ASI",
+  "files": [
+    {
+      "path": "Game.h",
+      "sha256": "bcea67764463c60ad20fd0bbbd9456b9fbf27f73e6f82c6d428e3e936fa0625b"
+    },
+    {
+      "path": "GameTypes.h",
+      "sha256": "bb58d08a200416f56f1249c0936a050533e3cfb791ba36670ba7343fc26831fc"
+    },
+    {
+      "path": "NativeContext.h",
+      "sha256": "32e1799b96dec4ed5367c4219b3fb9a736ebd334d6f0eff4e53d39519a71525b"
+    },
+    {
+      "path": "ScriptHook-License.txt",
+      "sha256": "73cc112ef8cd8857ddb84be0436d5ea8caae0c9058d1a5116eec33f721bc028b"
+    },
+    {
+      "path": "ScriptHookManager.h",
+      "sha256": "3eb2842e795ab05c5e6fa3110286ccb005d12e9e996c36ead029b38b0f30e3dc"
+    },
+    {
+      "path": "ScriptThread.h",
+      "sha256": "daa21f2047f27f11c943bb3689ed60ab533f283d5210068689327ee5dee1965d"
+    },
+    {
+      "path": "Service.h",
+      "sha256": "7dc0af9b0138fc18c18cb3368883a8eb9405a2a61519f2a7e9da3490cb6a8150"
+    },
+    {
+      "path": "Types.h",
+      "sha256": "e3aee9d36ad3e08f62651a584d835769457cbf62926d6631ee3bb405643613ee"
+    }
+  ]
+}

@@ -119,6 +119,24 @@ int main(){
  assert(Split(input127));assert(submissions127.size()==dimBegin164+2);
  float total164=0;for(size_t j=dimBegin164;j<submissions127.size();++j){float side164{};std::memcpy(&side164,&submissions127[j].words[7],4);total164+=side164;assert(side164==intensity*.5f);}
  assert(total164==8*.85f);intensity=8;std::memcpy(&input127[7],&intensity,4);
+ // Modern upstream has already applied player range/brightness and can clear
+ // the shadow bit. Actual production Split must retain those results, including
+ // opaque room/mask payload and both attachment-derived lamp positions.
+ for(int modernFlags:{0x100,0x104,0x500,0x504}) {
+  const auto start394=submissions127.size();input127[2]=modernFlags;
+  const float upstreamIntensity394=8.f*1.2f,upstreamRadius394=75.f*1.5f;
+  std::memcpy(&input127[7],&upstreamIntensity394,4);std::memcpy(&input127[10],&upstreamRadius394,4);
+  if(!(modernFlags&4))assert(!Split(input127)); // Legacy contract unchanged.
+  assert(SplitAfterUpstream394(input127));assert(submissions127.size()==start394+2);
+  float sum394=0;
+  for(size_t j=start394;j<submissions127.size();++j) {
+   const auto& words=submissions127[j].words;
+   for(unsigned i=0;i<16;++i)if(i!=5&&i!=7&&i!=15)assert(words[i]==input127[i]);
+   float half394{};std::memcpy(&half394,&words[7],4);sum394+=half394;
+  }
+  assert(sum394==upstreamIntensity394);
+ }
+ input127[2]=0x504;std::memcpy(&input127[7],&intensity,4);
  auto active=Light127(keys[0]),before=active;PromoteNativeWorld(&active,1);assert(!memcmp(&active,&before,sizeof(active)));
  const auto queriesBefore=collisionQueries127;assert(Split(input127));assert(collisionQueries127==queriesBefore);
  lampRegistry.Free(identity.pool,identity.owner,identity.slot);assert(publishedKeys127.Contains(KeyBase127(),keys[0]));Stripped127(keys[0]);

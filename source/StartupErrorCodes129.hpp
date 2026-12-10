@@ -2,7 +2,7 @@
 #include <array>
 #include <string_view>
 namespace startup_conflict129 {
-inline constexpr std::array<std::string_view,371> KnownStartupErrors129{{
+inline constexpr std::array<std::string_view,383> KnownStartupErrors129{{
  "FusionFix_callback_code_changed",
  "FusionFix_code_modified",
  "activation_incomplete",
@@ -218,6 +218,18 @@ inline constexpr std::array<std::string_view,371> KnownStartupErrors129{{
  "model_reference189_native_guard",
  "model_reference189_prepare",
  "model_shadow_key_storage_invalid",
+ "modern_submission_binding_out_of_range",
+ "modern_submission_camera_components_disagree",
+ "modern_submission_getref_disagrees",
+ "modern_submission_installed_roles_disagree",
+ "modern_submission_live_code_or_constants_changed",
+ "modern_submission_native_binding_disagrees",
+ "modern_submission_native_target_disagrees",
+ "modern_submission_native_target_invalid",
+ "modern_submission_player_scales_changed",
+ "modern_submission_setting_name_disagrees",
+ "modern_submission_static_settings_alias",
+ "modern_submission_traffic_range_invalid",
  "native_base_store_change_or_protection_restore_failed",
  "native_base_store_not_image_data",
  "native_base_store_protection_failed",

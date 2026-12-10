@@ -18,7 +18,7 @@ projection66_extract(PROJECTION66_COPY_SOURCE "__declspec(noinline) bool CopyLoc
 projection66_extract(PROJECTION66_SOURCE "bool CopyPacket(" "bool CanReplaceModelSubmission(" "projection66-read-extracted.inc")
 projection66_extract(PROJECTION66_SOURCE "using DiagnosticPacket199C=" "void Publish()" "projection66-queue-extracted.inc")
 projection66_extract(PROJECTION66_SOURCE "uint32_t Intern(" "// Exact native thiscall" "projection66-intern-extracted.inc")
-projection66_extract(PROJECTION66_COPY_SOURCE "bool Collision(" "bool Split(" "projection66-collision-extracted.inc")
+projection66_extract(PROJECTION66_COPY_SOURCE "bool Collision(" "bool SplitPacket394(" "projection66-collision-extracted.inc")
 file(READ "${CMAKE_CURRENT_SOURCE_DIR}/traffic-signal-observer.inc" PROJECTION66_TRAFFIC_SOURCE)
 projection66_extract(PROJECTION66_TRAFFIC_SOURCE "uint32_t KeyCollision(" "bool PlayerPosition(" "projection66-collision-key-extracted.inc")
 add_executable(native-projection-intern66-tests tests/native-projection-intern66-tests.cpp)

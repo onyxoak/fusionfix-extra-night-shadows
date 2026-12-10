@@ -44,3 +44,31 @@ version mutant. It draws/presents nothing; success is not a GPU execution,
 frame-time, gameplay, native TAA/DLAA or visual shadow test. The current prototype
 needs560 static slots; never weaken validation to accommodate it on an
 insufficient device. Numerical test reports keep hardware-sampling limits explicit.
+
+Submission394 builds from an x86 MSVC developer prompt:
+
+```
+tools\compatibility\BuildSubmission394.cmd
+build-compat394\TestNativeSubmission394.exe <official-e9475a7-FusionFix.asi>
+python -B tools/compatibility/TestFusionCfg394.py
+```
+
+The submission fixture maps owned memory, skips compiler TLS initialization only
+inside that fixture, and executes official forwarding/scaling bodies against
+owned settings/continuations. It never loads the ASI or accesses GTA IV. See
+[submission394](../../docs/submission394.md) for the1440 cases' limits and remaining
+manager/owner/cache/runtime gates. CMake's `COMPAT394_FUSION` adds this fixture
+to the full regression run.
+
+`MigrateFusionCfg394.py --help` creates new independent cfg/report files and
+refuses existing outputs. Supply `--legacy-cfg` when present: valid values there
+take precedence over the old INI. Unmapped/invalid keys are reported and upstream
+defaults are explicit. The override selects Vulkan, uncapped FPS, visible Start
+menu and requested native AA. Stock resolution/traffic still need actual menu
+verification. Keep original settings and disable external temporal AA only in
+the independent control install. This is a test utility, not a complete migration
+promise for every historical setup.
+
+The separate opt-in [scene helper](../runtime/README.md) provides21:00 conditions,
+drive/park/view controls and native readbacks. SDK notices remain separate;
+the helper is not linked into the mod or included in its installation package.

@@ -120,6 +120,10 @@ was relabeled as passing and no runtime safety check was weakened.
 
 ## Qualification gates
 
+See [submission394](submission394.md) for the new callback discovery/forwarding
+tests, prepared inactive runtime path, public settings API and staged independent
+control. These additions do not complete the runtime gates below.
+
 | Gate | Verified status |
 | --- | --- |
 | Pinned upstream artifact identity/source correspondence | Fixed and verified (offline pin only) |

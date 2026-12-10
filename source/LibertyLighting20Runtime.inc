@@ -132,9 +132,12 @@ bool Collision(uint32_t key) noexcept {
  for(unsigned i=0;i<7;++i)if(*reinterpret_cast<const uint32_t*>(game+fusionfix::shadows::ce::allocation::DynamicPassFirstPositionRva+i*0x110+0x30)==key)return true;
  return false;
 }
-bool Split(const std::array<int,16>& input) noexcept {
+bool SplitPacket394(const std::array<int,16>& input,bool afterUpstream) noexcept {
  if(!dualActive.load(std::memory_order_acquire)||!invocation.valid||invocation.frame!=*CShadows::pFrameCounter||
-    uint32_t(input[15])!=invocation.owner||input[1]!=2||(uint32_t(input[2])!=0x504&&uint32_t(input[2])!=0x104))return false;
+    uint32_t(input[15])!=invocation.owner||input[1]!=2)return false;
+ const auto flags=uint32_t(input[2]);
+ const bool eligible=afterUpstream?((flags&~4u)==0x500u||(flags&~4u)==0x100u):(flags==0x504u||flags==0x104u);
+ if(!eligible)return false;
  liberty20::VehicleIdentity fresh{};
  if(!Vehicle(invocation.owner,fresh)||!(fresh==invocation.identity)){++fallbacks;return false;}
  if(registryLock.test_and_set(std::memory_order_acquire)){++contentions;return false;}
@@ -164,6 +167,12 @@ bool Split(const std::array<int,16>& input) noexcept {
    CShadows::gStableHeadlightShadow.PrepareFrame();CShadows::gStableHeadlightShadow.submitted.Record(keys[side],invocation.frame);}
  }
  ++splitPairs;if(uint32_t(input[2])==0x504)++playerPairs;return true;
+}
+bool Split(const std::array<int,16>& input) noexcept {return SplitPacket394(input,false);}
+bool SplitAfterUpstream394(const std::array<int,16>& input) noexcept {
+ // A modern upstream callback may already have cleared dynamic-shadow bit4.
+ // Preserve its illumination and eligibility while retaining the dual lamps.
+ return SplitPacket394(input,true);
 }
 void PromoteNativeWorld(rage::CLightSource* lights,uint32_t count) noexcept {
  if(count>4096||!lights)return;

@@ -38,13 +38,26 @@ confirmation and required termination of that authenticated game process.
 Its shutdown is an unresolved stability observation, not a clean pass. The
 21:00 process reached gameplay successfully; long-session/exit checks remain.
 
+### Second21:00 control
+
+A second quiet21:00 control at `20261210T152956275224Z` measured63.4198 average
+and29.3206 for1% low:1901 intervals,mean15.7679ms,p9518.2329ms,p9928.9271ms,
+maximum67.6794ms. CSV SHA-256
+`7d4140a706e57c6c2f01da26438597f2de90093ac8842cdf3d8bcd583387c92d`.
+Fresh native clock/weather readbacks bracketed timing,300 foreground checks
+passed and within-run pose/view/projection differences were0. Both images were
+reviewed; traffic was differently congested. The normal accepted mod was still
+running. This is baseline variation, not a candidate gain. Comparison admission
+and the wider worst-case scene sweep remain pending.
+
 ## Historical18:00 observations
 
 Accepted2.1.0/candidate389 with official stable FusionFix5.1.2, CE1.2.0.59 and
 DXVK/Vulkan. Settings:2560x1440, uncapped, VSync off, High, both fallback families,
 stock shadow/night-shadow VeryHigh, view55/detail57, traffic100,18:00/Sunny.
 Remaining graphics retained. Native AA off with the existing external DLSS-IV
-setup; this is not a native TAA/DLAA qualification run.
+setup; the live DLSS-IV log confirms external DLAA (`quality=0`,upscaler=DLSS)
+and DXVK3.1.1. This is not a native FusionFix TAA/DLAA qualification run.
 
 Controlled Star Junction scene: original player, one temporary Banshee, fixed
 scripted camera, only the test car frozen. Pedestrians, traffic, lighting and

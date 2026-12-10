@@ -72,3 +72,11 @@ Special thanks to **Alexey (MrBulkinAleksey)** for the pedestrian and prop shado
 fallback, alongside his original vehicle fallback. Adapted and integrated by
 OnyxOak. See `licenses/Proxy278-attribution.txt` for source revisions and retained
 upstream notices. Current corresponding source: `Libertys-Shadows-2.1.0-source.zip`.
+
+## Separate development helper
+
+`tools/runtime` is an opt-in testing tool, separate from the mod ASI and release
+installation. It uses original ScriptHook SDK headers by Aru (2009), with their
+license and source-mirror revision retained in its vendor folder. The SDK's
+non-commercial terms apply there; those headers are not relicensed as original
+Liberty's Shadows work and are not linked into the mod ASI.

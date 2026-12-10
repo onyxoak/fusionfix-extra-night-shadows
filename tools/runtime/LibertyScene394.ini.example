@@ -1,0 +1,17 @@
+[scene]
+; Opt-in only. Set the exact absolute GTAIV.exe path for the test installation.
+Enabled=0
+GameExecutable=
+X=-230.9
+Y=267.3
+Z=15
+Heading=180
+Model=0xc1e908d2
+Hour=21
+Minute=0
+CameraDistance=7
+CameraHeight=2
+CameraPitch=-7
+CameraFov=60
+Speed=0
+Action=inspect

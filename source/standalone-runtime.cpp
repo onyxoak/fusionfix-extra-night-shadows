@@ -3,6 +3,7 @@
 #include "FusionBackendLease130.hpp"
 #include "FusionBackendGuard130.hpp"
 #include "FusionDiscovery218.hpp"
+#include "ModernSubmissionFlow394.hpp"
 #include "BackendVersions213.hpp"
 #include "FusionHooks213.hpp"
 #include "BoxShaderIdentity216.hpp"
@@ -56,7 +57,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="2.1.0";
+constexpr char CandidateBuild32[]="candidate394";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -87,6 +88,7 @@ int32_t ownWidth=800,ownHeight=600;
 namespace Liberty20 {
  extern bool dualRequested,worldRequested;
  bool Split(const std::array<int,16>&) noexcept;
+ bool SplitAfterUpstream394(const std::array<int,16>&) noexcept;
  void PromoteNativeWorld(rage::CLightSource*,uint32_t) noexcept;
  void Result() noexcept;
  void Render(uint32_t,uint32_t,uint32_t,bool) noexcept;
@@ -467,6 +469,7 @@ void ResolveGame() {
 }
 #define SUBMIT_ARGS int a1,int a2,uint32_t flags,int a4,int a5,int a6,int a7,int a8,int a9,int a10,int a11,int a12,int a13,int a14,int a15,int key
 #define SUBMIT_PASS a1,a2,flags,a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,key
+#include "ModernSubmission394Runtime.inc"
 void __cdecl Player(SUBMIT_ARGS){if(!addonActive.load(std::memory_order_acquire)){playerSubmit.ccall<void>(SUBMIT_PASS);return;}if(Liberty20::Split({a1,a2,int(flags),a4,a5,a6,a7,a8,a9,a10,a11,a12,a13,a14,a15,key}))return;CShadows::StoreStaticShadowPlayerDriving(SUBMIT_PASS);}
 void __cdecl NPC(SUBMIT_ARGS){if(!addonActive.load(std::memory_order_acquire)){npcSubmit.ccall<void>(SUBMIT_PASS);return;}
  if(a2==2&&flags==0x104&&TailLight20::CasterOwner(uint32_t(key))){CShadows::hbStoreStaticShadow.fun(SUBMIT_PASS);return;}
