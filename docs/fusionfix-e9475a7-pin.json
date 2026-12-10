@@ -1,0 +1,19 @@
+{
+  "commit": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "date": "2026-12-09T06:07:58Z",
+  "tree": "83fa7ddaa95a14b4b4d89778995f347effec8d0c",
+  "forensic_response_requested_commit": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "correction": "Cached Git trees response sha identifies requested commit, not resolved tree. Source bytes checked below.",
+  "source_checks": [
+    {
+      "forensic_matches": true,
+      "file": "source\\nightshadows.ixx",
+      "sha256": "43ac1b51bbff374b6d44b4825eb4a0ffa3dc4759f5200a344e41f99473c8a393"
+    },
+    {
+      "forensic_matches": true,
+      "file": "source\\temporal.ixx",
+      "sha256": "3ec0ae851aa63aa73078cbefced2fadc4ca92f91e437bc61a4629eb6503dfac7"
+    }
+  ]
+}

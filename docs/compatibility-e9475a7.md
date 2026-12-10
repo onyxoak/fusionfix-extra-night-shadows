@@ -1,0 +1,99 @@
+# Modern FusionFix compatibility investigation
+
+Development branch: `compatibility/ff-e9475a7`. Production remains accepted
+2.1.0/candidate389. This branch is incomplete and must not be installed as a
+release. The target below is an Actions build, not a newer official stable release.
+
+## Reproducible upstream pin
+
+- Repository: https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix
+- Commit: `e9475a748b5d4c74de4e4a0e8858282ba648653f`
+- Tree: `83fa7ddaa95a14b4b4d89778995f347effec8d0c`
+- Official successful workflow: https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix/actions/runs/48241317178
+- Full package artifact: `16255620324`, SHA-256
+  `bc4af4c5fbdf09388f095ee74f448666c358422771f1e30cac115d973d74ae2e`.
+- Extracted official ASI SHA-256:
+  `08eda94d9f2f80e76a0e1fed41e382d9aee56bd62c85d78eb33ad02e332ae43c`.
+- Source archive SHA-256:
+  `9cf62243d9a0276331d2a3e16118484beb41b73be910ae1f2626f0f8a9943cfa`.
+
+The forensic nightshadows and temporal source copies match the pinned source
+bytes. The cached Git trees response's `sha` identifies its requested commit;
+it is not a second, contradictory tree identity. The stable release API still
+identifies v5.1.2. Keep the two compatibility lanes separate.
+
+## Hook and resource ownership
+
+| Area | Accepted Liberty's Shadows path | Pinned FusionFix path / consequence |
+| --- | --- | --- |
+| Submission | Authenticates two player and two traffic call sites, then chains their callbacks | Still redirects player/traffic calls, but callback bodies and their dependencies changed. Discover actual installed owner and ABI; never overwrite an unknown relay. |
+| Selection | CE selector RVA `5277F0`, distance `527CB8`, comparison `527D7B`, pre-cache `527DFC`, cache result `527E29` | Wraps CWarpShadow::Update; adds screen/radius weighting, visible-light preference, ownership hysteresis, release fading and cut recovery. The old independent priority/eviction policy must not fight it. |
+| Cache | Several CE readers and policies assume eight cache entries at the old native storage | Native manager allocates sixteen entries, six-column atlas; eight slot records include cache-generation slot0 and seven live slots1..7. Discover relocated storage/count/layout rather than extending old loops blindly. |
+| Projection | Private local-depth, receiver and cache policies form a paired contract | Perspective is only for eligible uncached per-frame spotlight slots; cache-generation and overlays stay warped. Reused tan-half-FOV is reset. Importing the projection alone is invalid. |
+| Render submission | Native draw-list/vehicle/flags callback leases and fixture exclusions | New render-list exclusions, vehicle/self-shadow handling, still-shadow skipping and static-geometry admission overlap these responsibilities. Only one manager may own native slot selection. |
+| Receiver/shader parameters | Older deferred-light programs with proxy/self-shadow fallback modifications and optional isolated receiver | Modern StartShader/SetMatrix/SetVector integration and PS c205 carry slot fade/projection type. Replacing the receiver with the old program would drop those semantics. |
+| Deferred materials | Full older FXC files include added `wd_local_*` techniques | Modern deferred VS/PS write previous transforms and motion to COLOR3. Preserve original modern ordinary techniques and append only compatible private depth techniques. |
+| Lifecycle | Existing guarded copier, pool-size and settings callbacks | Most old callback signatures no longer match. Validate new initialization and ownership before enabling any hook. |
+
+`InspectFusion391.cpp` was compiled with x86 MSVC /W4 /WX and run against the
+official pinned ASI at bases `10000000` and `73000000`. Both refuse the old
+discovery contract with `fusionfix_integration_player_code_not_found`. Only the
+dimensions and list callback patterns match; the other required old patterns
+do not. This is an offline finding, not an observed startup of this revision.
+No safety check was relaxed.
+
+## Shader migration implemented so far
+
+The existing bounded FXC reader found differences in all27 qualified rigid
+material files. `AppendPrivate391.py` now starts from each modern upstream file
+and appends only `wd_local_draw` and `wd_local_masked_draw`. It checks each private
+binding's declaration and refuses duplicate techniques, malformed records and
+count overflow. Existing upstream fragments including bindings, parameter bytes
+and technique bytes remain identical. Existing upstream temporal outputs and
+their program indices therefore survive this offline transformation.
+
+Generated27 experimental materials; installed none. The private depth programs'
+projection/resource contract still needs authentication against the modern
+runtime. The deferred lighting receiver and fallback integration are unfinished;
+this material overlay alone is not a compatibility fix.
+
+`AuditMotion391.py` disassembled the official and installed `gta_default.fxc`:
+six modern deferred passes read c240..243 previous transforms; four read PS
+c200/c201 motion constants. None of the corresponding six installed passes
+read either set. This establishes a missing modern shader contract in the old
+package, not a verified cause of every temporal-AA complaint. The additive
+material output preserves the exact modern programs containing those reads.
+
+Modern motion contract: COLOR3 R=stencil, GB=current-minus-previous texture
+coordinates, A=original stencil alpha; VS c240..246, PS c200..201. See upstream
+`shaders/MotionVectors.md` and `source/temporal.ixx`. Native shadow fade/projection
+uses PS c205. Preserve those contracts and both Liberty's Shadows fallback
+families when adapting the receiver. Do not force native TAA and an external
+temporal upscaler on simultaneously during comparison.
+
+## Qualification gates
+
+| Gate | Verified status |
+| --- | --- |
+| Pinned upstream artifact identity/source correspondence | Fixed and verified (offline pin only) |
+| Legacy callbacks safe to reuse unchanged | Unresolved; audit rejects them |
+| Additive material transformation preserves upstream bytes | Fixed and verified (offline transformation only) |
+| Native shadow manager integration and both fallback families | Unresolved |
+| Native TAA/DLAA, DXVK, external DLSS-IV comparison | Not yet tested on pinned revision |
+| Highway cutoff, Westminster tunnel, interiors, Bahama Mamas and other halos | Not yet tested on pinned revision |
+| Matched baseline/candidate performance and long sessions | Not yet tested |
+
+Each scene needs matched pose, actual rendered camera, weather/time/graphics,
+temporal sequences and per-frame ownership/projection evidence. A build or a
+successful initialization does not satisfy these gates. Do not merge into
+production or package a supported release until the runtime gates pass.
+
+## Attribution
+
+FusionFix: ThirteenAG and contributors, GPL-3.0; FusionShaders: Parallellines0451
+and contributors, GPL-3.0. Liberty's Shadows' existing MrBulkinAleksey/Alexey
+proxy-shadow attribution, SafetyHook and Zydis notices remain intact. New tools
+reuse this repository's FXC reader and qualified private shader donor files.
+No upstream authorship claim is made and no upstream copyright/license is
+removed. Retain original notices and corresponding source for any distributed
+derived shader/ASI package. The upstream package is kept separately for tests.
