@@ -1,7 +1,11 @@
 {
-  "version": "2.1.0",
-  "asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
-  "corresponding_source_sha256": "a5b9724099c3b5691cdac3cfa27a6c5b0c122afe5686a60f8cec6324ded66671",
-  "source_files": 953,
-  "full_config": "config/OnyxOak.ExtraNightShadows.ini"
+  "version": "2.1.1-dev",
+  "candidate": 390,
+  "status": "Development snapshot; rendering fixes and runtime qualification incomplete",
+  "asi_sha256": "a1ab65d461a9ec5b6599c802bae38ad9ec71a9915de28816b29a7735f8b9c4e9",
+  "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
+  "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
+  "regressions": "217/217 passed; header diagnostics added; not a visual pass",
+  "binary_build_log_label": "2.1.0 inherited; artifact is identified by candidate receipt and SHA256",
+  "support_collector_sha256": "6bf90a0df80dcb18f0ccb74ba85f3150f21e841b6ac6bed95bfbe7ef18df8120"
 }

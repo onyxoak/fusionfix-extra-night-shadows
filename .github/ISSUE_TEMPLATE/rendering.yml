@@ -1,0 +1,24 @@
+name: Lighting or shadow problem
+description: Report incorrect lighting, flicker, cutoff or compatibility problems
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What went wrong?
+      description: What did you expect? Did illumination disappear, or only its shadow?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Location and steps
+      description: Include location, time/weather, camera and whether you were walking or driving.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Support ZIP and screenshot or clip
+      description: Run Collect-Support.cmd if available. Review the ZIP before attaching it here. For flicker, show a short clip with the affected road or floor visible. If you cannot collect a ZIP, give game, mod, FusionFix, renderer and AA versions plus preset and other ASIs.
+    validations:
+      required: true

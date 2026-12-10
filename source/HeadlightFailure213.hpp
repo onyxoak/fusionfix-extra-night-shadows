@@ -3,6 +3,22 @@
 #include "StartupConflict129.hpp"
 // Failure-only evidence. This never changes the validator's acceptance.
 namespace headlight_failure213 {
+// Header refusals have no instruction mismatch. Report them separately so an
+// incompatible/truncated image is not mistaken for a callback ownership conflict.
+inline const char* HeaderFailure(std::span<const uint8_t> image,uintptr_t base) noexcept {
+ using namespace fusionfix::shadows::ce;
+ if(image.size()<ImageSize)return "mapped_image_too_small";
+ if(image.size()>UINT32_MAX)return "mapped_image_too_large";
+ if(base>UINT32_MAX-(image.size()-1))return "mapped_address_range_invalid";
+ if(image[0]!='M'||image[1]!='Z')return "dos_signature_invalid";
+ const auto pe=Read32(image.data()+0x3c);
+ if(pe>image.size()-0x80)return "pe_header_out_of_bounds";
+ if(Read32(image.data()+pe)!=0x4550)return "pe_signature_invalid";
+ if(image[pe+4]!=0x4c||image[pe+5]!=1)return "machine_not_x86";
+ if(image[pe+24]!=0x0b||image[pe+25]!=1)return "optional_header_not_pe32";
+ if(Read32(image.data()+pe+24+56)!=image.size())return "mapped_size_header_mismatch";
+ return nullptr;
+}
 inline startup_conflict129::Mismatch Inspect(std::span<const uint8_t> image,uint32_t base){
  using namespace fusionfix::shadows::ce;
  auto check=[&](uint32_t at,std::span<const uint8_t> expected){

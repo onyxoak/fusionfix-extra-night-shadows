@@ -1,5 +1,7 @@
 # Liberty's Shadows — 2.1.0
 
+Maintenance branch: see [verification status](docs/maintenance-390.md) and [support tools](support/README.md). This is not a qualified new release; accepted 2.1.0 remains the rollback.
+
 Expanded dynamic nighttime shadows for GTA IV, created and maintained by **OnyxOak** with OpenAI Codex development assistance.
 
 - [Nexus downloads, comparisons and support](https://www.nexusmods.com/gta4/mods/1459)

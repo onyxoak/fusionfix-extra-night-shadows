@@ -831,6 +831,8 @@ void Install() {
   const auto mismatch=headlight_failure213::Inspect(image,uint32_t(game));
   if(mismatch.valid){std::lock_guard lock(startupMismatchMutex129);if(!startupMismatch129.valid)startupMismatch129=mismatch;}
   RecordStartupExtra213("headlight_validation_failed=1 core_hooks_not_installed=1");
+  if(const auto reason=headlight_failure213::HeaderFailure(image,game))
+   RecordStartupExtra213(std::string("headlight_header_failure=")+reason+" mapped_image_bytes="+std::to_string(image.size())+" required_minimum_bytes="+std::to_string(fusionfix::shadows::ce::ImageSize));
   if(mismatch.valid)for(const auto site:{fusionfix::shadows::ce::SubmitRva,0x63dfeau,0x63e1cau,0x63dfffu,0x63e1dfu}){
    if(mismatch.rva>=site&&mismatch.rva<site+5&&uint64_t(site)+5<=image.size()&&(image[site]==0xe9||image[site]==0xe8))RecordStartupExtra213(CallbackOwner213(uint32_t(game+site+5+U32(image.data()+site+1))));
   }
