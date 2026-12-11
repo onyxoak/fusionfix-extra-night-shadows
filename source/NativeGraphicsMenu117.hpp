@@ -67,9 +67,28 @@ inline bool Label123(const Option& row,std::string_view expected) noexcept {
 inline bool Spacer123(const Option& row) noexcept {
  return row.action==0&&row.label[0]==0&&row.preference==0&&row.scaler==0&&row.display==100;
 }
+// Modern FusionFix groups the AA controls into its Display-backed advanced
+// page. Authenticate the untouched native neighbours, including across a
+// failed private-row write, so contained rollback remains possible.
+inline bool ModernContext406(std::span<const Option> rows,size_t at) noexcept {
+ if(at!=5||rows.size()<7)return false;
+ constexpr std::array<std::string_view,5> labels{"MO_DOF","Antialiasing","Bloom","Motion Blur","Depth of Field"};
+ for(size_t i=0;i<labels.size();++i)if(rows[i].action!=1||!Label123(rows[i],labels[i]))return false;
+ return rows[6].action==1&&Label123(rows[6],"Volumetric Fog");
+}
+inline bool ModernSpacer406(const Option& row) noexcept {
+ return row.action==0&&Label123(row,"FFGAP013")&&row.preference==0&&row.scaler==0&&row.display==100;
+}
+template<class Memory> bool Graphics406(Memory& memory,const Screen32& screen) noexcept {
+ if(Graphics(screen))return true;
+ constexpr std::array<char,16> header{'M','H','_','D','I','S'};
+ if(std::memcmp(screen.header,header.data(),header.size())||!ArrayValid(screen.options)||screen.options.count<8)return false;
+ std::array<Option,7> prefix{};
+ return memory.Read(screen.options.data,prefix.data(),sizeof(prefix))&&ModernContext406(prefix,5);
+}
 inline bool SpacerContext123(std::span<const Option> rows,size_t at) noexcept {
- return at>0&&at+1<rows.size()&&rows[at-1].action==1&&rows[at+1].action==1&&
-  Label123(rows[at-1],"Antialiasing")&&Label123(rows[at+1],"Volumetric Fog");
+ return ModernContext406(rows,at)||(at>0&&at+1<rows.size()&&rows[at-1].action==1&&rows[at+1].action==1&&
+  Label123(rows[at-1],"Antialiasing")&&Label123(rows[at+1],"Volumetric Fog"));
 }
 struct Plan {std::array<Option,RowLimit> rows{};uint16_t count{},first{};bool already{};};
 inline std::optional<Plan> MakePlan(std::span<const Option> original,bool ownedGeneration=false) noexcept {
@@ -87,7 +106,7 @@ inline std::optional<Plan> MakePlan(std::span<const Option> original,bool ownedG
   std::copy(original.begin(),original.end(),plan.rows.begin());plan.count=uint16_t(original.size());plan.first=uint16_t(first);plan.already=true;return plan;
  }
  size_t replacement=original.size();
- for(size_t i=1;i+1<original.size();++i)if(Spacer123(original[i])&&SpacerContext123(original,i)){
+ for(size_t i=1;i+1<original.size();++i)if((Spacer123(original[i])||(ModernSpacer406(original[i])&&ModernContext406(original,i)))&&SpacerContext123(original,i)){
   if(replacement!=original.size())return {};replacement=i;
  }
  if(replacement==original.size())return {}; // Refuse unknown layouts; never add an overflowing row.
@@ -99,7 +118,7 @@ struct Receipt {
  bool active{};
  template<class Memory> std::optional<Control> Own(Memory& memory,uint32_t currentScreen,uint64_t currentGeneration,unsigned row) const noexcept {
   if(!active||screen!=currentScreen||generation!=currentGeneration||row<first||row>=unsigned(first)+PublishedControlCount121)return {};
-  Screen32 now{};if(!Range(screen,sizeof(now))||!memory.Read(screen,&now,sizeof(now))||!Graphics(now)||!(now.options==array)||!ArrayValid(now.options))return {};
+  Screen32 now{};if(!Range(screen,sizeof(now))||!memory.Read(screen,&now,sizeof(now))||!Graphics406(memory,now)||!(now.options==array)||!ArrayValid(now.options))return {};
   const auto control=PublishedControl121(row-first);const auto expected=Row(control);Option actual{};
   const auto address=uint64_t(array.data)+uint64_t(row)*sizeof(Option);
   if(address>UINT32_MAX||!memory.Read(uint32_t(address),&actual,sizeof(actual))||std::memcmp(&actual,&expected,sizeof(actual)))return {};
@@ -117,14 +136,14 @@ struct PublishResult {Publication result=Publication::Refused;Receipt receipt{};
 template<class Memory,class Append>
 PublishResult Publish(Memory& memory,uint32_t screenAddress,uint64_t generation,bool ownership, bool ownedGeneration,Append&& append) noexcept {
  PublishResult result{};if(!ownership||!generation||!Range(screenAddress,sizeof(Screen32)))return result;
- Screen32 screen{};if(!memory.Read(screenAddress,&screen,sizeof(screen))||!Graphics(screen)||!ArrayValid(screen.options))return result;
+ Screen32 screen{};if(!memory.Read(screenAddress,&screen,sizeof(screen))||!Graphics406(memory,screen)||!ArrayValid(screen.options))return result;
  std::array<Option,RowLimit> original{};
  if(!memory.Read(screen.options.data,original.data(),size_t(screen.options.count)*sizeof(Option)))return result;
  const auto plan=MakePlan(std::span(original).first(screen.options.count),ownedGeneration);if(!plan)return result;
  auto receipt=[&](const Array32& array){return Receipt{screenAddress,generation,array,plan->first,true};};
  if(plan->already){result.result=Publication::AlreadyPublished;result.receipt=receipt(screen.options);return result;}
  const auto before=screen.options;auto current=before;bool changed=false;
- auto readCurrent=[&](Screen32& actual){return memory.Read(screenAddress,&actual,sizeof(actual))&&Graphics(actual)&&actual.options==current&&ArrayValid(actual.options);};
+ auto readCurrent=[&](Screen32& actual){return memory.Read(screenAddress,&actual,sizeof(actual))&&Graphics406(memory,actual)&&actual.options==current&&ArrayValid(actual.options);};
  auto rollback=[&]() {
   Screen32 actual{};if(!readCurrent(actual)){result.result=Publication::OwnershipLost;return;}
   std::array<Option,RowLimit> observed{};
@@ -151,7 +170,7 @@ PublishResult Publish(Memory& memory,uint32_t screenAddress,uint64_t generation,
   if(plan->count!=before.count&&!memory.Write(countAddress,&before.count,sizeof(before.count))){result.result=Publication::OwnershipLost;return;}
   Screen32 restored{};std::array<Option,RowLimit> check{};
   auto restoredArray=current;restoredArray.count=before.count;
-  if(!memory.Read(screenAddress,&restored,sizeof(restored))||!Graphics(restored)||!(restored.options==restoredArray)||
+  if(!memory.Read(screenAddress,&restored,sizeof(restored))||!Graphics406(memory,restored)||!(restored.options==restoredArray)||
      !memory.Read(restoredArray.data,check.data(),size_t(before.count)*sizeof(Option))||std::memcmp(check.data(),original.data(),size_t(before.count)*sizeof(Option))){result.result=Publication::OwnershipLost;return;}
   result.result=Publication::RolledBack;
  };
@@ -164,7 +183,7 @@ PublishResult Publish(Memory& memory,uint32_t screenAddress,uint64_t generation,
   try{returned=append(screenAddress+uint32_t(offsetof(Screen32,options)),0);}
   catch(...){result.result=Publication::OwnershipLost;return result;}
   Screen32 after{};
-  if(!memory.Read(screenAddress,&after,sizeof(after))||!Graphics(after)||!ArrayValid(after.options)||after.options.count!=uint16_t(current.count+1)||after.options.capacity<current.capacity){result.result=Publication::OwnershipLost;return result;}
+  if(!memory.Read(screenAddress,&after,sizeof(after))||!Graphics406(memory,after)||!ArrayValid(after.options)||after.options.count!=uint16_t(current.count+1)||after.options.capacity<current.capacity){result.result=Publication::OwnershipLost;return result;}
   current=after.options;changed=true;
   const auto expected=uint64_t(current.data)+uint64_t(current.count-1)*sizeof(Option);
   if(expected>UINT32_MAX||returned!=uint32_t(expected)){rollback();return result;}

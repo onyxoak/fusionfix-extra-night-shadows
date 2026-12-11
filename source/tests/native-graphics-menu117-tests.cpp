@@ -63,6 +63,21 @@ void CheckOriginal(const Memory& memory,unsigned count=26) {
 }
 
 int main() {
+ // Captured modern FusionFix advanced-page contract. All native options stay
+ // byte-identical; only its named inert gap may become our quality control.
+ {
+  auto make=[](){auto m=Setup(18,50);auto s=m.Load<Screen32>(ScreenAddress);std::memset(s.header,0,16);std::memcpy(s.header,"MH_DIS",6);m.Store(ScreenAddress,s);
+   auto rows=Original(18);constexpr std::array<const char*,7> labels{"MO_DOF","Antialiasing","Bloom","Motion Blur","Depth of Field","FFGAP013","Volumetric Fog"};
+   for(size_t i=0;i<labels.size();++i){rows[i]={};rows[i].action=i==5?0:1;std::memcpy(rows[i].label,labels[i],std::strlen(labels[i]));}
+   rows[5].display=100;std::memcpy(m.bytes.data()+FirstData-ScreenAddress,rows.data(),rows.size()*sizeof(Option));return m;};
+  auto m=make();const auto before=m.bytes;const auto result=Run(m);assert(result.result==Publication::Published&&result.receipt.first==5&&m.appends==0);
+  for(size_t i=0;i<18;++i)if(i!=5)assert(!std::memcmp(m.bytes.data()+FirstData-ScreenAddress+i*sizeof(Option),before.data()+FirstData-ScreenAddress+i*sizeof(Option),sizeof(Option)));
+  assert(result.receipt.Own(m,ScreenAddress,1,5)==Control::Preset);assert(Run(m,true,true).result==Publication::AlreadyPublished);
+  for(const auto i:{0u,1u,2u,3u,4u,6u}){auto bad=make();auto row=bad.Load<Option>(FirstData+i*sizeof(Option));row.label[0]='?';bad.Store(FirstData+i*sizeof(Option),row);assert(Run(bad).result==Publication::Refused&&bad.writes==0);}
+  {auto bad=make();auto row=bad.Load<Option>(FirstData+5*sizeof(Option));row.preference=1;bad.Store(FirstData+5*sizeof(Option),row);assert(Run(bad).result==Publication::Refused&&bad.writes==0);}
+  {auto bad=make();auto s=bad.Load<Screen32>(ScreenAddress);s.header[0]='?';bad.Store(ScreenAddress,s);assert(Run(bad).result==Publication::Refused&&bad.writes==0);}
+  {auto bad=make();const auto saved=bad.bytes;bad.partialWrite=1;const auto failed=Run(bad);assert(failed.result==Publication::RolledBack&&bad.bytes==saved);}
+ }
  static_assert(sizeof(Option)==22&&sizeof(Screen32)==24&&sizeof(Array32)==8);
  for(size_t i=0;i<ControlCount;++i){const auto row=Row(Control(i));assert(row.action==127&&row.preference==-1&&row.display==100&&row.scaler==1);assert(Stamp(row)==Control(i));assert(Labels[i].size()<60);}
  assert(!Stamp(Row(Control::Count)));

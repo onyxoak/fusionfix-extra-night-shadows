@@ -48,9 +48,10 @@ thread_local InputRouter input;bool publishing{},blocked{};
 thread_local unsigned processDepth{};
 bool publicationLogged233{};
 using Fill=int32_t(__cdecl*)(int32_t);using Append=uint32_t(__thiscall*)(void*,int32_t);
-std::optional<unsigned> Slot(int32_t screen) noexcept {if(screen==49)return 0;if(screen==62)return 1;return {};}
+std::optional<unsigned> Slot(int32_t screen) noexcept {if(screen<0||screen>=63)return {};return screen==62?1u:0u;}
 std::optional<int32_t> Current() noexcept {
- int32_t s{};if(!active.load(std::memory_order_acquire)||!memory.Read(screenScalar,&s,4)||!Slot(s))return {};return s;
+ int32_t s{};if(!active.load(std::memory_order_acquire)||!memory.Read(screenScalar,&s,4)||!Slot(s))return {};
+ Screen32 screen{};if(!memory.Read(screenTables+uint32_t(s)*sizeof(Screen32),&screen,sizeof(screen))||!Graphics406(memory,screen))return {};return s;
 }
 uint32_t Address(int32_t s) noexcept{return screenTables+uint32_t(s)*sizeof(Screen32);}
 void UpdateValues() noexcept {
@@ -80,7 +81,7 @@ void OnFill(SafetyHookContext&) noexcept {
  frontendThread.compare_exchange_strong(unclaimed,thread,std::memory_order_acq_rel,std::memory_order_acquire);
  if(thread!=frontendThread.load(std::memory_order_acquire)||blocked||publishing)return;
  publishing=true;const auto slot=*Slot(*current);auto& previous=receipts[slot];auto& snapshot=snapshots[slot];Screen32 now{};
- if(memory.Read(Address(*current),&now,sizeof(now))&&Graphics(now)&&ArrayValid(now.options)){
+ if(memory.Read(Address(*current),&now,sizeof(now))&&Graphics406(memory,now)&&ArrayValid(now.options)){
   std::array<Option,RowLimit> rows{};
   const bool copied=memory.Read(now.options.data,rows.data(),size_t(now.options.count)*sizeof(Option));
   const bool same=previous.active&&previous.screen==Address(*current)&&previous.array==now.options;

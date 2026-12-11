@@ -1,0 +1,36 @@
+# Liberty's Shadows 2.1.1 development changelog
+
+Development preview; not a qualified public release.
+
+- Added a guarded integration for the pinned modern FusionFix renderer, with
+  upstream ownership of native shadow allocation, caching and fading.
+- Adapted additional model-light submission to FusionFix's wrapper and GTA IV's
+  native source classification while retaining memory and hook validation.
+- Updated the material/receiver pairing to preserve upstream rendering and
+  motion-vector programs alongside Liberty's Shadows' supplemental techniques.
+- Corrected the demonstrated temporal-AA startup interaction with ScriptHook.
+- Verified bounded native DLAA operation using FusionFix's official host and
+  NVIDIA runtime at native1440p. These third-party components are not bundled.
+- Restored the Liberty's Shadows quality control in the modern Advanced Graphics
+  menu, preserving the other native settings and legacy layout support.
+- Retained the dual-headlight, taillight, emergency, traffic-signal and eligible
+  environmental-light implementations, plus both established fallback systems.
+  Retention in code is not a claim that every feature is currently verified.
+- Extended repeatable scene capture, frame timing and private gameplay fixtures.
+
+User playtesting reports improved interiors and substantially smoother gameplay.
+Recorded fixed-view60-second results include native DLAA highway110.1FPS average /
+56.3FPS1%low. Earlier TAA observations: dense Star Junction69.5/39.3, highway107.9/
+55.2 and hospital177.2/98.6. Scenes and traffic differ; these are not matched
+performance gains over2.1.0, and missing shadows can reduce rendering work.
+
+Known regressions under investigation: missing police-lightbar shadows,
+traffic/neon shadows missing or appearing several seconds late, rapid shadow
+fade cycling and inconsistent plaza geometry shadows. The modern native night
+setting readout still reports unknown. Highway cutoff, Westminster tunnel,
+Bahama Mamas halos/stage lighting and broad legacy compatibility qualification
+remain incomplete. Do not replace the previous public release with this preview.
+
+The next release must preserve the public version's extra light families and
+caster geometry. FusionFix handles native facilities it can cover correctly;
+Liberty's Shadows extends those facilities and retains necessary fallbacks.

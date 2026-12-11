@@ -32,8 +32,47 @@ static float Number(const wchar_t* key,float fallback) {
 class Scene394 final:public ScriptThread {
  unsigned stage=0,car=0,oldCar=0,ped=0,player=0,cam=0,hour=0,minute=0,weather=0;
  ULONGLONG deadline=0,poll=0;float oldX=0,oldY=0,oldZ=0,oldHeading=0,x=0,y=0,z=0,heading=0;
- std::wstring lastAction;bool saved=false,simulationFrozen=false;
+ unsigned pendingModel{};
+ std::wstring lastAction;bool saved=false,simulationFrozen=false,following=false;
+ float followDistance=5.f,followHeight=1.5f,followPitch=-5.f;
+ void Follow(){
+  if(!following||!cam)return;
+  float cx{},cy{},cz{},angle{};Call("GET_CAR_COORDINATES",car,&cx,&cy,&cz);Call("GET_CAR_HEADING",car,&angle);
+  constexpr float radians=3.14159265358979323846f/180.f;
+  Call("SET_CAM_POS",cam,cx+std::sin(angle*radians)*followDistance,cy-std::cos(angle*radians)*followDistance,cz+followHeight);
+  Call("SET_CAM_ROT",cam,followPitch,0.f,angle);
+ }
+ void StopDriving(){following=false;Call("CLEAR_CHAR_TASKS",ped);}
  unsigned model=0xc1e908d2u; // SDK MODEL_BANSHEE.
+ unsigned RequestedModel() {
+  wchar_t text[64]{};GetPrivateProfileStringW(L"scene",L"Model",L"0xc1e908d2",text,64,ini);
+  wchar_t* end=nullptr;const auto value=_wcstoui64(text,&end,0);
+  if(end==text||*end||!value||value>UINT32_MAX)throw std::runtime_error("invalid vehicle model hash");
+  const auto result=static_cast<unsigned>(value);
+  if(!Call<bool>("IS_THIS_MODEL_A_CAR",result))throw std::runtime_error("fixture model is not a car");
+  return result;
+ }
+ void Colours() {
+  const auto first=GetPrivateProfileIntW(L"scene",L"Colour1",1,ini),second=GetPrivateProfileIntW(L"scene",L"Colour2",1,ini);
+  if(first>133||second>133)throw std::runtime_error("invalid fixture colour index");
+  Call("CHANGE_CAR_COLOUR",car,first,second);
+ }
+ void ReplaceFixture() {
+  if(!Call<bool>("HAS_MODEL_LOADED",pendingModel)){
+   if(GetTickCount64()>deadline)throw std::runtime_error("fixture model timeout");return;
+  }
+  // Create first. Only this helper's previous temporary car is removed, after
+  // the same player has entered the replacement. Original vehicle stays owned
+  // by Restore; there are no save or trainer-favourite operations.
+  Call("GET_CAR_COORDINATES",car,&x,&y,&z);Call("GET_CAR_HEADING",car,&heading);
+  unsigned replacement{};Call("CREATE_CAR",pendingModel,x,y,z,&replacement,true);
+  if(!replacement||!Call<bool>("DOES_VEHICLE_EXIST",replacement))throw std::runtime_error("fixture replacement failed");
+  Call("SET_CAR_HEADING",replacement,heading);Call("SET_CAR_ON_GROUND_PROPERLY",replacement);
+  Call("WARP_CHAR_INTO_CAR",ped,replacement);Call("DELETE_CAR",&car);car=replacement;
+  Call("MARK_MODEL_AS_NO_LONGER_NEEDED",model);model=pendingModel;pendingModel=0;
+  Call("SET_CAR_ENGINE_ON",car,true,true);Call("FORCE_CAR_LIGHTS",car,2u);Call("SET_CAR_CAN_BE_DAMAGED",car,false);Call("FREEZE_CAR_POSITION",car,true);
+  Colours();View();stage=3;Log("CONTROL_VEHICLE_READY");
+ }
  void NativeCamera() {
   if(cam&&Call<bool>("DOES_CAM_EXIST",cam)){
    Call("ACTIVATE_SCRIPTED_CAMS",false,false);Call("SET_CAM_ACTIVE",cam,false);
@@ -59,6 +98,7 @@ class Scene394 final:public ScriptThread {
  }
  void Restore() {
   if(!saved)return;
+  StopDriving();
   if(simulationFrozen){Call("SET_TIME_SCALE",1.f);simulationFrozen=false;}
   NativeCamera();
   Call("FREEZE_CHAR_POSITION",ped,false);
@@ -74,10 +114,7 @@ class Scene394 final:public ScriptThread {
   Call("GET_TIME_OF_DAY",&hour,&minute);Call("GET_CURRENT_WEATHER",&weather);
   if(Call<bool>("IS_CHAR_IN_ANY_CAR",ped))Call("GET_CAR_CHAR_IS_USING",ped,&oldCar);
   char detail[256]{};sprintf_s(detail,"original=(%.6f,%.6f,%.6f) heading=%.6f time=%u:%u weather=%u oldCar=%u",oldX,oldY,oldZ,oldHeading,hour,minute,weather,oldCar);Log("SAVED",detail);
-  wchar_t modelText[64]{};GetPrivateProfileStringW(L"scene",L"Model",L"0xc1e908d2",modelText,64,ini);
-  wchar_t* modelEnd=nullptr;const auto modelValue=_wcstoui64(modelText,&modelEnd,0);
-  if(modelEnd==modelText||*modelEnd||!modelValue||modelValue>UINT32_MAX)throw std::runtime_error("invalid vehicle model hash");
-  model=static_cast<unsigned>(modelValue);
+  model=RequestedModel();
   saved=true;x=Number(L"X",-230.9f);y=Number(L"Y",267.3f);z=Number(L"Z",15.f);heading=Number(L"Heading",180.f);
   Call("REQUEST_MODEL",model);Call("REQUEST_COLLISION_AT_POSN",x,y,z);
   deadline=GetTickCount64()+15000;stage=2;Log("MODEL_REQUESTED");
@@ -113,7 +150,7 @@ class Scene394 final:public ScriptThread {
   Call("WARP_CHAR_INTO_CAR",ped,car);Call("FREEZE_CHAR_POSITION",ped,false);Call("SET_CAR_ENGINE_ON",car,true,true);
   Call("FORCE_CAR_LIGHTS",car,2u);Call("FREEZE_CAR_POSITION",car,true);
   Call("SET_CAR_CAN_BE_DAMAGED",car,false);
-  View();
+  Colours();View();
   char detail[256]{};sprintf_s(detail,"xyz=(%.6f,%.6f,%.6f) ground=%.6f car=%u cam=%u heading=%.3f clock=see_CONDITIONS headlights=forced_on traffic=unchanged",x,y,z,ground,car,cam,heading);Log("READY",detail);
   stage=3;
  }
@@ -135,11 +172,24 @@ protected:
    }
    if(stage==2){if(Call<bool>("HAS_MODEL_LOADED",model))Load();else if(GetTickCount64()>deadline)throw std::runtime_error("model timeout");return;}
    if(stage==5){if(GetTickCount64()>=poll)Place();return;}
-   // No file I/O or game-native calls between the low-frequency control polls.
+   if(stage==6){ReplaceFixture();return;}
+   // Moving visual tests use a bounded native follow camera. No INI reads in
+   // this frame loop; performance measurements leave following disabled.
+   if(stage==3&&following)Follow();
+   // Static tests retain low-frequency control polling only.
    if(stage!=3||GetTickCount64()<poll)return;poll=GetTickCount64()+1000;
    wchar_t action[64]{};GetPrivateProfileStringW(L"scene",L"Action",L"",action,64,ini);
    if(lastAction==action)return;lastAction=action;
    if(lastAction==L"restore")Restore();
+   else if(lastAction==L"vehicle"){
+    StopDriving();pendingModel=RequestedModel();Call("REQUEST_MODEL",pendingModel);deadline=GetTickCount64()+15000;stage=6;
+   }
+   else if(lastAction==L"colours"){Colours();Log("CONTROL_COLOURS");}
+   else if(lastAction==L"siren-on"||lastAction==L"siren-off"){
+    const bool on=lastAction==L"siren-on";Call("SWITCH_CAR_SIREN",car,on);
+    if(Call<bool>("IS_CAR_SIREN_ON",car)!=on)throw std::runtime_error("fixture siren readback mismatch");
+    Log(on?"CONTROL_SIREN_ON":"CONTROL_SIREN_OFF");
+   }
    else if(lastAction==L"lights-off"){Call("FORCE_CAR_LIGHTS",car,1u);Log("CONTROL_LIGHTS_OFF");}
    else if(lastAction==L"lights-on"){Call("FORCE_CAR_LIGHTS",car,2u);Log("CONTROL_LIGHTS_ON");}
    else if(lastAction==L"day"){Call("FORCE_TIME_OF_DAY",12u,0u);Log("CONTROL_DAY");}
@@ -158,15 +208,18 @@ protected:
     Call("FIX_CAR",car);Call("SET_CAR_CAN_BE_DAMAGED",car,false);Call("SET_CAR_ENGINE_ON",car,true,true);Call("FORCE_CAR_LIGHTS",car,2u);Log("CONTROL_REPAIR");
    }
    else if(lastAction==L"walk-place"){
+    StopDriving();
     x=Number(L"X",x);y=Number(L"Y",y);z=Number(L"Z",z);heading=Number(L"Heading",heading);
     Call("WARP_CHAR_FROM_CAR_TO_COORD",ped,x,y,z);Call("SET_CHAR_COORDINATES",ped,x,y,z);Call("SET_CHAR_HEADING",ped,heading);
     Call("FREEZE_CHAR_POSITION",ped,true);Call("REQUEST_COLLISION_AT_POSN",x,y,z);Call("LOAD_SCENE",x,y,z);View();Log("CONTROL_WALK_PLACE");
    }
    else if(lastAction==L"drive"){
+    StopDriving();
     const float speed=Number(L"Speed",0.f);if(speed<0||speed>45)throw std::runtime_error("invalid driving speed");
     NativeCamera();Call("FREEZE_CAR_POSITION",car,false);Call("SET_CAR_FORWARD_SPEED",car,speed);Log("CONTROL_DRIVE");
    }
    else if(lastAction==L"park"){
+    StopDriving();
     Call("SET_CAR_FORWARD_SPEED",car,0.f);Call("FREEZE_CAR_POSITION",car,true);
     Call("GET_CAR_COORDINATES",car,&x,&y,&z);Call("GET_CAR_HEADING",car,&heading);View();Log("CONTROL_PARK");
    }
@@ -174,11 +227,19 @@ protected:
     Call("GET_CAR_COORDINATES",car,&x,&y,&z);Call("GET_CAR_HEADING",car,&heading);View();Log("CONTROL_VIEW");
    }
    else if(lastAction==L"place"){
+    StopDriving();
     x=Number(L"X",x);y=Number(L"Y",y);z=Number(L"Z",z);heading=Number(L"Heading",heading);
     Call("FREEZE_CHAR_POSITION",ped,false);Call("WARP_CHAR_INTO_CAR",ped,car);
     Call("SET_CAR_COORDINATES",car,x,y,z);Call("SET_CAR_HEADING",car,heading);Call("LOAD_SCENE",x,y,z);
     Call("SET_CAR_ON_GROUND_PROPERLY",car);Call("FORCE_CAR_LIGHTS",car,2u);
     View();Log("CONTROL_PLACE");
+   }
+   else if(lastAction==L"cruise"){
+    StopDriving();const float speed=Number(L"Speed",12.f);if(speed<1||speed>40)throw std::runtime_error("invalid cruise speed");
+    followDistance=Number(L"CameraDistance",5.f);followHeight=Number(L"CameraHeight",1.5f);followPitch=Number(L"CameraPitch",-5.f);
+    if(followDistance<1||followDistance>8||followHeight<.5f||followHeight>3||followPitch<-30||followPitch>5)throw std::runtime_error("invalid follow camera");
+    View();Call("FREEZE_CHAR_POSITION",ped,false);Call("FREEZE_CAR_POSITION",car,false);Call("SET_CAR_ENGINE_ON",car,true,true);
+    Call("TASK_CAR_DRIVE_WANDER",ped,car,speed,2u);following=true;Follow();Log("CONTROL_CRUISE","native traffic-aware steering; sampled actual speed required; visual-test camera overhead excluded from FPS qualification");
    }
   }catch(const std::exception& e){Log("FAILED",e.what());stage=4;try{Restore();}catch(...){Log("RESTORE_REFUSED");}}
  }

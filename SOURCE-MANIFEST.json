@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development modern candidate405; scene qualification incomplete; production unchanged",
+  "status": "Development candidate407: modern menu and native DLAA bounded runtime; full scene/geometry qualification pending",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2468,
-      "sha256": "a7d650d4de91250ad5514711a35f9996bcba202527696dc5a4941c6c58c4da89"
+      "bytes": 2645,
+      "sha256": "400703211e814204c457948ff73066daadbd306ff7c2b7fb8e3529865d1e73d1"
     },
     {
       "path": "BUILD.md",
@@ -42,6 +42,11 @@
       "path": "CHANGELOG-2.1.0.txt",
       "bytes": 2141,
       "sha256": "1ca38afd5a8196e18c43d994e3b8a0e05fd7f44afab8a615862a22efca71fa52"
+    },
+    {
+      "path": "CHANGELOG-2.1.1-dev.md",
+      "bytes": 2361,
+      "sha256": "acc35eb0fda951eab07ef2f5816d00afc2edab3046e910ce2e7e839394085f2a"
     },
     {
       "path": "CHANGELOG.md",
@@ -134,6 +139,11 @@
       "sha256": "e64d8abf7821885ed74404d16c11567ca1d8635c4a6577cd4904c1bd9f5c9685"
     },
     {
+      "path": "docs/modern-menu407.md",
+      "bytes": 3740,
+      "sha256": "82e015a56dd883c2ca3349f1e94a9a9d7922d9e6fbae243f1173f6306a4b3f54"
+    },
+    {
       "path": "docs/modern-model405.md",
       "bytes": 3689,
       "sha256": "688ad91537bff65b0d67b358eef70273e424cd7da6ef84e6ad2148e1e67dfbb9"
@@ -142,6 +152,11 @@
       "path": "docs/modern405-performance.json",
       "bytes": 1791,
       "sha256": "52c3279c65423b2f4de6dcd4b871b66bc61de83ca1cdfc5fc4ed7bb4f2bb2906"
+    },
+    {
+      "path": "docs/modern407-performance.json",
+      "bytes": 5699,
+      "sha256": "d5bee29f04a588106e36acd0ec2043cd6f776c1425c73a9e0be12205685f8f3e"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -177,6 +192,11 @@
       "path": "docs/regression400.json",
       "bytes": 920,
       "sha256": "342fd480883f830130dea61b296e5db62c039be5e40840c45ebb74b17387f993"
+    },
+    {
+      "path": "docs/rendering-ownership.md",
+      "bytes": 3244,
+      "sha256": "7222073099ab32c9391ba7ef5abd93bbb70ee60066c0b42c15924ca0903f7287"
     },
     {
       "path": "docs/submission394.md",
@@ -3680,13 +3700,13 @@
     },
     {
       "path": "source/NativeGraphicsMenu117.hpp",
-      "bytes": 23583,
-      "sha256": "2a0511a1e93f3ac0ae47215d800cbcc40c77b4a7dc2e13cb7bdc818e45b9aba3"
+      "bytes": 24971,
+      "sha256": "dae95b1f1a3a74c0241909db7a9c449dacc796fb0598e69dc9405fe33dbbaf4b"
     },
     {
       "path": "source/NativeGraphicsRuntime117.cpp",
-      "bytes": 20861,
-      "sha256": "0255c9e2db14ae586353985294daf19c480bd535d0d72bc5e98fadb9169e07a4"
+      "bytes": 21015,
+      "sha256": "50b5da7eee560a844f55dbba821422db7ef6d889094cdb8eb303917364f1a194"
     },
     {
       "path": "source/NativeInteriorPriority370Runtime.inc",
@@ -5730,8 +5750,8 @@
     },
     {
       "path": "source/tests/native-graphics-menu117-tests.cpp",
-      "bytes": 18967,
-      "sha256": "ece7dcefb2ad088ca3aaff26422da408976c9be8929faec27b2964fe710a19ad"
+      "bytes": 20948,
+      "sha256": "34c3b5eb3aff5ff0f994e0a9426a52f41cab90b5e5a22cef07a5a19098926ed2"
     },
     {
       "path": "source/tests/native-graphics-runtime117-tests.cpp",
@@ -6650,8 +6670,8 @@
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 12186,
-      "sha256": "31c75b24d8d85e969645fde833b88423844fcd2335c10e6f87e21a013d37fb07"
+      "bytes": 16036,
+      "sha256": "addd541f0679aa3dd54fbe79f7457f9ee618f94ce9cecf1245ea9786c5103429"
     },
     {
       "path": "tools/runtime/ScriptHook.def",
