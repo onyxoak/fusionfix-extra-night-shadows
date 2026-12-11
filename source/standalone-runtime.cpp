@@ -5,6 +5,7 @@
 #include "FusionDiscovery218.hpp"
 #include "ModernSubmissionFlow394.hpp"
 #include "FusionNativeOwners396.hpp"
+#include "FusionNativeAtlas397.hpp"
 #include "BackendVersions213.hpp"
 #include "FusionHooks213.hpp"
 #include "BoxShaderIdentity216.hpp"
@@ -58,7 +59,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate396";
+constexpr char CandidateBuild32[]="candidate397";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -594,6 +595,7 @@ uintptr_t LightCasterOwner(uintptr_t key) noexcept {
  return beam?beam:TailLight20::CasterOwner(key);
 }
 #include "ModernOwners396Runtime.inc"
+#include "ModernAtlas397Runtime.inc"
 std::atomic<uint32_t> projectionRankingChecks133{0},projectionRankingQueries133{0},projectionRankingAccepted133{0},projectionRankingRefused133{0};
 void PublishVisibleReceiver133() {
  if(!PlayerShadowAllocation::visibleReceiverExperiment133||!hotCountersEnabled||!log||!log->Enabled())return;

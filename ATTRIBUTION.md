@@ -90,3 +90,8 @@ The separate offline fixture executes those official exclusion/slot-reader
 bodies in owned memory. Existing upstream notices and corresponding-source
 requirements remain applicable. No original upstream authorship or endorsement
 is claimed. The optional audit generator preserves this origin in its output.
+
+`source/FusionAtlasPatterns397.hpp` likewise derives from that revision's
+`NightShadows::SetUpAtlasLayout`,by FusionFix contributors underGPL-3.0. The
+separate offline atlas fixture executes the official body in owned memory and
+does not claim upstream authorship. Existing licenses remain unchanged.

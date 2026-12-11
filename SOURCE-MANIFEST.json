@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source snapshot; modern submission and ownership prepared but inactive; qualification incomplete",
+  "status": "Development source snapshot; modern adapters inactive, native atlas metadata validated live; full integration and qualification incomplete",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,13 +20,13 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 6199,
-      "sha256": "6c725f9f473be8a2aced544a81499702f771dd10985ab711e49621b10edc36b1"
+      "bytes": 6501,
+      "sha256": "0b4e017a738f701f22aba1b615432f4ea12419ac6a164aedd134b7d99952d6bb"
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 884,
-      "sha256": "2fd51c3caf1c6620030da0ddd0a266864feb607652ccbfa0f17ecd812bcfc7ac"
+      "bytes": 868,
+      "sha256": "8c676623e062a32fc25faa7474d182c7d456da43db679a57a9c13605dbdd2675"
     },
     {
       "path": "BUILD.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 11212,
-      "sha256": "61abb0a2e30821c4d039e2379f4b6fda1a12b9a08c4de7c6bce4da211e64c072"
+      "bytes": 11415,
+      "sha256": "57ba03adbb797231379402ccaf0aaa8a22b1bca27e77fcee8378c1e5c7480be4"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -117,6 +117,11 @@
       "path": "docs/maintenance-390.md",
       "bytes": 6037,
       "sha256": "367ef5d5a962789b9a89963aa2c7a395b0819f531719c86c29dbe4768a4bb35f"
+    },
+    {
+      "path": "docs/native-atlas397.md",
+      "bytes": 3084,
+      "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
     },
     {
       "path": "docs/native-owners396.md",
@@ -3050,8 +3055,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 63218,
-      "sha256": "02d188f045acee91eace9ff2ca1c44a60985bd03fed1a472ff950cf742780d2e"
+      "bytes": 63555,
+      "sha256": "68eba1779e8159b72dfd18fec238f21f12e32414451503a27282b4627c39b93f"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3224,6 +3229,11 @@
       "sha256": "dfc5e8b947cc4f5c069ed306f3015a361aca6ed462873d2ca43b6932872fdc62"
     },
     {
+      "path": "source/FusionAtlasPatterns397.hpp",
+      "bytes": 7908,
+      "sha256": "c97f0d6f292571663e9b4d696d7d95acc894862410aa7c7c54faaf59f9ced1dc"
+    },
+    {
       "path": "source/FusionBackend130Runtime.inc",
       "bytes": 8024,
       "sha256": "2d5a21f99905174935b1091d5063b3e121c8f6054e1bc41fbf7b581e5f1ba68a"
@@ -3257,6 +3267,11 @@
       "path": "source/FusionHooks213.hpp",
       "bytes": 5758,
       "sha256": "dd73aaf4d72544f54f93caacd49cf30481ef18ee8840f6f5294bdcd76e592d44"
+    },
+    {
+      "path": "source/FusionNativeAtlas397.hpp",
+      "bytes": 5256,
+      "sha256": "5390badce78579a07c3dedc8e483ecf5c500f8a7aa10dae52031c52b616593ce"
     },
     {
       "path": "source/FusionNativeOwners396.hpp",
@@ -3532,6 +3547,11 @@
       "path": "source/ModelReferenceQueue189Runtime.inc",
       "bytes": 4126,
       "sha256": "863f92b962534715200fad05271f2409dc403080ebe1785c523c2c12bb521a10"
+    },
+    {
+      "path": "source/ModernAtlas397Runtime.inc",
+      "bytes": 1760,
+      "sha256": "b2b828f01583552a905b2d2d254ba5711e3f197075f00ff458465d4530cae368"
     },
     {
       "path": "source/ModernOwners396Runtime.inc",
@@ -3830,8 +3850,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 15434,
-      "sha256": "dedec3267e40cc7c6f4dca050dbff17451abca957d756ceea96eb03b63d371c8"
+      "bytes": 15743,
+      "sha256": "2016e1aae6341ac0a1d1468058faf0399abd9d6a67816914ea07ae7db78de541"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -4795,8 +4815,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 108865,
-      "sha256": "4e9076abdf209ef711e44d6b9ff4e593d30683b1452f4fa20c06ddd295f6454a"
+      "bytes": 108938,
+      "sha256": "e4f423f5b97f865ace66bd54500311ccc828651ecde64ded1c8f18ab8f16b624"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -6349,6 +6369,11 @@
       "sha256": "70057785e1c9faf8cf76724becab0e931b1e8d617675772073d4b863a183455a"
     },
     {
+      "path": "tools/compatibility/BuildAtlas397.cmd",
+      "bytes": 374,
+      "sha256": "be89469feadcd879c7fe60f7f7a03e35d0e1ab5b8c37080bdea7f4089e65160f"
+    },
+    {
       "path": "tools/compatibility/BuildAudit.cmd",
       "bytes": 359,
       "sha256": "5763308eb488f189552805cf6342ea4a4625e6477c41120f101de76ded849cb8"
@@ -6372,6 +6397,11 @@
       "path": "tools/compatibility/CheckDevice392.py",
       "bytes": 3750,
       "sha256": "4e73e14bb780b395cea00e325f4aaf6f2721c06e04918856f17f8a076047a254"
+    },
+    {
+      "path": "tools/compatibility/GenerateAtlasPatterns397.py",
+      "bytes": 2413,
+      "sha256": "86cb4c51a377b0159f49a8e976115e49ff191833e41cf8ce97f4f58fb7d2343e"
     },
     {
       "path": "tools/compatibility/GenerateOwnerPatterns396.py",
@@ -6409,6 +6439,11 @@
       "sha256": "e5514c403cd9c62145f36f61fc1f211e4ca6caf1333dfb4298c8cd05c4997c2b"
     },
     {
+      "path": "tools/compatibility/TestNativeAtlas397.cpp",
+      "bytes": 6126,
+      "sha256": "9bc0a417d546202c3a184faa197805af5bd93c55c08ce7850097d4009cf5196d"
+    },
+    {
       "path": "tools/compatibility/TestNativeOwners396.cpp",
       "bytes": 5541,
       "sha256": "f85ec04e83921522069d3ea9ab71709326da38c37654edcfd9faec1050de9d4a"
@@ -6439,6 +6474,11 @@
       "sha256": "49f2ac72eacf4d53f1efae768e67afe12b02710bc67a82b975aae93a75bd0fef"
     },
     {
+      "path": "tools/runtime/BuildReadAtlas397.cmd",
+      "bytes": 379,
+      "sha256": "702fa06d3ca719ae5409475f0214baa79b68d8d10bc8d8f93872d310da9b3ce2"
+    },
+    {
       "path": "tools/runtime/BuildScene394.cmd",
       "bytes": 449,
       "sha256": "89bc8d7d4b8bf7910815fa5dda6bc1634ac7fc30809c60ea8ab04cfdba1789fa"
@@ -6450,13 +6490,18 @@
     },
     {
       "path": "tools/runtime/README.md",
-      "bytes": 3498,
-      "sha256": "5f4ded0dabefe886fffd90166a163aa662436ba1ab158698e6ece59285fca43a"
+      "bytes": 3971,
+      "sha256": "0d810c75d6aa34adc161ef1a8a7f2915c1e1c76bec8deafee147d0299a8794a3"
     },
     {
       "path": "tools/runtime/ReadFusionSettings395.ps1",
       "bytes": 5576,
       "sha256": "2bc00843996aeb44cbfafee28f73ca41b9a1871ef77c478ae5fb1c040ff3dcdc"
+    },
+    {
+      "path": "tools/runtime/ReadNativeAtlas397.cpp",
+      "bytes": 5965,
+      "sha256": "59727375ca54e037311d387ce44d4b445561b60394d9c4d0c7d91dfcf7e87a28"
     },
     {
       "path": "tools/runtime/Scene394.cpp",

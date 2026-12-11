@@ -2,7 +2,7 @@
 #include <array>
 #include <string_view>
 namespace startup_conflict129 {
-inline constexpr std::array<std::string_view,394> KnownStartupErrors129{{
+inline constexpr std::array<std::string_view,401> KnownStartupErrors129{{
  "FusionFix_callback_code_changed",
  "FusionFix_code_modified",
  "activation_incomplete",
@@ -218,6 +218,13 @@ inline constexpr std::array<std::string_view,394> KnownStartupErrors129{{
  "model_reference189_native_guard",
  "model_reference189_prepare",
  "model_shadow_key_storage_invalid",
+ "modern_atlas397_binding_outside_image",
+ "modern_atlas397_bindings_alias",
+ "modern_atlas397_column_constant_changed",
+ "modern_atlas397_live_column_constant_changed",
+ "modern_atlas397_live_layout_changed",
+ "modern_atlas397_module_or_state_mismatch",
+ "modern_atlas397_repeated_bindings_disagree",
  "modern_owner396_already_prepared",
  "modern_owner396_binding_outside_image",
  "modern_owner396_exclusion_arrays_disagree",

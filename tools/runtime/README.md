@@ -54,3 +54,10 @@ actions or writes game memory. A missing pipe on older FF does not mean the
 legacy lighting integration is unsupported. Record unavailable AA backends as
 unavailable; a request for DLAA can be replaced by SMAA when dependencies are
 missing. Inspect the live value instead of inferring activation from the cfg.
+
+`BuildReadAtlas397.cmd` builds the separate x86`ReadNativeAtlas397` inspector
+from an x86 MSVC developer shell. Arguments:PID,creationFILETIME,exact game exe,
+new report path. It reads validated native atlas/slot metadata with query/read
+process access only. It never injects,calls game/graphics APIs or writes game
+memory. Reports mark GPU rendering unverified; metadata readiness is not scene
+acceptance. Access failure is a limitation,not a successful or empty result.
