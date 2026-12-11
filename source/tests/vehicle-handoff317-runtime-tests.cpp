@@ -14,6 +14,7 @@
 #include "core/VehicleHandoff317.hpp"
 #include "core/ShadowAllocationPass.hpp"
 #include "core/VehicleMapProjection317.hpp"
+#include "core/ModernMapProjection398.hpp"
 #include "core/ShadowViewPriority.hpp"
 struct SafetyHookContext {uint32_t esi{},esp{},edi{},eax{},ecx{};};struct SafetyHookMid {};
 namespace ModelEffectObserver {struct LastErrorScope {~LastErrorScope(){SetLastError(GetLastError());}};}

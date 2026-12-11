@@ -95,3 +95,8 @@ is claimed. The optional audit generator preserves this origin in its output.
 `NightShadows::SetUpAtlasLayout`,by FusionFix contributors underGPL-3.0. The
 separate offline atlas fixture executes the official body in owned memory and
 does not claim upstream authorship. Existing licenses remain unchanged.
+
+`source/core/ModernMapProjection398.hpp` follows that revision's native map
+field semantics in `ChooseSlotProjection` and `SetUpPerspectiveSlot`. Its
+fallback integration retains Alexey/MrBulkinAleksey's existing credits. All
+existing GPL and third-party notices remain applicable.

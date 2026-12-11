@@ -3,6 +3,7 @@
 #include "core/VehicleBoxFallback216.hpp"
 #include "core/VehicleHandoff317.hpp"
 #include "core/VehicleMapProjection317.hpp"
+#include "core/ModernMapProjection398.hpp"
 #include "PixelConstants225.hpp"
 namespace ProxyShadows278 {bool EnablePostDraw372() noexcept;bool PostPrepared372() noexcept;}
 namespace VehicleBoxes216 {

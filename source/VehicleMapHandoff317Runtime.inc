@@ -4,6 +4,10 @@
 struct Source317 {
  bool valid{};uint32_t index{};uint64_t sourceGeneration{};
  rage::CLightSource packet{};vehicle_map317::Projection projection{};
+ // Reserved for a validated modern observer after map construction. The
+ // modern activation transaction is not yet installed and publishes no board.
+ // Legacy publication keeps its existing packet/map contract unchanged.
+ bool modern{};modern_map398::Geometry geometry{};
 };
 struct Board317 {
  uint64_t selection{},copyGeneration{};uint32_t frame{},tick{},count{};uintptr_t lights{};
@@ -34,21 +38,22 @@ bool Inputs317(uintptr_t& lights,uint32_t& count,uint32_t& frame) noexcept {
     uint64_t(address)+uint64_t(count)*sizeof(rage::CLightSource)>UINT32_MAX)return false;
  lights=address;return true;
 }
-bool NativeProjection317(unsigned slot,vehicle_map317::Projection& out) noexcept {
+bool NativeProjection317(unsigned slot,vehicle_map317::Projection& out,modern_map398::Geometry* geometry=nullptr) noexcept {
  std::array<uint8_t,vehicle_map317::MapStride> row{};
  return slot>=1&&slot<=7&&Copy(game+vehicle_map317::NativeRowsRva+slot*vehicle_map317::MapStride,row)&&
-        vehicle_map317::DecodeMap(row,out);
+        vehicle_map317::DecodeMap(row,out)&&(!geometry||modern_map398::Decode(row,*geometry));
 }
-bool BankProjection317(unsigned bank,unsigned slot,vehicle_map317::Projection& out) noexcept {
+bool BankProjection317(unsigned bank,unsigned slot,vehicle_map317::Projection& out,modern_map398::Geometry* geometry=nullptr) noexcept {
  std::array<uint8_t,vehicle_map317::MapStride> row{};
  return bank<2&&slot>=1&&slot<=7&&Copy(game+vehicle_map317::DeferredRowsRva+bank*0x880+slot*vehicle_map317::MapStride,row)&&
-        vehicle_map317::DecodeMap(row,out);
+        vehicle_map317::DecodeMap(row,out)&&(!geometry||modern_map398::Decode(row,*geometry));
 }
 bool FreshSource317(const Board317& b,const Source317& s,unsigned slot) noexcept {
  uintptr_t lights{};uint32_t count{},frame{};rage::CLightSource packet{};vehicle_map317::Projection projection{};
+ modern_map398::Geometry geometry{};
  return b.selection&&s.valid&&Inputs317(lights,count,frame)&&frame==b.frame&&lights==b.lights&&count==b.count&&s.index<count&&
         Copy(lights+uintptr_t(s.index)*sizeof(packet),packet)&&PacketEqual317(packet,s.packet)&&
-        NativeProjection317(slot,projection)&&projection==s.projection;
+        NativeProjection317(slot,projection,s.modern?&geometry:nullptr)&&projection==s.projection&&(!s.modern||geometry==s.geometry);
 }
 void Selected317() noexcept {
  if(!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire))return;
@@ -99,8 +104,9 @@ void Copied317(SafetyHookContext& regs) noexcept {
  Board317 next{};
  if(boardLock317.test_and_set(std::memory_order_acquire)){++rejected317;return;}
  next=nativeBoard317;boardLock317.clear(std::memory_order_release);
- for(unsigned i=0;i<7;++i){auto& entry=next.slots[i];vehicle_map317::Projection copied{};
-  if(!entry.valid||!FreshSource317(next,entry,i+1)||!BankProjection317(bank,i+1,copied)||copied!=entry.projection)entry={};
+ for(unsigned i=0;i<7;++i){auto& entry=next.slots[i];vehicle_map317::Projection copied{};modern_map398::Geometry geometry{};
+  if(!entry.valid||!FreshSource317(next,entry,i+1)||!BankProjection317(bank,i+1,copied,entry.modern?&geometry:nullptr)||copied!=entry.projection||
+     (entry.modern&&geometry!=entry.geometry))entry={};
  }
  uint32_t after{};if(!Copy(game+vehicle_map317::WriteBankRva,after)||after!=bank){++rejected317;return;}
  if(boardLock317.test_and_set(std::memory_order_acquire)){++rejected317;return;}
@@ -187,6 +193,7 @@ vehicle_box216::Output ConsumePlan317(const rage::CLightSource& light,uint32_t f
   auto* record=PinTile317(handle);if(!record)return none;
   vehicle_box216::Output result{};
   if(record->atlas==atlas&&record->snapshot.resourceEpoch==atlasResourceEpoch317.load(std::memory_order_acquire)&&record->snapshot.source.projection==mapped&&
+     (!record->snapshot.source.modern||modern_map398::Matches(row,record->snapshot.source.geometry))&&
      CompatiblePacket317(record->snapshot.source.packet,light)&&
      tileHandles317[slot].load(std::memory_order_acquire)==handle){
    const auto& plan=record->snapshot.plan;
@@ -220,12 +227,13 @@ vehicle_box216::Output ConsumePlan317(const rage::CLightSource& light,uint32_t f
   }
   // Pinning protects immutable bytes, not continued native tile ownership.
   // Revalidate after fresh-car reads, which can race a native replacement.
-  uint32_t finalAtlas{},finalBank{};vehicle_map317::Projection finalProjection{};
+  uint32_t finalAtlas{},finalBank{};vehicle_map317::Projection finalProjection{};modern_map398::Geometry finalGeometry{};
   if(tileHandles317[slot].load(std::memory_order_acquire)!=handle||
      record->snapshot.resourceEpoch!=atlasResourceEpoch317.load(std::memory_order_acquire)||
      !Copy(game+vehicle_map317::AtlasTextureRva,finalAtlas)||finalAtlas!=atlas||
      !Copy(game+vehicle_map317::ReadBankRva,finalBank)||finalBank!=bank||
-     !BankProjection317(bank,slot,finalProjection)||finalProjection!=mapped)result={};
+     !BankProjection317(bank,slot,finalProjection,record->snapshot.source.modern?&finalGeometry:nullptr)||finalProjection!=mapped||
+     (record->snapshot.source.modern&&finalGeometry!=record->snapshot.source.geometry))result={};
   UnpinTile317(*record);
   if(result.count)++consumed317;return result;
  }++bankGenerationRefused317;return none;

@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source snapshot; modern adapters inactive, native atlas metadata validated live; full integration and qualification incomplete",
+  "status": "Development source snapshot; modern geometry contract implemented; complete manager/resource/shader integration and runtime qualification outstanding",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,13 +20,13 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 6501,
-      "sha256": "0b4e017a738f701f22aba1b615432f4ea12419ac6a164aedd134b7d99952d6bb"
+      "bytes": 6784,
+      "sha256": "99ef967c6f419a19e1430a785364c8a64da86dbb95364f7414a3daaf92bdb927"
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 868,
-      "sha256": "8c676623e062a32fc25faa7474d182c7d456da43db679a57a9c13605dbdd2675"
+      "bytes": 900,
+      "sha256": "df0ccdfc07936fdade4cc2c062db482ed535e3aa71efce4147a385d11aca0f4f"
     },
     {
       "path": "BUILD.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 11415,
-      "sha256": "57ba03adbb797231379402ccaf0aaa8a22b1bca27e77fcee8378c1e5c7480be4"
+      "bytes": 11657,
+      "sha256": "601991a845e5166730875bc158a0fa1b49481e2811b69090a02a45c4ffaf1876"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -117,6 +117,11 @@
       "path": "docs/maintenance-390.md",
       "bytes": 6037,
       "sha256": "367ef5d5a962789b9a89963aa2c7a395b0819f531719c86c29dbe4768a4bb35f"
+    },
+    {
+      "path": "docs/modern-map398.md",
+      "bytes": 2354,
+      "sha256": "e64d8abf7821885ed74404d16c11567ca1d8635c4a6577cd4904c1bd9f5c9685"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -132,6 +137,11 @@
       "path": "docs/performance-baseline391.md",
       "bytes": 5525,
       "sha256": "bb414a980b70182d87ccc6e13b77e9a24a8a920e540d068b7de7463e96946e10"
+    },
+    {
+      "path": "docs/regression398.json",
+      "bytes": 35001,
+      "sha256": "fb32b3fa84cba0cc9cd3cfc89cdf001b6c1dad83435c89572c7943c5fc6da498"
     },
     {
       "path": "docs/submission394.md",
@@ -3055,8 +3065,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 63555,
-      "sha256": "68eba1779e8159b72dfd18fec238f21f12e32414451503a27282b4627c39b93f"
+      "bytes": 63843,
+      "sha256": "189f1b4edec41b5c71c90ec5823e4ffcf47776857ced2fc2709af664151458bd"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3915,8 +3925,8 @@
     },
     {
       "path": "source/VehicleBoxes216Runtime.inc",
-      "bytes": 18922,
-      "sha256": "a8da0cc1d0835a34489ad7e19ce588f15d01a5d5475f09d8cb6c255de1a8f7ca"
+      "bytes": 18966,
+      "sha256": "e8ed9281a0c661af3c91b36be3195be4953d67455c10b4ccda101dee3cf81efa"
     },
     {
       "path": "source/VehicleLampIdentity20.hpp",
@@ -3925,8 +3935,8 @@
     },
     {
       "path": "source/VehicleMapHandoff317Runtime.inc",
-      "bytes": 16736,
-      "sha256": "36400a09074c05941c0242f18456b8e8bf6c341e483c7bd53907e5182a8ce184"
+      "bytes": 17705,
+      "sha256": "1917cb302f670573f06fb6615cb313e55a8ee2dd638f6512fa7585370236aec0"
     },
     {
       "path": "source/VolumetricCompat199.hpp",
@@ -4087,6 +4097,11 @@
       "path": "source/core/ModelReferenceQueue189.hpp",
       "bytes": 1594,
       "sha256": "d27dece6d1d67e8f94451e335003bd06cbc472a27868a748cb8bf4b1b4a25f99"
+    },
+    {
+      "path": "source/core/ModernMapProjection398.hpp",
+      "bytes": 2099,
+      "sha256": "2fb95808eebecb3ab2ab55b66788ebec6a985cb3824ac0cf88b68225690526a7"
     },
     {
       "path": "source/core/NativeBounds229.hpp",
@@ -4816,7 +4831,7 @@
     {
       "path": "source/standalone-runtime.cpp",
       "bytes": 108938,
-      "sha256": "e4f423f5b97f865ace66bd54500311ccc828651ecde64ded1c8f18ab8f16b624"
+      "sha256": "5d3e30f7cf9266fde0ae9414baa7aa236a1af321e4d30d9b8c71b8f60004ac7f"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5549,6 +5564,11 @@
       "sha256": "df1ea4b3c7ebe92d369704d415e39db21e3c760bc2b691aa5f57474b3fe6dbcb"
     },
     {
+      "path": "source/tests/modern-map398-tests.cpp",
+      "bytes": 4494,
+      "sha256": "daafa1b299b3219f7331d05f50f9cc294c10df672a3f07decb0e3515bfd6a950"
+    },
+    {
       "path": "source/tests/modern-submission-flow394-tests.cpp",
       "bytes": 1335,
       "sha256": "d7c8f5139d05e250652c05356ef67002871f353b8a0ff71cf01305fc874af530"
@@ -6205,8 +6225,8 @@
     },
     {
       "path": "source/tests/vehicle-handoff317-runtime-tests.cpp",
-      "bytes": 24733,
-      "sha256": "dfb79686c2db0c3be8da0f78943d8e880a6a4ff8f9523a903f574d1cb2627fa5"
+      "bytes": 24777,
+      "sha256": "61c9df227ddd375a4bce520fb327cb63b6cd3c1fd60006e61f35e090a3aa0ed4"
     },
     {
       "path": "source/tests/vehicle-lamps20-tests.cpp",

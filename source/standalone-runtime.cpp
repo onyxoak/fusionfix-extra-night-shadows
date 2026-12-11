@@ -59,7 +59,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate397";
+constexpr char CandidateBuild32[]="candidate398";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};

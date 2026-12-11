@@ -131,6 +131,7 @@ control. These additions do not complete the runtime gates below.
 | Additive material transformation preserves upstream bytes | Fixed and verified (offline transformation only) |
 | Native shadow manager integration and both fallback families | Unresolved |
 | Modern native atlas metadata | Live read verified7 live slots,16 cache entries and6144 atlas at1024 tiles; GPU/combined adapter qualification incomplete. See[native-atlas397.md](native-atlas397.md). |
+| Modern map geometry and fallback certificates | Implemented in production callbacks with offline stale-map/refusal tests; modern observer publication and combined runtime qualification incomplete. See[modern-map398.md](modern-map398.md). |
 | Native TAA/DLAA, DXVK, external DLSS-IV comparison | FF-only Vulkan gameplay and TAA selection observed; combined LS untested. DLAA unavailable with Hub absent; request fell back to SMAA. |
 | Highway cutoff, Westminster tunnel, interiors, Bahama Mamas and other halos | Highway location/control captures excluded: sunset, traffic movement and approximate old pose. Other scenes not yet tested. |
 | Matched baseline/candidate performance and long sessions | Not yet tested |

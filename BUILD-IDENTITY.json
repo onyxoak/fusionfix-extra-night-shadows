@@ -1,12 +1,12 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 397,
-  "status": "Development checkpoint; modern adapters inactive; native atlas metadata validated live but full manager/resource/shader integration and qualification incomplete",
-  "asi_sha256": "dbc01432c4503536a1425a9832d861c8b1f5da7b20fb7fae483e303957bd3239",
-  "pdb_sha256": "d2f8a60c16370b80561527814bb5ccc056dd69c279273815bd22c72a46a63758",
+  "candidate": 398,
+  "status": "Development checkpoint; modern geometry checks implemented, modern manager publication and install transaction incomplete; not deployed or runtime-qualified",
+  "asi_sha256": "568ce6be8c7ce0d21d9596a95e6eb7967d3a09629a85c34209bfbab5e93f8c13",
+  "pdb_sha256": "4ccbf26b70c7f1fe11798f2ef90f48fb9bcafb22673c5694218bc98512b3ad8a",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "222/222 offline checks passed; actual FF-only atlas metadata validated read-only. No combined modern gameplay/visual/performance pass",
-  "binary_build_log_label": "candidate397",
+  "regressions": "223 distinct offline checks passed across full run and one environment-gated retry;155 modern geometry/content cases. No modern combined gameplay/visual/performance pass",
+  "binary_build_log_label": "candidate398",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09"
 }
