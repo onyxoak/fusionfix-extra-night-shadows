@@ -14,5 +14,6 @@
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
   "runtime399_scene_sha256": "f3d94c5792f7ef96ea35c2c709ac81fb437baa6bbee748f395185d359e91abea",
-  "runtime399_outcome": "Observer capture timed out without hooks; FF-only control exited during loading with0xc0000005; cause not established; both clock/view replay and scene qualification unverified."
+  "runtime399_outcome": "Observer-disabled TAA startup also failed: captured ScriptHook D3D9 draw-forwarder AV. Startup AA Off reached gameplay with exact pose/view replay; warm change returned TAA and remained responsive. No combined installation, temporal-shadow, dark-night or FPS qualification.",
+  "runtime399_followup": "docs/control-startup399.md"
 }

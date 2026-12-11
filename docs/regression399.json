@@ -1350,5 +1350,5 @@
       "run": "20261211T012838295990Z"
     }
   ],
-  "runtime": "Read-only installed manager hook ownership validated in FF-only control. New control startup exited0xc0000005 during loading; observer timed out without hooks and no new helper first-tick log was observed. Cause unresolved; own observer now disabled for controlled isolation."
+  "runtime": "See control-startup399.md: observer-disabled TAA startup AV captured; AA Off startup and exact pose/view replay observed, followed by responsive warm TAA selection. LS absent. No combined runtime/visual/performance pass."
 }

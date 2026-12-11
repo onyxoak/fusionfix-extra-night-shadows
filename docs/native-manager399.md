@@ -59,18 +59,15 @@ reads, dropped events and foreign threads. Retain the raw trace privately; it
 contains runtime addresses. A ready report alone does not prove capture or hooks
 were enabled. A timeout is a failed capture, not a pass.
 
-The first deployed diagnostic used a shorter three-minute request wait and
-timed out during the two startup menus without enabling hooks. The control then
-exited during loading with `0xc0000005`, before the updated replay helper logged
-its first tick. No actual phase trace, replay, clock correction or nighttime
-visual/FPS result was obtained. Fresh startup with native TAA selected is also
-unverified: the previous successful control startup used AA Off before switching
-TAA on later. The cause of the loading failure has not been established.
-
-The replay helper now sets the actual clock before applying its forced clock and
-supports a fixed camera orbit origin for saved-view reproduction. These changes
-are compiled but still need gameplay verification. Preserve the previous helper
-and the control's settings for a controlled isolation and fatal capture.
+The first diagnostic timed out during startup menus before enabling hooks. The
+subsequent loading access violation also reproduced with that observer disabled.
+An x86 fatal dump localizes it to ScriptHook's D3D9 draw forwarding. Startup with
+AA Off reached gameplay and restored the saved pose/view exactly; switching to
+TAA afterward returned that mode through the public API and remained responsive.
+The warm device chain forwards through FusionFix and ScriptHook to its backing
+device. Cold-start transition ownership and the fault's cause remain unresolved.
+See [the controlled isolation report](control-startup399.md). Neither observer
+phase capture nor modern combined scene/FPS qualification has passed.
 
 Derived instruction shapes retain [FusionFix's pinned source](https://github.com/ThirteenAG/GTAIV.EFLC.FusionFix/blob/e9475a748b5d4c74de4e4a0e8858282ba648653f/source/nightshadows.ixx)
 credit to ThirteenAG and contributors under GPL-3.0. All existing fallback,

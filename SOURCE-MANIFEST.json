@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source snapshot; manager399 discovery/diagnostics added; modern production transaction, native scene qualification and startup AV diagnosis incomplete",
+  "status": "Development source snapshot; native manager discovery added; independent control cold-TAA crash isolated but unresolved; modern combined transaction and runtime qualification incomplete",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 1590,
-      "sha256": "116bb0a2fcc08cafda9faefaf33a9ccc25c6d05918e2aa5729cc46a71df3d19e"
+      "bytes": 1742,
+      "sha256": "958ce937f1994803ae9a5a5103aece72d96efd447c77c4c6a9ae8ea4f728cbb9"
     },
     {
       "path": "BUILD.md",
@@ -109,6 +109,11 @@
       "sha256": "e9b5cc745e922136313d12ae191f81cbf7b15814c07493ca2d7f0d7cbaf1b16a"
     },
     {
+      "path": "docs/control-startup399.md",
+      "bytes": 3867,
+      "sha256": "e8d960d1753bf9b04ac9a8c6b1f033a5be279827f416703683e4ecb0f3375a7e"
+    },
+    {
       "path": "docs/fusionfix-e9475a7-pin.json",
       "bytes": 736,
       "sha256": "402003b934f120633e2efe05b2625a51dbcf0f4fef5483b5ad53a86c8aad19ce"
@@ -130,8 +135,8 @@
     },
     {
       "path": "docs/native-manager399.md",
-      "bytes": 4652,
-      "sha256": "fda5279b5c81c25a487505bf831dffe53d744a59d81f3c2c7a2149544c019504"
+      "bytes": 4576,
+      "sha256": "0ed3987184dc59690339e8d229316a8a4ccc65a8832bb57c04f971576212fd8b"
     },
     {
       "path": "docs/native-owners396.md",
@@ -150,8 +155,8 @@
     },
     {
       "path": "docs/regression399.json",
-      "bytes": 35293,
-      "sha256": "812925dfde317e52d8b518aadece0e2e58aa41fa1900f90584f1c26657b583a7"
+      "bytes": 35238,
+      "sha256": "bca0387ebcf2858228446387643fa8e03842062da17f1aa7f18ebf1d20903ed9"
     },
     {
       "path": "docs/submission394.md",
