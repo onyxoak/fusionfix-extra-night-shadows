@@ -107,7 +107,7 @@ void PrepareHooks() noexcept {
  try {
   // These ranges do not overlap the official FF vehicle/caster overlays.
   for(const auto& range:{std::pair<uint32_t,size_t>{0x9782e0,0xad},{0x978410,0xa4},{0x6e4265,0x15},{0x6e77f0,0x196}}){
-   const auto actual=ReadMemory(game+range.first,range.second);
+   const auto actual=ReadGuardedRange403(game+range.first,range.second);
    Require(!memcmp(actual.data(),original->bytes.data()+range.first,range.second),"world_geometry_native_guard");
   }
   Require(OriginalCall(0x97835e)==game+0x7022e0&&OriginalCall(0x97837d)==game+0x71e880&&

@@ -2,9 +2,10 @@
 namespace LocalShader244 {
 bool Discover(uint32_t& epoch,uint32_t& group) noexcept {
  try {
-  if(!ff||!FusionBackend130::prepared||reinterpret_cast<uintptr_t>(FusionBackend130::pinnedModule)!=ff||
+  const auto module=modernBackend402?ModernBackend402::pinned:FusionBackend130::pinnedModule;
+  if(!ff||(!modernBackend402&&!FusionBackend130::prepared)||reinterpret_cast<uintptr_t>(module)!=ff||
      reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))!=ff)return false;
-  const pe::Image image(pe::Read(pe::ModulePath(FusionBackend130::pinnedModule)),ff);
+  const pe::Image image(pe::Read(pe::ModulePath(module)),ff);
   std::vector<local_shader244::Region> regions;
   for(const auto& section:image.sections)regions.push_back({section.VirtualAddress,section.Misc.VirtualSize,section.Characteristics});
   const auto binding=local_shader244::Discover(image.bytes,uint32_t(ff),regions);

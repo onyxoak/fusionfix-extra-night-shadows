@@ -15,11 +15,18 @@ uintptr_t CurrentOwner396(uint32_t key,uint32_t frame) noexcept {
 }
 namespace ModernOwners396 {
 fusion_owner396::Bindings bindings;
-SafetyHookInline ownerHook,setupHook;
+SafetyHookInline ownerHook,setupHook,excludedHook;
 DWORD ownerThread{};
 bool prepared{};
 std::atomic<bool> enabled{false};
 std::atomic<uint32_t> vehicleRecords{0},fixtureOwners{0},refused{0};
+void (*afterSetup401)(int) noexcept{};
+bool __cdecl Excluded(int renderList,uintptr_t entity,uint32_t type) noexcept {
+ if(excludedHook.ccall<bool>(renderList,entity,type))return true;
+ if(!enabled.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire))return false;
+ const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
+ return OwnHeadlightCaster::Exclude(entity,type,true);
+}
 bool VehicleKey(uint32_t key) noexcept {
  return Liberty20::publishedKeys127.Contains(uint32_t(reinterpret_cast<uintptr_t>(Liberty20::keyStorage)),key)||TailLight20::Contains(key);
 }
@@ -54,6 +61,7 @@ bool ReplaceRecord(uintptr_t address,const fusion_owner396::Exclusions* before,c
 }
 void __cdecl SetUp(int renderList,int slot) noexcept {
  setupHook.ccall<void>(renderList,slot);
+ if(enabled.load(std::memory_order_acquire)&&afterSetup401)afterSetup401(slot);
  if(!enabled.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||GetCurrentThreadId()!=ownerThread||
   renderList<0||renderList>=int(fusion_owner396::RenderLists)||!CShadows::pFrameCounter)return;
  const ModelEffectObserver::LastErrorScope error;
@@ -76,17 +84,19 @@ void PrepareHooks(const pe::Image& image) {
  bindings=fusion_owner396::Discover(image);
  fusion_owner396::ValidateLive(image,bindings,uint32_t(reinterpret_cast<uintptr_t>(CShadows::pFrameCounter)),[](uint32_t at,size_t n){return ReadMemory(at,n);});
  ownerThread=GetCurrentThreadId();
- Prepare(ownerHook,ff+bindings.owner,Owner);Prepare(setupHook,ff+bindings.setup,SetUp);prepared=true;
+ Prepare(ownerHook,ff+bindings.owner,Owner);Prepare(setupHook,ff+bindings.setup,SetUp);Prepare(excludedHook,ff+bindings.excluded,Excluded);prepared=true;
 }
 bool Enable(bool managerAndResourcesValidated) noexcept {
  if(!managerAndResourcesValidated||!prepared||GetCurrentThreadId()!=ownerThread)return false;
  if(!ownerHook.enable())return false;
  if(!setupHook.enable()){(void)ownerHook.disable();return false;}
+ if(!excludedHook.enable()){(void)setupHook.disable();(void)ownerHook.disable();return false;}
  enabled.store(true,std::memory_order_release);return true;
 }
 void Close() noexcept {
  enabled.store(false,std::memory_order_release);
  // Trampolines remain resident for any in-flight native calls.
  if(setupHook)(void)setupHook.disable();if(ownerHook)(void)ownerHook.disable();
+ if(excludedHook)(void)excludedHook.disable();
 }
 }

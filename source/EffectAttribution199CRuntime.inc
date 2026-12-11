@@ -92,7 +92,7 @@ void PrepareHooks() noexcept {
  try {
   Require(NativeProjection66::authenticated,"effect_attribution199c_projection_prerequisite");
   for(const auto [rva,size]:std::array<std::pair<uint32_t,size_t>,2>{{{0x6bcc50,0x7f},{0x6bccd0,0x663}}}){
-   const auto live=ReadMemory(game+rva,size);Require(original&&rva+size<=original->bytes.size()&&!memcmp(live.data(),original->bytes.data()+rva,size),"effect_attribution199c_native_body_changed");
+   const auto live=ReadGuardedRange403(game+rva,size);Require(original&&rva+size<=original->bytes.size()&&!memcmp(live.data(),original->bytes.data()+rva,size),"effect_attribution199c_native_body_changed");
   }
   Require(OriginalCall(effect_attribution199c::CallRva)==game+effect_attribution199c::TargetRva&&OriginalCall(0x6bccc6)==game+0x6bccd0,"effect_attribution199c_call_changed");
   Prepare(insertionHook,game+effect_attribution199c::CallRva,Insertion);

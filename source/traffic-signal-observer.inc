@@ -382,8 +382,8 @@ void TrafficAuthenticate(){
   pe::Image expected(raw,ff);
   // VerifyOfficial already authenticated all executable sections. Recheck the
   // exact atPool entry and entire body here, before any private hooks activate.
-  for(const auto& [rva,size]:{std::pair<uint32_t,size_t>{traffic_signal::PoolCallbackRva,5},
-                             {traffic_signal::PoolCallbackBodyRva,0xae}}){
+  for(const auto& [rva,size]:{std::pair<uint32_t,size_t>{modernBackend402?ModernBackend402::poolCallback403:traffic_signal::PoolCallbackRva,5},
+                             {modernBackend402?ModernBackend402::poolBody403:traffic_signal::PoolCallbackBodyRva,modernBackend402?sizeof(fusion_copy403::pool_bytes):0xae}}){
    const auto actual=ReadMemory(ff+rva,size);
    Require(!memcmp(actual.data(),expected.bytes.data()+rva,size),"traffic_pool_callback_code_changed");
   }
@@ -391,7 +391,7 @@ void TrafficAuthenticate(){
   const std::pair<uint32_t,size_t> ranges[]={{0x9208f0,0x747},{0x921040,0x197},{0x70ba00,0x22},{0x60d370,0x32},{0x714fc0,0x35},
    {0x6bcf33,0x70},{0x6bd2c0,0x73},{0x6c2dd0,0x98},{0x4d0aa0,0xff},{0x4d0bc0,0xf2}};
   for(const auto& [rva,size]:ranges){
-   const auto actual=ReadMemory(game+rva,size);
+   const auto actual=ReadGuardedRange403(game+rva,size);
    for(size_t n=0;n<size;++n)if(actual[n]!=original->bytes[rva+n]){
     Event(1,"TRAFFIC_GUARD_MISMATCH","rva="+std::to_string(rva)+" offset="+std::to_string(n)+" expected="+std::to_string(original->bytes[rva+n])+" actual="+std::to_string(actual[n]));
     throw std::runtime_error("traffic_native_lifecycle_bytes_changed");
@@ -412,12 +412,12 @@ void TrafficAuthenticate(){
    Event(1,"TRAFFIC_NATIVE_POOL_AUTHENTICATED",
     "backend=native ctor_rva=0x86c5f0 ctor_bytes=102 entire_function=exact lifecycle_guards=exact pool_layout=unchanged pool_capacity_unchanged=1 no_pool_hook=1");
   }else{
-  const auto evidence=traffic_signal::VerifyPoolHook(uint32_t(game),uint32_t(ff),fusionCallbacks213Authenticated,
+  const auto evidence=traffic_signal::VerifyPoolHook(uint32_t(game),uint32_t(ff),modernBackend402||fusionCallbacks213Authenticated,
    std::span<const uint8_t>(original->bytes.data()+traffic_signal::PoolCtorRva,0x66),readCode,
-   fusionHooks213->poolCallback,fusionHooks213->poolBody,&observedCallback213);
+   modernBackend402?ModernBackend402::poolCallback403:fusionHooks213->poolCallback,modernBackend402?ModernBackend402::poolBody403:fusionHooks213->poolBody,&observedCallback213);
   TrafficSignal::authenticated=true;
   Event(1,"TRAFFIC_POOL_HOOK_AUTHENTICATED","actual_code_capability=1 sha256="+pe::Hash(pe::Read(pe::ModulePath(reinterpret_cast<HMODULE>(ff))))+
-   " ff_version="+std::string(layout->version)+" ctor_rva=0x86c5fa return_rva=0x86c5ff safetyhook_stub=exact continuation=5_nops all_other_lifecycle_bytes=exact pool_layout=unchanged");
+   " ff_version="+std::string(modernBackend402?"instruction-discovered-modern":layout->version)+" ctor_rva=0x86c5fa return_rva=0x86c5ff safetyhook_stub=exact continuation=5_nops all_other_lifecycle_bytes=exact pool_layout=unchanged");
   }
  }catch(const std::exception& e){
   TrafficSignal::authenticated=false;

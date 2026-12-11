@@ -207,7 +207,12 @@ void PrepareHooks(std::span<const uint8_t> normalizedImage) noexcept {
    const auto* image=reinterpret_cast<const uint8_t*>(game);
    // Reuse Install's ownership-authenticated normalization for inherited
    // backend/header guards; raw supported backend redirects are not pristine.
-   Require(vehicle_map317::ValidateMappedImage(normalizedImage.data(),normalizedImage.size(),game),"boxes319_normalized_map_layout_changed");
+   // The legacy validator also authenticates the old allocator. The modern
+   // branch instead requires the complete native-manager/owner/atlas contract
+   // prepared above. Both branches still validate every actual map-consumer,
+   // command, resource and reset range below without normalization.
+   Require(modernBackend402?(ModernBackend402::managerContract403&&fusionfix::shadows::ce::ValidateMappedImage(normalizedImage.data(),normalizedImage.size(),game)):
+    vehicle_map317::ValidateMappedImage(normalizedImage.data(),normalizedImage.size(),game),"boxes319_normalized_map_layout_changed");
    // Our local map ABI and reset body must STILL match the current raw image.
    Require(vehicle_map317::ValidateLiveMapRanges(image,fusionfix::shadows::ce::ImageSize,game),"boxes319_live_map_layout_changed");
    Require(vehicle_map317::ValidateResetLayout(image,fusionfix::shadows::ce::ImageSize,game),"boxes317_reset_layout_changed");

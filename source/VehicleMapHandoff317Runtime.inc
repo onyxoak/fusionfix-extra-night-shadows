@@ -16,6 +16,11 @@ struct Board317 {
 std::atomic_flag boardLock317=ATOMIC_FLAG_INIT;
 Board317 nativeBoard317;std::array<Board317,2> bankBoards317;
 std::atomic<uint64_t> nativeEpoch317{};
+// Modern selection identifies packets before native projection construction.
+// Keep them pending until the upstream setup phase seals each slot's geometry.
+bool modernManager401{};
+thread_local uint64_t selectionEpoch401{};
+Board317 pendingBoard401;
 std::array<std::atomic<uint64_t>,2> bankEpoch317{};
 SafetyHookMid mapCopy317;bool mapPrepared317=false;
 struct Plan317 {vehicle_handoff317::Plan plan{};uint64_t token{};Source317 source{};uint64_t resourceEpoch{};uint32_t expectedSource{},expectedAtlas{};};
@@ -87,7 +92,50 @@ void Selected317() noexcept {
  nativeBoard317=next;boardLock317.clear(std::memory_order_release);++selected317;
  for(const auto& entry:next.slots)if(entry.valid)++nativeEntries317;
 }
+void BeginModern401() noexcept {
+ if(!modernManager401)return;
+ selectionEpoch401=nativeEpoch317.fetch_add(1,std::memory_order_acq_rel)+1;
+ if(boardLock317.test_and_set(std::memory_order_acquire)){++rejected317;return;}
+ nativeBoard317={};pendingBoard401={};boardLock317.clear(std::memory_order_release);
+}
+void SelectedModern401(std::span<const uint32_t> keys) noexcept {
+ if(!modernManager401||!selectionEpoch401||keys.size()!=7||!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire))return;
+ Board317 next{};next.selection=selectionEpoch401;next.tick=GetTickCount();
+ if(!Inputs317(next.lights,next.count,next.frame)||nativeEpoch317.load(std::memory_order_acquire)!=next.selection)return;
+ std::array<unsigned,7> matches{};
+ for(uint32_t index=0;index<next.count;++index){
+  rage::CLightSource packet{};if(!Copy(next.lights+uintptr_t(index)*sizeof(packet),packet))return;
+  const auto key=uint32_t(packet.mCastShadows);if(!key)continue;
+  for(unsigned slot=0;slot<7;++slot)if(keys[slot]==key){
+   ++matches[slot];auto& entry=next.slots[slot];entry.index=index;entry.sourceGeneration=next.selection;entry.packet=packet;entry.modern=true;
+   if(!vehicle_map317::DecodeSource(Bytes317(packet),entry.projection))matches[slot]=2;
+  }
+ }
+ for(unsigned slot=0;slot<7;++slot)if(matches[slot]!=1)next.slots[slot]={};
+ uintptr_t lights{};uint32_t count{},frame{};
+ if(!Inputs317(lights,count,frame)||lights!=next.lights||count!=next.count||frame!=next.frame||nativeEpoch317.load(std::memory_order_acquire)!=next.selection)return;
+ if(boardLock317.test_and_set(std::memory_order_acquire)){++rejected317;return;}
+ if(nativeEpoch317.load(std::memory_order_acquire)==next.selection){pendingBoard401=next;nativeBoard317=next;++selected317;}
+ boardLock317.clear(std::memory_order_release);
+}
+bool SealModern401(unsigned slot) noexcept {
+ if(!modernManager401||slot<1||slot>7||!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire))return false;
+ Board317 pending{};
+ if(boardLock317.test_and_set(std::memory_order_acquire)){++rejected317;return false;}
+ pending=pendingBoard401;boardLock317.clear(std::memory_order_release);
+ if(!pending.selection||nativeEpoch317.load(std::memory_order_acquire)!=pending.selection)return false;
+ auto entry=pending.slots[slot-1];if(!entry.modern||!entry.sourceGeneration)return false;
+ vehicle_map317::Projection projection{};modern_map398::Geometry geometry{};
+ if(!NativeProjection317(slot,projection,&geometry)||projection!=entry.projection)return false;
+ entry.geometry=geometry;entry.valid=true;
+ if(!FreshSource317(pending,entry,slot))return false;
+ if(boardLock317.test_and_set(std::memory_order_acquire)){++rejected317;return false;}
+ const bool same=pendingBoard401.selection==pending.selection&&nativeBoard317.selection==pending.selection&&nativeEpoch317.load(std::memory_order_acquire)==pending.selection;
+ if(same){nativeBoard317.slots[slot-1]=entry;++nativeEntries317;}
+ boardLock317.clear(std::memory_order_release);return same;
+}
 void Copied317(SafetyHookContext& regs) noexcept {
+ if(modernManager401)for(unsigned slot=1;slot<=7;++slot)(void)SealModern401(slot);
  if(!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire))return;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  uint32_t bank{},destination{},source{},size{};

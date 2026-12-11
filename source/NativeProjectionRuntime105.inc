@@ -135,14 +135,14 @@ void PrepareHooks() {
  // Authentication covers both constructor callpaths and exact constructor/copy
  // bodies. Relocation-bearing store range uses mapped original, not diskbytes.
  for(const auto [rva,size]:std::array<std::pair<uint32_t,size_t>,3>{{{0x6bcc50,0x7f},{0x6bccd0,0x900},{0x1b8580,0x150}}}){
-  const auto bytes=ReadMemory(game+rva,size);
+  const auto bytes=ReadGuardedRange403(game+rva,size);
   for(size_t n=0;n<size;++n)if(bytes[n]!=original->bytes[rva+n]){
    Event(1,"PROJECTION_GUARD70_MISMATCH","rva="+std::to_string(rva)+" offset="+std::to_string(n));break;
   }
   Require(!memcmp(bytes.data(),original->bytes.data()+rva,size),"projection66_native_body_guard_failed");
  }
  std::vector<uint8_t> callback;
- const auto* copyProfile213=(!nativeBackend&&layout)?CopyProfile218():nullptr;
+ const auto* copyProfile213=(!nativeBackend&&(layout||modernBackend402))?CopyProfile218():nullptr;
  const bool knownVersion213=copyProfile213&&fusionModule213Authenticated;
  if(knownVersion213){
   const auto raw=pe::Read(pe::ModulePath(reinterpret_cast<HMODULE>(ff)));

@@ -307,13 +307,17 @@ void PrepareHooks() noexcept {
   if(!nativeBackend){
    // Version-specific official FlagsHook: callback, generated stub, six displaced bytes,
    // and continuation are authenticated. All other producer bytes stay exact.
-   Require(fusionCallbacks213Authenticated&&fusionHooks213,"FusionFix_callback_code_changed");
-   VerifyBranch(0x81e615,fusionHooks213->flagsCallback,true,6);officialFlags=true;
+   if(modernBackend402){Require(ModernBackend402::flags403!=0,"modern403_flags_callback_missing");VerifyBranch(0x81e615,ModernBackend402::flags403,true,6);VerifyBranch(0x81db60,ModernBackend402::entity403,true,6);ModernBackend402::ValidateEffect403();}
+   else {Require(fusionCallbacks213Authenticated&&fusionHooks213,"FusionFix_callback_code_changed");VerifyBranch(0x81e615,fusionHooks213->flagsCallback,true,6);}
+   officialFlags=true;
   }
   for(const auto& range:{std::pair<uint32_t,size_t>{0x81db60,0x81e1f1-0x81db60},
                          {0x81e200,0x81ede5-0x81e200}}){
    Require(range.first+range.second<=original->bytes.size(),"model_observer_image_range");
    auto actual=ReadMemory(game+range.first,range.second);
+   if(modernBackend402)for(const auto overlay:{std::pair<uint32_t,size_t>{0x81db60,6},{0x81e1a4,5}})
+    if(overlay.first>=range.first&&overlay.first+overlay.second<=range.first+range.second)
+     std::copy_n(original->bytes.data()+overlay.first,overlay.second,actual.data()+overlay.first-range.first);
    if(officialFlags&&range.first==0x81e200)
     std::copy_n(original->bytes.data()+0x81e615,6,actual.data()+0x81e615-range.first);
    Require(!memcmp(actual.data(),original->bytes.data()+range.first,range.second),"model_observer_native_guard");

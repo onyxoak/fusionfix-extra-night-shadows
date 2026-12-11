@@ -114,3 +114,14 @@ GPL-3.0. The separate interoperation experiment retains upstream temporal AA.
 Its owned-memory fixture uses the installed ScriptHook forwarding instruction
 shape for diagnosis, without linking or distributing its runtime DLL. Existing
 ScriptHook, DXVK, SafetyHook and Zydis attribution and license files are preserved.
+
+The modern compatibility integration in `ModernBackend402Runtime.inc`,
+`ModernManager401Runtime.inc`, `CompatibleRange403Runtime.inc` and
+`FusionCopyPattern403.hpp` follows the same pinned upstream revision's
+`comvars.ixx`, `nightshadows.ixx` and `limits.ixx`, by ThirteenAG and FusionFix
+contributors under GPL-3.0. Generated instruction shapes retain this origin;
+they do not establish original authorship of upstream work. The read-only ASI
+Settings ABI follows [FusionFixUtils](https://github.com/ThirteenAG/FusionFixUtils).
+The paired receiver preserves FusionShaders contributors' native shadow code
+and the existing Alexey/MrBulkinAleksey and Liberty's Shadows fallback credits.
+All upstream license files and corresponding-source obligations are retained.

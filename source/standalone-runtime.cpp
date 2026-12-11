@@ -6,6 +6,9 @@
 #include "ModernSubmissionFlow394.hpp"
 #include "FusionNativeOwners396.hpp"
 #include "FusionNativeAtlas397.hpp"
+#include "FusionNativeManager399.hpp"
+#include "FusionNativeSubmission394.hpp"
+#include "FusionCopyPattern403.hpp"
 #include "BackendVersions213.hpp"
 #include "FusionHooks213.hpp"
 #include "BoxShaderIdentity216.hpp"
@@ -55,11 +58,14 @@ namespace preset117 { ReadResult startup;State applied;bool backendLimited{},veh
 #include "FixtureLight244.hpp"
 #include <cwctype>
 #include "PerformanceWorkAvoidance224.hpp"
+#define LIBERTY_TEMPORAL_EMBEDDED402
+#include "FusionTemporalRuntime400.inc"
+#undef LIBERTY_TEMPORAL_EMBEDDED402
 extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoidance224::mode;}
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate398";
+constexpr char CandidateBuild32[]="candidate403";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -67,6 +73,7 @@ SafetyHookMid boundary,caster,contact,camera,brightness,warning;
 std::atomic<uint32_t> warningHidden{0};
 SafetyHookInline playerSubmit,npcSubmit,nativeSubmit;
 bool nativeBackend=false;
+bool modernBackend402=false;
 bool ownExtra=true,ownHeadlight=true,ownVehicle=true;
 namespace TailLight20 {
  extern bool requested;
@@ -114,6 +121,7 @@ FFLayout detectedLayout218{};
 fusion_hooks213::Layout detectedHooks218{};
 backend_versions213::Layout detectedBackend218{};
 copy_versions213::Layout detectedCopy218{};
+copy_versions213::Layout modernCopy403{};
 std::string detectedHash218;
 std::unique_ptr<pe::Image> detectedImage218;
 bool structuralFusion218=false;
@@ -123,6 +131,7 @@ const backend_versions213::Layout* BackendProfile218(){
  return nullptr;
 }
 const copy_versions213::Layout* CopyProfile218(){
+ if(modernBackend402)return &modernCopy403;
  if(structuralFusion218)return &detectedCopy218;
  const auto* backend=BackendProfile218();if(!backend)return nullptr;
  return &copy_versions213::Layouts[backend-backend_versions213::Layouts];
@@ -359,6 +368,7 @@ std::string CallbackOwner213(uint32_t address) noexcept {
  }catch(...){return "callback_module=unavailable";}
 }
 
+#include "ModernBackend402Runtime.inc"
 // Establish each exact known overlay, including heap relay ownership. An E9
 // alone never licenses replacing an unknown mod's branch.
 void VerifyBranch(uint32_t rva,uint32_t callbackRva,bool mid,size_t overwrite,uint8_t opcode=0xe9) {
@@ -381,7 +391,8 @@ void VerifyBranch(uint32_t rva,uint32_t callbackRva,bool mid,size_t overwrite,ui
  size_t displaced=5;
  if(rva==0x527bd4){const uint8_t expected[]{0xa8,6,0x90,0x90,0x90};Require(!memcmp(native.data(),expected,5),"admission_continuation_changed");}
  else if(rva==0x6e3736||rva==0x4d0f82){for(size_t n=0;n<5;++n)Require(native[n]==0x90,"nop_continuation_changed");}
- else {displaced=rva==0x81e615?6:8;Require(!memcmp(native.data(),original->bytes.data()+rva,displaced),"native_continuation_changed");}
+ else if(rva==0x63e059||rva==0x97837d){Require(original->bytes[rva]==0xe8&&native[0]==0xe8&&uint32_t(trampoline+5+U32(native.data()+1))==uint32_t(game+rva+5+U32(original->bytes.data()+rva+1)),"modern403_traffic_continuation_changed");}
+ else {displaced=(rva==0x81e615||rva==0x81db60)?6:8;Require(!memcmp(native.data(),original->bytes.data()+rva,displaced),"native_continuation_changed");}
  Require(native[displaced]==0xe9,"continuation_branch_changed");
  Require(static_cast<uint32_t>(trampoline+displaced+5+U32(native.data()+displaced+1))==game+rva+displaced,"continuation_destination_changed");
 }
@@ -389,6 +400,7 @@ std::vector<uint8_t> GuardedImage() {
  auto live=original->bytes;
  const auto headers=ReadMemory(game,4096);std::copy(headers.begin(),headers.end(),live.begin());
  for(const auto& sec:original->sections)if(sec.Characteristics&IMAGE_SCN_MEM_EXECUTE){const auto actual=ReadMemory(game+sec.VirtualAddress,sec.Misc.VirtualSize);std::copy(actual.begin(),actual.end(),live.begin()+sec.VirtualAddress);}
+ if(modernBackend402)return ModernBackend402::Normalize(std::move(live),[](uint32_t site,uint32_t callback,size_t size){VerifyBranch(site,callback,true,size,0xe9);});
  struct Entry{PatchKind kind;uint32_t rva,callback;size_t length;bool mid;uint8_t op;};
  const Entry entries[]{
   {PatchKind::HeadlightCall,0x63dfea,layout->player,5,false,0xe8},{PatchKind::HeadlightCall,0x63e1ca,layout->player,5,false,0xe8},
@@ -416,6 +428,7 @@ void VerifyOfficial() {
  ff=reinterpret_cast<uintptr_t>(module);nativeBackend=false;
  const auto raw=pe::Read(pe::ModulePath(module));
  const auto diagnosticHash=pe::Hash(raw); // Support evidence only; never an activation gate.
+ if(ModernBackend402::Discover(raw,uint32_t(process)))return;
  try{DiscoverFusion218(raw,diagnosticHash,process);return;}
  catch(const std::exception&){
   // Older layouts remain eligible through their actual installed process hook,
@@ -440,6 +453,7 @@ void VerifyOfficial() {
  Event(1,"SHADOW_HOOK_CAPABILITIES233","detection=current_process_hook_and_bindings version_allowlist=0 file_hash_allowlist=0 module_name_allowlist=0");
 }
 #include "ShadowCopyChain233Runtime.inc"
+#include "CompatibleRange403Runtime.inc"
 uintptr_t Operand(const char* signature,unsigned offset){return U32(bindings->bytes.data()+bindings->Find(signature)+offset);}
 size_t Binding(const char* first,const char* second){
  try{return bindings->Find(first);}catch(const std::runtime_error& e){if(std::string(e.what()).rfind("pattern count=0:",0)!=0)throw;return bindings->Find(second);}
@@ -458,11 +472,12 @@ void ResolveGame() {
  // FF's window patches replace the patterns after resolving these plain
  // game pointers. Exact 5.1 stores are audited at FF RVAs 5D93A and 5D97D.
  // This does not depend on the CSettings ABI or copy a user setting.
- if(nativeBackend){rage::grcDevice::ms_nActiveWidth=&ownWidth;rage::grcDevice::ms_nActiveHeight=&ownHeight;}
+ if(nativeBackend||modernBackend402){rage::grcDevice::ms_nActiveWidth=&ownWidth;rage::grcDevice::ms_nActiveHeight=&ownHeight;const auto* view=PlayerShadowAllocation::SceneViewport();if(view){ownWidth=view->mWidth;ownHeight=view->mHeight;}}
  else {rage::grcDevice::ms_nActiveWidth=reinterpret_cast<int32_t*>(OfficialGameData(layout->width));
  rage::grcDevice::ms_nActiveHeight=reinterpret_cast<int32_t*>(OfficialGameData(layout->height));}
  Require(*rage::grcDevice::ms_nActiveWidth>=16&&*rage::grcDevice::ms_nActiveWidth<=16384&&*rage::grcDevice::ms_nActiveHeight>=16&&*rage::grcDevice::ms_nActiveHeight<=16384,"active_dimensions_invalid");
- if(preset117::UseOwnedBackend117(nativeBackend)){bExtraNightShadows.value=&ownExtra;bHeadlightShadows.value=&ownHeadlight;bVehicleNightShadows.value=&ownVehicle;}
+ if(modernBackend402){bExtraNightShadows.value=&ModernBackend402::extra;bHeadlightShadows.value=&ModernBackend402::head;bVehicleNightShadows.value=&ModernBackend402::vehicle;}
+ else if(preset117::UseOwnedBackend117(nativeBackend)){bExtraNightShadows.value=&ownExtra;bHeadlightShadows.value=&ownHeadlight;bVehicleNightShadows.value=&ownVehicle;}
  else {bExtraNightShadows.value=reinterpret_cast<const bool*>(ff+layout->extra);bHeadlightShadows.value=reinterpret_cast<const bool*>(ff+layout->headlight);bVehicleNightShadows.value=reinterpret_cast<const bool*>(ff+layout->vehicle);}
  bExtraNightShadows.configured=&ownExtra;bHeadlightShadows.configured=&ownHeadlight;bVehicleNightShadows.configured=&ownVehicle;
  CShadows::pFrameCounter=reinterpret_cast<uint32_t*>(game+fusionfix::shadows::ce::FrameCounterRva);
@@ -596,6 +611,12 @@ uintptr_t LightCasterOwner(uintptr_t key) noexcept {
 }
 #include "ModernOwners396Runtime.inc"
 #include "ModernAtlas397Runtime.inc"
+#include "ModernManager401Runtime.inc"
+void ModernBackend402::Poll() noexcept {
+ if(!modernBackend402||GetTickCount()-lastRead<1000)return;
+ const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
+ try{(void)ReadSettings();}catch(...){/* Keep the last validated upstream settings; no upstream writes. */}
+}
 std::atomic<uint32_t> projectionRankingChecks133{0},projectionRankingQueries133{0},projectionRankingAccepted133{0},projectionRankingRefused133{0};
 void PublishVisibleReceiver133() {
  if(!PlayerShadowAllocation::visibleReceiverExperiment133||!hotCountersEnabled||!log||!log->Enabled())return;
@@ -706,7 +727,7 @@ void RefreshApplied119State() noexcept {
  // gate (nightshadows.ixx121). OwnedSchema3 scalars cannot enable it.
  // No privateCSettings access or write: layout/module were authenticated.
  uint8_t vehicleGate{};
- const bool gateRead=!nativeBackend&&layout&&ff&&reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))==ff&&Liberty20::Copy(ff+layout->vehicle,&vehicleGate,1)&&vehicleGate<=1;
+ const bool gateRead=modernBackend402?(vehicleGate=uint8_t(ModernBackend402::vehicle),ModernBackend402::api.Get!=nullptr):!nativeBackend&&layout&&ff&&reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))==ff&&Liberty20::Copy(ff+layout->vehicle,&vehicleGate,1)&&vehicleGate<=1;
  preset117::backendReadFailed119=!gateRead;
  preset117::vehicleDepthUnavailable119=gateRead&&!vehicleGate;
  if(!gateRead||!vehicleGate){actual.features[size_t(preset117::Feature::DualHeadlights)]=false;actual.features[size_t(preset117::Feature::TailLights)]=false;}
@@ -757,6 +778,7 @@ void PreCacheSelection(SafetyHookContext& regs) noexcept {
  PlayerShadowAllocation::StabilizeMapOrdinals(regs);
 }
 void DisableAll() noexcept {
+ ModernManager401::Close();ModernOwners396::Close();ModernBackend402::ReleaseSubmission403();
  HeadlightAtlas388::DisableHooks();
  NativeCachedIndoor368::Disable();
  InteriorProducer347::Disable();
@@ -800,7 +822,7 @@ void Install() {
  startup_progress274::Set(startup_progress274::Stage::Volumetric);
  VolumetricCompat199::AuthenticateAndNormalize(image);
  startup_progress274::Set(startup_progress274::Stage::BackendHooks);
- FusionBackend130::PrepareHooks();
+ if(!modernBackend402)FusionBackend130::PrepareHooks();
  startup_progress274::Set(startup_progress274::Stage::PoleHooks);
  PoleStaticPartition141::Prepare(image);PoleDepthRepair157::discoverLocal244=LocalShader244::Discover;PoleDepthRepair157::PrepareHooks();PoleDrawWitness145::PrepareHooks();
  startup_progress274::Set(startup_progress274::Stage::LightPreparation);
@@ -846,6 +868,7 @@ void Install() {
 
  }
  Require(fusionfix::shadows::ce::ValidateMappedImage(image.data(),image.size(),game),"headlight_guard_failed");
+ if(!modernBackend402){
  Require(fusionfix::shadows::ce::allocation::ValidateMappedImage(image.data(),image.size(),game),"allocator_guard_failed");
  Require(fusionfix::shadows::ce::casterguard::Validate(image.data(),image.size(),game),"caster_guard_failed");
  // The original lookup validator is pointer-based; validate its exact bytes
@@ -853,6 +876,13 @@ void Install() {
  for(unsigned i=0;i<sizeof(shadow_lookup_layout::Original);){bool reloc=false;for(auto r:shadow_lookup_layout::Relocs)if(i==r)reloc=true;
   if(reloc){Require(U32(image.data()+0x525db0+i)==U32(shadow_lookup_layout::Original+i)-0x400000+game,"lookup_relocation_guard_failed");i+=4;}
   else {Require(image[0x525db0+i]==shadow_lookup_layout::Original[i],"lookup_guard_failed");++i;}}
+ }else{
+  // The modern native manager, exclusion code and installed selector are
+  // authenticated separately below. Never install the legacy cache/filter
+  // hooks over those owners, or normalize them merely to satisfy an old guard.
+  const auto render=ReadMemory(game+0x977a00,32),contactBody=ReadMemory(game+0x63de5e,8);
+  Require(!std::memcmp(render.data(),original->bytes.data()+0x977a00,render.size())&&!std::memcmp(contactBody.data(),original->bytes.data()+0x63de5e,contactBody.size()),"modern403_native_render_or_contact_changed");
+ }
  // Steam restores some low-RVA code only after launch. Resolve those game
  // globals from the verified post-init image, never encrypted disk bytes.
  startup_progress274::Set(startup_progress274::Stage::GameBindings);
@@ -868,7 +898,7 @@ void Install() {
  constexpr uint8_t driver[]{0x74,0x33,0x8B,0x8E,0x50,0x0F,0,0,0x85,0xC9,0x74,0x29,0x80,0xB9,0x18,0x02,0,0,0,0x75,0x20,0x80,0xB9,0x19,0x02,0,0,0,0x74,0x17};
  const auto driverCode=ReadMemory(game+0x63fb42,sizeof(driver));const auto brightnessCode=ReadMemory(game+0x63fb77,7);
  Require(!memcmp(driverCode.data(),driver,sizeof(driver))&&brightnessCode[0]==0x80&&brightnessCode[1]==0x3d&&U32(brightnessCode.data()+2)==game+0xc3cc49&&brightnessCode[6]==0,"brightness_guard_failed");
- if(!nativeBackend&&layout->warningPush){
+ if(!nativeBackend&&!modernBackend402&&layout->warningPush){
  const auto warningCall=ReadMemory(ff+layout->warningPush,20);
  const uint8_t warningAfter[]{0x8b,0xf0,0x83,0xc4,0x04,0x66,0x83,0x3e,0x00};
  Require(warningCall[0]==0x68&&U32(warningCall.data()+1)==ff+layout->warningKey&&Branch(ff+(layout->warningPush+5),0xe8)==ff+layout->textLookup&&
@@ -876,6 +906,7 @@ void Install() {
  }
  using namespace PlayerShadowAllocation;
  startup_progress274::Set(startup_progress274::Stage::CoreHooks);
+ if(!modernBackend402){
  Prepare(selectionHook,game+allocation::SelectionRva,Select);Prepare(collectHook,game+allocation::CollectRva,Collect);
  Prepare(finalizeHook,game+allocation::FinalizeRva,Finalize);Prepare(lampDistanceHook,game+allocation::LampDistanceRva,AdjustLampDistance);
  Prepare(compareResultHook,game+allocation::CompareResultRva,CompareNativeCandidates);Prepare(cacheResultHook,game+allocation::CacheResultRva,ProtectCacheDependencies);
@@ -883,10 +914,17 @@ void Install() {
  if(nativeBackend){Prepare(nativeSubmit,game+fusionfix::shadows::ce::SubmitRva,NativeStore);
   CShadows::hbStoreStaticShadow.fun=reinterpret_cast<CShadows::SubmitHeadlight>(nativeSubmit.trampoline().address());}
  else {Prepare(playerSubmit,ff+layout->player,Player);Prepare(npcSubmit,ff+layout->npc,NPC);}
- Prepare(shsub_925DB0,game+0x525db0,Lookup);Prepare(shsub_D77A00,game+0x977a00,Render);
- Prepare(caster,game+0x6e3736,Caster);Prepare(contact,game+0x63de5e,Contact);
+ Prepare(shsub_925DB0,game+0x525db0,Lookup);Prepare(caster,game+0x6e3736,Caster);
+ }else{
+  Require(ModernBackend402::image!=nullptr,"modern403_image_missing");
+  ModernOwners396::PrepareHooks(*ModernBackend402::image);ModernAtlas397::PrepareBindings(*ModernBackend402::image);ModernManager401::PrepareHooks(*ModernBackend402::image);ModernBackend402::managerContract403=true;
+  Prepare(playerSubmit,ff+ModernBackend402::submission.player,ModernSubmission394::Player);Prepare(npcSubmit,ff+ModernBackend402::submission.npc,ModernSubmission394::NPC);
+  ModernSubmission394::nativeOriginal403=reinterpret_cast<CShadows::SubmitHeadlight>(game+fusionfix::shadows::ce::SubmitRva);
+  CShadows::hbStoreStaticShadow.fun=ModernSubmission394::nativeOriginal403;
+ }
+ Prepare(shsub_D77A00,game+0x977a00,Render);Prepare(contact,game+0x63de5e,Contact);
  Prepare(camera,game+0x30c6f,Camera);Prepare(brightness,game+0x63fb77,Brightness);
- if(!nativeBackend&&layout->warningPush)Prepare(warning,ff+(layout->warningPush+10),Warning);
+ if(!nativeBackend&&!modernBackend402&&layout->warningPush)Prepare(warning,ff+(layout->warningPush+10),Warning);
  startup_progress274::Set(startup_progress274::Stage::ModelHooks);
  ModelEffectObserver::PrepareHooks();
  CoronaLight20::PrepareHooks();
@@ -895,10 +933,14 @@ void Install() {
  startup_progress274::Set(startup_progress274::Stage::ShutdownHooks);
  ModelReferenceQueue189::PrepareHooks();ShutdownResource235::PrepareHooks();
  startup_progress274::Set(startup_progress274::Stage::ProjectionHooks);
- NativeProjection66::PrepareHooks();ArcadePlacement197::Prepare();NativeCachedIndoor368::Prepare(image);NativeInteriorPriority370::Prepare(image);
+ NativeProjection66::PrepareHooks();ArcadePlacement197::Prepare();if(!modernBackend402){NativeCachedIndoor368::Prepare(image);NativeInteriorPriority370::Prepare(image);}
  EffectAttribution199C::PrepareHooks();
  startup_progress274::Set(startup_progress274::Stage::ConsumerHooks);
- ConsumerShadow75::PrepareHooks();SceneryFade198B::PrepareHooks(ConsumerShadow75::prepared);NativeProducerGate116::PrepareHooks();HeadlightAtlas388Integration::Wire();ProxyShadows278::PrepareHooks();VehicleBoxes216::PrepareHooks(image);HeadlightAtlas388Integration::Prepare();
+ ConsumerShadow75::PrepareHooks();SceneryFade198B::PrepareHooks(ConsumerShadow75::prepared);NativeProducerGate116::PrepareHooks();if(!modernBackend402)HeadlightAtlas388Integration::Wire();ProxyShadows278::PrepareHooks();VehicleBoxes216::PrepareHooks(image);if(!modernBackend402)HeadlightAtlas388Integration::Prepare();
+ if(modernBackend402){
+  Require(ConsumerShadow75::prepared&&ProxyShadows278::prepared&&VehicleBoxes216::prepared&&VehicleBoxes216::mapPrepared317,"modern403_fallback_preparation_incomplete");
+  Require(ModernAtlas397::AdmitMetadata(VehicleBoxes216::atlasResourceEpoch317.load(std::memory_order_acquire)),"modern403_atlas_metadata_unavailable");
+ }
  if(ownerAuditEnabled){
   // Entire wrapper and candidate producer bodies must remain the exact mapped executable.
   const std::pair<uint32_t,size_t> ranges[]={{0x6bcc50,0x7f},{0x640790,0x1e20},{0x644b36,0x35},{0x640620,0x167}};
@@ -916,6 +958,7 @@ void Install() {
  unsigned requiredHooks=0;
  std::vector<PreparedHookRange> preparedRanges;
  for(const auto* hook:inlinePlan)if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
+ if(modernBackend402)for(const auto* hook:{&ModernOwners396::ownerHook,&ModernOwners396::setupHook,&ModernOwners396::excludedHook,&ModernManager401::updateHook})if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
  for(const auto* hook:midPlan)if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
  if(ownerProbe)preparedRanges.push_back({ownerProbe.target_address(),ownerProbe.original_bytes().size()});
  if(NativeProjection66::constructorHook)preparedRanges.push_back({NativeProjection66::constructorHook.target_address(),NativeProjection66::constructorHook.original_bytes().size()});
@@ -940,13 +983,18 @@ void Install() {
  for(auto* hook:inlinePlan)if(*hook)Require(gate.HookEnabled(bool(hook->enable())),"inline_enable_failed");
  for(auto* hook:midPlan)if(*hook)Require(gate.HookEnabled(bool(hook->enable())),"mid_enable_failed");
  Require(gate.Commit(),"activation_incomplete");
- Require(FusionBackend130::Commit(),"fusion_backend130_commit_refused");
+ if(!modernBackend402)Require(FusionBackend130::Commit(),"fusion_backend130_commit_refused");
+ else {
+  Require(ModernOwners396::Enable(ModernAtlas397::MetadataReady(VehicleBoxes216::atlasResourceEpoch317.load(std::memory_order_acquire))),"modern403_owner_enable_refused");
+  Require(ModernManager401::Enable(ProxyShadows278::prepared&&VehicleBoxes216::mapPrepared317),"modern403_manager_enable_refused");requiredHooks+=4;
+  Require(ModernBackend402::BindSubmission403(uint32_t(reinterpret_cast<uintptr_t>(&ModernSubmission394::Store))),"modern403_submission_binding_refused");
+ }
  requiredHooks+=GpuProfiling39::EnableHooks();
  requiredHooks+=FrameTime151::Enable(GpuProfiling39::enabled.load());
  cameraPriority=true;nativeLampPriority=true;publicationEnabled=true;ShadowLookupGuard::ready=true;HeadlightEnhancement::imageBase=game;
  bCloseHeadlightRelevance=true;bTrafficSelfShadowFix=true;
  OwnHeadlightCaster::enabled.store(true,std::memory_order_release);NearbyVehicleLighting36::enabled.store(true,std::memory_order_release);ready.store(true,std::memory_order_release);
- addonActive.store(true,std::memory_order_release);Event(1,"ACTIVE",std::string("build=")+CandidateBuild32+" game=1.2.0.59 backend="+(nativeBackend?"native":layout->version)+" required_hooks="+std::to_string(requiredHooks)+" shared_pre_cache=1");
+ addonActive.store(true,std::memory_order_release);Event(1,"ACTIVE",std::string("build=")+CandidateBuild32+" game=1.2.0.59 backend="+(modernBackend402?"modern-native":nativeBackend?"native":layout->version)+" required_hooks="+std::to_string(requiredHooks)+" shared_pre_cache="+std::to_string(!modernBackend402));
  startup_progress274::Set(startup_progress274::Stage::EnableLighting);
  TrafficInstall();
  Liberty20::EnableHooks();TailLight20::EnableHooks(bool(Liberty20::freeObserver));ModelEffectObserver::EnableHooks();InteriorProducer347::Enable();WorldGeometry20::EnableHooks();LateDrawCull228::Enable();
@@ -957,12 +1005,13 @@ void Install() {
  CoronaLight20::EnableHooks();
  WireModelProjection69();
  NativeProjection66::Enable();
- NativeCachedIndoor368::Enable();
+ if(!modernBackend402)NativeCachedIndoor368::Enable();
  EffectAttribution199C::Enable();
- ConsumerShadow75::Enable();SceneryFade198B::Enable(ConsumerShadow75::active.load(std::memory_order_acquire));NativeProducerGate116::Enable();VehicleBoxes216::Enable();ShutdownResource235::Enable();fixture_trace326::reader327.store(Liberty20::CopyLocal,std::memory_order_release);fixture_trace326::game327.store(game,std::memory_order_release);fixture_trace326::frame327.store(reinterpret_cast<uintptr_t>(CShadows::pFrameCounter),std::memory_order_release);fixture_trace326::deferred327.store(game+OwnHeadlightCaster::guard::DeferredFlagRva,std::memory_order_release);fixture_trace326::lease.store(&CaptureDiagnostic44::sampleSources,std::memory_order_release);FixtureShadow244::Enable();ProxyShadows278::Enable();HeadlightAtlas388Integration::Enable();
+ ConsumerShadow75::Enable();SceneryFade198B::Enable(ConsumerShadow75::active.load(std::memory_order_acquire));NativeProducerGate116::Enable();VehicleBoxes216::Enable();ShutdownResource235::Enable();fixture_trace326::reader327.store(Liberty20::CopyLocal,std::memory_order_release);fixture_trace326::game327.store(game,std::memory_order_release);fixture_trace326::frame327.store(reinterpret_cast<uintptr_t>(CShadows::pFrameCounter),std::memory_order_release);fixture_trace326::deferred327.store(game+OwnHeadlightCaster::guard::DeferredFlagRva,std::memory_order_release);fixture_trace326::lease.store(&CaptureDiagnostic44::sampleSources,std::memory_order_release);FixtureShadow244::Enable();ProxyShadows278::Enable();if(!modernBackend402)HeadlightAtlas388Integration::Enable();
+ if(modernBackend402)Require(VehicleBoxes216::active.load(std::memory_order_acquire)&&ProxyShadows278::active.load(std::memory_order_acquire),"modern403_both_fallbacks_required");
  preset117::refreshApplied119Hook=RefreshApplied119State;
  startup_progress274::Set(startup_progress274::Stage::NightSettings);
- NativeNightPrerequisite128::Prepare();
+ if(!modernBackend402)NativeNightPrerequisite128::Prepare();
  Event(1,"NIGHT_STATE236_ROUTE",NativeNightPrerequisite128::route.authenticated?"setting_hook=connected version_allowlist=0":"setting_getter_hook_unavailable lighting_stays_active=1 version_allowlist=0");
  RefreshApplied119State();
  preset117::backendOwner233Hook=[]() noexcept {return pe::ModuleAt(ff);};
@@ -1106,6 +1155,7 @@ void PublishShadowTransitions69() {
 }
 void OnFrame(SafetyHookContext&) noexcept {
  FusionBackend130::Boundary(); // Restore/defer service MUST precede failed return.
+ ModernBackend402::Poll();
  const auto frameStart154=FrameBoundary154::Start();
  if(addonActive.load(std::memory_order_acquire)&&original&&preset117::menuPending117.load(std::memory_order_acquire))preset117::RetryMenu117(game,original->bytes.data(),original->bytes.size());
  const fusionfix::shadows::FloatingPointState fp;
@@ -1116,7 +1166,7 @@ void OnFrame(SafetyHookContext&) noexcept {
  })){FrameBoundary154::Sample(frameStart154,false);return;}
  FrameBoundary154::Sample(frameStart154,true);
  if(addonActive.load(std::memory_order_acquire)){
-  if(nativeBackend){const auto* viewport=PlayerShadowAllocation::SceneViewport();
+  if(nativeBackend||modernBackend402){const auto* viewport=PlayerShadowAllocation::SceneViewport();
    if(viewport&&Liberty20::Copy(uintptr_t(viewport)+0x2b0,&ownWidth,4)&&Liberty20::Copy(uintptr_t(viewport)+0x2b4,&ownHeight,4)){
     if(ownWidth<16||ownWidth>16384||ownHeight<16||ownHeight>16384){ownWidth=800;ownHeight=600;}
    }
@@ -1154,6 +1204,7 @@ void PrepareNativeBaseModelStore(const std::filesystem::path& ini) {
  Event(1,"NATIVE_MODEL_STORES","base=100->200 instance=205->410 allocated=0 storage=0 runtime_only other_stores_unchanged=1");
 }
 DWORD StartShadow117(const std::filesystem::path& ini) {
+ temporal_interop400::self=self;if(auto thread=CreateThread(nullptr,0,temporal_interop400::Run,nullptr,0,nullptr))CloseHandle(thread);
  try {
  startup_progress274::Set(startup_progress274::Stage::Configuration);
   const auto mode=GetPrivateProfileIntW(L"SUPPORT",L"Logging",0,ini.c_str());

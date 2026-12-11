@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source; temporal400 separate control startup correction observed; main modern installation, all original scene/performance tests and RC qualification incomplete",
+  "status": "Development combined modern candidate403; production unchanged; full runtime activation and rendering qualification in progress",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,13 +20,13 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 7750,
-      "sha256": "736a761ee6a17b00d5194b79b3fd731e88eb633acbb322e81f00741915cdb802"
+      "bytes": 8515,
+      "sha256": "117affd6092d67af3ca50fa04846cc4213274ad138a5357972de07654ed92ace"
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2216,
-      "sha256": "f361177ecb1b21b743b37c27636fcb6ed9dc3440e14a6112e8dfefcf61978b0f"
+      "bytes": 2316,
+      "sha256": "bf3b7a0bb5f3b8acc0fe85d78e5632b64e89f4cbc5c8489f0615c03702c22090"
     },
     {
       "path": "BUILD.md",
@@ -122,6 +122,11 @@
       "path": "docs/maintenance-390.md",
       "bytes": 6037,
       "sha256": "367ef5d5a962789b9a89963aa2c7a395b0819f531719c86c29dbe4768a4bb35f"
+    },
+    {
+      "path": "docs/modern-combined403.md",
+      "bytes": 2774,
+      "sha256": "b32848d90dfd8d567a9cf4ab1b2069188f17dc21d78e2a42cd93b4f59ccb1f46"
     },
     {
       "path": "docs/modern-map398.md",
@@ -3080,8 +3085,8 @@
     },
     {
       "path": "source/BoxShaderIdentity216.hpp",
-      "bytes": 816,
-      "sha256": "5e19ce224ef2226678a42f418acb45400d5fbf6ed67a98ef32f6d8c643444360"
+      "bytes": 971,
+      "sha256": "0f0ec678154136e83f47de3faba73a4600820d5e5d26ae87f0aafe9dca76ba17"
     },
     {
       "path": "source/CHANGELOG.txt",
@@ -3090,8 +3095,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 65658,
-      "sha256": "c702f6b25822d16f81bb3aa6c8f5c1b71a592b7a410fdec67ceb17aecbf415f6"
+      "bytes": 65970,
+      "sha256": "bad35da741907a308c62aaea1d90b6cc59b088f049c6da52851416ffb94eaf83"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3122,6 +3127,11 @@
       "path": "source/CaptureLifecycle46tests.cmake",
       "bytes": 208,
       "sha256": "1c194fdd3e284827a2f7ba39ad573770008113e40cd21c82c83c8bf7509da40e"
+    },
+    {
+      "path": "source/CompatibleRange403Runtime.inc",
+      "bytes": 1455,
+      "sha256": "8c92e61a73a02303b06cd5f91b70d4840d2234c5b2dee466181e4be64bbd16cf"
     },
     {
       "path": "source/ConsumerReachRuntime136.inc",
@@ -3165,8 +3175,8 @@
     },
     {
       "path": "source/EffectAttribution199CRuntime.inc",
-      "bytes": 8224,
-      "sha256": "829275cc01cf475b18b2b151ba7265960517fbf882664b326ad8fda588f4591a"
+      "bytes": 8233,
+      "sha256": "e5e80dbe066cafd9e50d9b5a5be9438de49fbda996011bb6b3004a3aca97b9f9"
     },
     {
       "path": "source/EmissiveSurfacePolicy20.hpp",
@@ -3289,6 +3299,11 @@
       "sha256": "f94d36bfe9f18a96b8f32817ef8f23b1314e4a27956939706439d16620c6ddd4"
     },
     {
+      "path": "source/FusionCopyPattern403.hpp",
+      "bytes": 17746,
+      "sha256": "b1f6e27c16e769ea1418b86dbe64116a6d9bc6e1e729c1f003b2a3149b745182"
+    },
+    {
       "path": "source/FusionDiscovery218.hpp",
       "bytes": 10288,
       "sha256": "7c6b8b902e7422132431e24e79530c93ec5d505580d080180e76e140158944de"
@@ -3352,6 +3367,11 @@
       "path": "source/FusionTemporal400.hpp",
       "bytes": 4578,
       "sha256": "662280b4f181827068c50dce40b91533be1dd6606c9605d348a6bc68267b877b"
+    },
+    {
+      "path": "source/FusionTemporalRuntime400.inc",
+      "bytes": 7264,
+      "sha256": "eff61d924c9f96d883c600673ac3d7f45165204f58dfc90e523e82c38c126ae1"
     },
     {
       "path": "source/GenerateStartupErrors274.py",
@@ -3470,8 +3490,8 @@
     },
     {
       "path": "source/LocalShader244Runtime.inc",
-      "bytes": 1192,
-      "sha256": "4d510ab1643d97228244649342f99b6d29a37a8ccae37322801143769a7646cb"
+      "bytes": 1259,
+      "sha256": "434e4a2b7d2a4cc85fe269db378d4088da16a04a29e4b82f9144b89b41b32cec"
     },
     {
       "path": "source/LocalShaderBinding244.hpp",
@@ -3520,8 +3540,8 @@
     },
     {
       "path": "source/ModelLightCatalogRuntime20.inc",
-      "bytes": 29625,
-      "sha256": "f9311b9324b0e3a1bf22da91c2b36ef950d93a7e8467a39af900f3bdcc0ba429"
+      "bytes": 30192,
+      "sha256": "ed5e207ccf1b0f268ac436d4087ce2ba673fdd3bf8ae2b6bf85e5ded50351e18"
     },
     {
       "path": "source/ModelLightRegistry20.hpp",
@@ -3604,14 +3624,24 @@
       "sha256": "b2b828f01583552a905b2d2d254ba5711e3f197075f00ff458465d4530cae368"
     },
     {
+      "path": "source/ModernBackend402Runtime.inc",
+      "bytes": 9893,
+      "sha256": "ee579729e48e3fe78489e0e9ed7f8c3765c11f892518b15b514b5168e0384616"
+    },
+    {
+      "path": "source/ModernManager401Runtime.inc",
+      "bytes": 2894,
+      "sha256": "039649ecc6305aeaa7aed397d991b9353566218aba0085b5bf4d96954a47817d"
+    },
+    {
       "path": "source/ModernOwners396Runtime.inc",
-      "bytes": 5658,
-      "sha256": "2d0d1344a7402b49e4b4bdd844a6581472f31529ca7612326e8ba52f54c8d578"
+      "bytes": 6390,
+      "sha256": "860f21cdd966d58d079f42074b6a199f83c0d4249d026ce147698d2016a150ef"
     },
     {
       "path": "source/ModernSubmission394Runtime.inc",
-      "bytes": 905,
-      "sha256": "c8af8c6473b9614968ab60902cc93e1f5ff79dd3bc47d57caa21dadf18d9db3e"
+      "bytes": 1018,
+      "sha256": "4ccd9a47d9bee0fbe3facbb5db4ab9fa66509cc0b21dbd98f75a260c95a30b28"
     },
     {
       "path": "source/ModernSubmissionFlow394.hpp",
@@ -3705,8 +3735,8 @@
     },
     {
       "path": "source/NativeProjectionRuntime105.inc",
-      "bytes": 18498,
-      "sha256": "475580f38d0222c228774aa1499cd3ec10e89204f659e881ff8adab0325e9a2b"
+      "bytes": 18527,
+      "sha256": "48cf3815e570597c0c69389e8bacf1238ca38889d4e398f835df595c804aa0d5"
     },
     {
       "path": "source/NativeProjectionRuntime66.inc",
@@ -3800,8 +3830,8 @@
     },
     {
       "path": "source/ProxyShadows278Runtime.inc",
-      "bytes": 15757,
-      "sha256": "a85b599ee44d2532db99944a0b766f77a174dce4eda1a8efefc8ee6a50e0cb3d"
+      "bytes": 16110,
+      "sha256": "c8dd978c004d479964030640aa6ed0afb79044f732911a3dc26ea17acd685c40"
     },
     {
       "path": "source/PublicLightingIni93.hpp",
@@ -3855,8 +3885,8 @@
     },
     {
       "path": "source/ShadowCopyChain233Runtime.inc",
-      "bytes": 4074,
-      "sha256": "bdd855abd01f21efb861e7dd749f5d8e61ff523cf320fda3f05fbd0099c8c62b"
+      "bytes": 4340,
+      "sha256": "0a910f27b17bd89a1f9447b1e4347a061a1d52583aaac8885b8cb6d1dab9068c"
     },
     {
       "path": "source/ShortlistHelper48tests.cmake",
@@ -3900,8 +3930,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 15743,
-      "sha256": "2016e1aae6341ac0a1d1468058faf0399abd9d6a67816914ea07ae7db78de541"
+      "bytes": 18413,
+      "sha256": "a4590481b9e5ae630ca6d3d4113163168959e21a6ce16ea2f78da81f42624154"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -3965,8 +3995,8 @@
     },
     {
       "path": "source/VehicleBoxes216Runtime.inc",
-      "bytes": 18966,
-      "sha256": "e8ed9281a0c661af3c91b36be3195be4953d67455c10b4ccda101dee3cf81efa"
+      "bytes": 19431,
+      "sha256": "7a39dad1bb8118d04112f96c89053840f9cb55bc956350992d807972135f37c8"
     },
     {
       "path": "source/VehicleLampIdentity20.hpp",
@@ -3975,8 +4005,8 @@
     },
     {
       "path": "source/VehicleMapHandoff317Runtime.inc",
-      "bytes": 17705,
-      "sha256": "1917cb302f670573f06fb6615cb313e55a8ee2dd638f6512fa7585370236aec0"
+      "bytes": 21117,
+      "sha256": "42dcd3c843d2aaaa5a19cbbfbfc8501516a3285136819ee63318a5c379cb75cf"
     },
     {
       "path": "source/VolumetricCompat199.hpp",
@@ -4000,8 +4030,8 @@
     },
     {
       "path": "source/WorldGeometryCatalogRuntime20.inc",
-      "bytes": 9106,
-      "sha256": "66735d79c18d4c4bb46d9b69914a9f6d35036ef08d84bdbfa0b4f7caf5b1be11"
+      "bytes": 9115,
+      "sha256": "6923c73c7877cc97f6c53ebb6d3306337c42ac545fe7a1710fd662ce4b5cff50"
     },
     {
       "path": "source/brightness164-tests.cmake",
@@ -4870,8 +4900,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 108938,
-      "sha256": "5d3e30f7cf9266fde0ae9414baa7aa236a1af321e4d30d9b8c71b8f60004ac7f"
+      "bytes": 113686,
+      "sha256": "5fb3e26d7cb4e974436621c4b4eadb77f44c1d0352470787f2cbe602a2ab8b7d"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5030,8 +5060,8 @@
     },
     {
       "path": "source/tests/attribution199c-runtime-tests.cpp",
-      "bytes": 8548,
-      "sha256": "fc59e3dd07ba992bfec435a24cc711ad890b90c938eb6350ad1b8a448e037a79"
+      "bytes": 8637,
+      "sha256": "06eb0e548ee81502cdd63fafb195e2d958666ca913955c05ee62cde742cc5abb"
     },
     {
       "path": "source/tests/attribution199c-wiring-tests.py",
@@ -5475,8 +5505,8 @@
     },
     {
       "path": "source/tests/map-prepare319-tests.cpp",
-      "bytes": 7651,
-      "sha256": "1b6e838c3bcf20c966599a1f014474e911af5ba6c2f67febc22830beb6ae11b9"
+      "bytes": 8350,
+      "sha256": "5e0b6731b71f94007e4a02b6aa8a7a6698bd85bb19e4f19da898efbd8e688f41"
     },
     {
       "path": "source/tests/map-projection317-tests.cpp",
@@ -5602,6 +5632,11 @@
       "path": "source/tests/model-retirement389-tests.cpp",
       "bytes": 2454,
       "sha256": "df1ea4b3c7ebe92d369704d415e39db21e3c760bc2b691aa5f57474b3fe6dbcb"
+    },
+    {
+      "path": "source/tests/modern-manager401-tests.cpp",
+      "bytes": 3003,
+      "sha256": "9d7bb4bf4bd5c012c91c6cb1626778b3dc955c37baa0b8380346c8e7e2db99c3"
     },
     {
       "path": "source/tests/modern-map398-tests.cpp",
@@ -5795,8 +5830,8 @@
     },
     {
       "path": "source/tests/optional-failure221-tests.cpp",
-      "bytes": 8878,
-      "sha256": "3b6cbf5f21c9a28fa1275163555100203659412ef6d0210d625191251651e52c"
+      "bytes": 9169,
+      "sha256": "3733a4d71d97fb1e610932857ccc59d7b53cd33b0d0c820121323da7fbcb5331"
     },
     {
       "path": "source/tests/owned-image224-tests.cpp",
@@ -6145,8 +6180,8 @@
     },
     {
       "path": "source/tests/settings-runtime117-tests.cpp",
-      "bytes": 12790,
-      "sha256": "c193c943f1db91e8b2d6dfe67df9cdf4c52d088886ea0ae2b879aa60c22b7b43"
+      "bytes": 13627,
+      "sha256": "3945256653aa32506e42baa8324c65fe431d62691d076f83da3823942cb2d4b8"
     },
     {
       "path": "source/tests/settings117-tests.cpp",
@@ -6220,8 +6255,8 @@
     },
     {
       "path": "source/tests/startup-conflict129-tests.cpp",
-      "bytes": 13093,
-      "sha256": "b7c3e9b20da0c8150362fa127bff7b59b0ac79f8dee47a4afb05dfbd7e298c29"
+      "bytes": 13316,
+      "sha256": "b6c606f627ff586eef66fb2192c407b765a76cf0abbba73d12b4548d52f5ca1a"
     },
     {
       "path": "source/tests/tail-light20-tests.cpp",
@@ -6230,8 +6265,8 @@
     },
     {
       "path": "source/tests/traffic-auth71-tests.cpp",
-      "bytes": 7039,
-      "sha256": "ee5a0d3b5d4aebcd41c0742e1302add106f5434daf759760f59ec3c78962fda4"
+      "bytes": 7318,
+      "sha256": "1d8f0dc198fb0980c52c27c0f63b66d3a8bfb4e462aadf7d914b2a91b79b78e9"
     },
     {
       "path": "source/tests/traffic-distance-equivalence-tests.cpp",
@@ -6335,8 +6370,8 @@
     },
     {
       "path": "source/traffic-signal-observer.inc",
-      "bytes": 34194,
-      "sha256": "ffcfe371e3c3466f6ce1e6614c2e057cc315275ccfb912e815c6a713870133a7"
+      "bytes": 34518,
+      "sha256": "98b9382d9ef3b795112212fa9b4572b67e9f4c04ce23c1ebec4ca2aa2d41cd83"
     },
     {
       "path": "source/vendor/MrBulkinAleksey/ORIGIN.txt",
@@ -6464,6 +6499,11 @@
       "sha256": "86cb4c51a377b0159f49a8e976115e49ff191833e41cf8ce97f4f58fb7d2343e"
     },
     {
+      "path": "tools/compatibility/GenerateCopyPatterns403.py",
+      "bytes": 3473,
+      "sha256": "ed22d45166fdf0cfe72fc8140e59ef8f4e6f665d646b4847df436979aef88874"
+    },
+    {
       "path": "tools/compatibility/GenerateManagerPatterns399.py",
       "bytes": 3367,
       "sha256": "d6106b5e070704987324a6389720c1b3ecc1a4a86c63224dc3d53788d1623b18"
@@ -6482,6 +6522,11 @@
       "path": "tools/compatibility/MigrateFusionCfg394.py",
       "bytes": 5501,
       "sha256": "3b27f4298d7c57f1a73b0c34be7a201b543c22b78517211d3c40032ee738c161"
+    },
+    {
+      "path": "tools/compatibility/PairReceiver402.py",
+      "bytes": 2847,
+      "sha256": "f74988037fe72f9bf0a9e2fcfb24b8584cff0542f0c0a2515744e224a16ddbc1"
     },
     {
       "path": "tools/compatibility/PrototypeReceiver392.py",
@@ -6520,8 +6565,8 @@
     },
     {
       "path": "tools/compatibility/TestNativeSubmission394.cpp",
-      "bytes": 6460,
-      "sha256": "6e39e6edac3ed992183f387acf8815731c3bf26afeba2615b2c4fc16811493e7"
+      "bytes": 7272,
+      "sha256": "e5c4d30be01ab943d6325814421cb445f28a71512c37e11c56aacd1800f3973e"
     },
     {
       "path": "tools/compatibility/TestReceiver392.py",
@@ -6600,8 +6645,8 @@
     },
     {
       "path": "tools/runtime/TemporalInterop400.cpp",
-      "bytes": 6872,
-      "sha256": "49fc908f60f31ace17a933994f407999dbc499db6276395022bcbbc9b34f0cb3"
+      "bytes": 389,
+      "sha256": "e871318f540e76d47ad1592e85e2a2984b1869e73cdf9ac46bb801004bb7f088"
     },
     {
       "path": "tools/runtime/vendor/PROVENANCE.json",

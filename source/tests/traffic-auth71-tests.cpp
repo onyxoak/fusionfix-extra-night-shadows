@@ -1,6 +1,7 @@
 #include <windows.h>
 #include "TrafficPoolHookGuard.hpp"
 #include "FusionHooks213.hpp"
+#include "FusionCopyPattern403.hpp"
 #include "native-pool71.hpp"
 #include <cassert>
 #include <iostream>
@@ -34,6 +35,8 @@ std::string Hash(const std::vector<uint8_t>&){return "fixture-hash-not-runtime-i
 }
 uintptr_t game=fixture::game,ff=fixture::ff;
 bool nativeBackend=true;
+bool modernBackend402=false; // This fixture retains the native and legacy pool contracts.
+namespace ModernBackend402 {constexpr uint32_t poolCallback403=0,poolBody403=0;}
 bool fusionCallbacks213Authenticated=true;
 const auto* fusionHooks213=fusion_hooks213::Find("5.1.1");
 struct Layout213 {const char* version="5.1.1";} layout213;
@@ -52,9 +55,11 @@ std::vector<uint8_t> ReadMemory(uintptr_t address,size_t size){
  return {found->second.begin(),found->second.begin()+size};
 }
 #define GetModuleHandleW fixture::Module
+#define ReadGuardedRange403 ReadMemory
 #define VirtualQuery fixture::Query
 #include "traffic-auth71-extracted.inc"
 #undef GetModuleHandleW
+#undef ReadGuardedRange403
 #undef VirtualQuery
 }
 void Reset(bool native=true){

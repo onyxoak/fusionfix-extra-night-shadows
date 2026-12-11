@@ -21,6 +21,10 @@ struct SafetyHookMid {
  uintptr_t target_address()const noexcept{return target;}
 };
 uintptr_t game=0x440000;bool nativeBackend=true,fusionCallbacks213Authenticated=true;
+// This fixture exercises native/legacy optional-failure isolation. Modern
+// instruction ownership is covered by the pinned modern adapter fixtures.
+bool modernBackend402=false;
+namespace ModernBackend402 {constexpr uint32_t flags403=0,entity403=0;void ValidateEffect403(){assert(false);}}
 struct FusionHooks221{uint32_t flagsCallback=0xa6af0;} hooks221;
 FusionHooks221* fusionHooks213=&hooks221;
 std::unique_ptr<pe::Image> original;std::vector<uint8_t> live221;

@@ -62,6 +62,7 @@ namespace Liberty20 {
  }
 }
 std::vector<uint8_t>ReadMemory(uintptr_t at,size_t n){assert(at>=game&&at-game+n<=testLive.size());return {testLive.begin()+at-game,testLive.begin()+at-game+n};}
+std::vector<uint8_t>ReadGuardedRange403(uintptr_t at,size_t n){return ReadMemory(at,n);}
 void Require(bool yes,const char*why){if(!yes)throw std::runtime_error(why);}
 uintptr_t OriginalCall(uintptr_t rva){assert(original->bytes[rva]==0xe8);int32_t rel;memcpy(&rel,original->bytes.data()+rva+1,4);return game+rva+5+rel;}
 void Prepare(SafetyHookMid&h,uintptr_t at,void(*)(SafetyHookContext&)noexcept){assert(at==game+0x6bd29f);++prepares;h.constructed=true;}

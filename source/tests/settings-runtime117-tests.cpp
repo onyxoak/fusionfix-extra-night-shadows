@@ -39,6 +39,8 @@ HMODULE self{};unsigned shadowStarts{};std::atomic<bool> failed{};
 DWORD StartShadow117(const std::filesystem::path&){++shadowStarts;return 19;}
 void StartupFailure129(const char*) noexcept {}
 bool ownExtra{},ownHeadlight{},ownVehicle{},policeTestEnabled{},nearbyPoliceEnabled{},nativeBackend{},ownerProbe{};std::atomic<bool> addonActive{};
+bool modernBackend402{};
+namespace ModernBackend402 {bool vehicle{};struct ApiFixture402 {void* Get{};}api;}
 namespace NativeNightPrerequisite128 {void Refresh() noexcept{}}
 namespace FusionBackend130 {bool limited=false;bool Limited() noexcept{return limited;}}
 struct Flag {const bool* value{};bool* configured{};explicit operator bool() const{return value&&*value&&(!configured||*configured);}};
@@ -114,6 +116,12 @@ int main(){
  assert(VirtualProtect(gate,4096,PAGE_NOACCESS,&protect119));RefreshApplied119State();assert(backendReadFailed119);
  const auto copies119=backendCopies119;observedModule119=nullptr;RefreshApplied119State();assert(backendReadFailed119&&backendCopies119==copies119);
  observedModule119=reinterpret_cast<HMODULE>(ff);nativeBackend=true;RefreshApplied119State();assert(backendReadFailed119&&backendCopies119==copies119);
+ // The modern adapter reports only its validated public-interface snapshot.
+ // It must not probe a legacy private settings field, even an unreadable one.
+ modernBackend402=true;ModernBackend402::api.Get=reinterpret_cast<void*>(uintptr_t(1));ModernBackend402::vehicle=true;
+ RefreshApplied119State();assert(!backendReadFailed119&&!vehicleDepthUnavailable119&&backendCopies119==copies119&&applied.features[0]&&applied.features[1]);
+ ModernBackend402::vehicle=false;RefreshApplied119State();assert(!backendReadFailed119&&vehicleDepthUnavailable119&&backendCopies119==copies119);
+ ModernBackend402::api.Get=nullptr;RefreshApplied119State();assert(backendReadFailed119&&backendCopies119==copies119);modernBackend402=false;
  addonActive=false;applied=startup.state;applied.enabled=false;backendLimited=false;backendReadFailed119=vehicleDepthUnavailable119=false;RefreshApplied119State();assert(!applied.enabled&&!backendLimited&&backendCopies119==copies119);
  assert(VirtualFree(gate,0,MEM_RELEASE));_mm_setcsr(mxcsr119);
  std::cout<<"PASS117 actual startup/dispatch/binding plus119actualFFsnapshot/guard/FP/Off/no writes\n";

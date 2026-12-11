@@ -28,6 +28,7 @@ namespace box_shader216 {bool SupportsFallback(const std::string& h){return h=="
 struct Hook319 {uintptr_t target{};std::vector<uint8_t> bytes;const auto& original_bytes()const{return bytes;}};
 struct Image319 {std::vector<uint8_t> bytes;};
 uintptr_t game{};std::unique_ptr<Image319> original;std::vector<uint8_t> live319;
+bool modernBackend402=false;namespace ModernBackend402 {bool managerContract403=false;}
 std::string failure319;unsigned hookPreparations319{};
 void Require(bool ok,const char* why){if(!ok)throw std::runtime_error(why);}
 uint32_t U32(const uint8_t* p){uint32_t v;std::memcpy(&v,p,4);return v;}
@@ -68,5 +69,10 @@ int main(){using namespace VehicleBoxes216;using namespace onyxoak;auto baseline
  auto bad=normalized.bytes;bad[0x63dfea+1]^=1;ResetHooks();PrepareHooks(bad);assert(!prepared&&!hookPreparations319&&failure319=="boxes319_normalized_map_layout_changed");
  auto unaudited=patches;unaudited[0].ownershipVerified=false;assert(!NormalizeForOriginalGuards(live319,unaudited,true,true));live319[patches[0].rva+1]^=1;assert(!NormalizeForOriginalGuards(live319,patches,true,true));live319[patches[0].rva+1]^=1;assert(!NormalizeForOriginalGuards(live319,patches,true,false));
  ResetHooks();PrepareHooks(normalized.bytes);assert(prepared&&hookPreparations319==10);
+ modernBackend402=true;ModernBackend402::managerContract403=false;
+ ResetHooks();PrepareHooks(normalized.bytes);assert(!prepared&&!hookPreparations319&&failure319=="boxes319_normalized_map_layout_changed");
+ ModernBackend402::managerContract403=true;
+ ResetHooks();PrepareHooks(normalized.bytes);assert(prepared&&mapPrepared317&&hookPreparations319==10);
+ for(const auto& range:vehicle_map317::detail::Ranges){live319[range.rva]^=1;ResetHooks();PrepareHooks(normalized.bytes);assert(!prepared&&!mapPrepared317&&!hookPreparations319&&failure319=="boxes319_live_map_layout_changed");live319[range.rva]^=1;}
  std::cout<<"PASS319 actual Prepare: real ownership normalization, legacy raw-overlay refusal,10 prepared hooks, every live map range/Reset refusal, bad normalized guard and unaudited/changed/not-ready provider refusal; no game hooks or visual proof.\n";
 }

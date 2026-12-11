@@ -3,6 +3,7 @@
 #define NOMINMAX
 #include "../../source/standalone-pe.hpp"
 #include "../../source/FusionNativeSubmission394.hpp"
+#include "../../source/FusionCopyPattern403.hpp"
 #include <cassert>
 #include <bit>
 #include <iostream>
@@ -61,6 +62,14 @@ int main(int argc,char** argv) {
   const auto raw=pe::Read(argv[1]);std::cout<<"fixture_sha256="<<pe::Hash(raw)<<"\n";
   for(uint32_t base:{0x10000000u,0x73000000u}) {
    pe::Image image(raw,base);const auto found=DiscoverSubmission(image);
+   const auto copier=fusion_discovery218::Match(image,fusion_copy403::copyPattern);
+   for(const auto& pattern:{fusion_copy403::trafficPattern,fusion_copy403::flagsPattern,fusion_copy403::entityPattern,fusion_copy403::effectPattern,fusion_copy403::orderedPattern})assert(fusion_discovery218::Match(image,pattern));
+   assert(fusion_discovery218::Match(image,fusion_copy403::poolPattern));
+   assert(pe::U32(image.bytes.data()+copier+0x67)==pe::U32(image.bytes.data()+copier+0x56)+4);
+   for(const size_t offset:{size_t(0x73),size_t(0xf0),size_t(0x1a0)}){
+    auto mutation=image;mutation.bytes[copier+offset]^=1;
+    Refuses([&]{(void)fusion_discovery218::Match(mutation,fusion_copy403::copyPattern);},"fusionfix_integration_modern_copy403_code_not_found");
+   }
    std::cout<<std::hex<<"base="<<base<<" player="<<found.player<<" npc="<<found.npc<<" native_binding="<<found.nativeBinding<<std::dec<<"\n";
    fusion_submit275::Installed installed{found.player,found.npc};(void)DiscoverSubmission(image,&installed);
    std::swap(installed.player,installed.npc);Refuses([&]{(void)DiscoverSubmission(image,&installed);},"modern_submission_installed_roles_disagree");

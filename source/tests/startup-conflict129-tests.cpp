@@ -30,6 +30,8 @@ std::vector<uint8_t> capturedLive129;
 struct Layout {uint32_t player=0xa7c40,npc=0xa7c30,admission{},lookup{},render{},caster{},contact{},frame{},frameData{};} layoutValue;
 Layout* layout=&layoutValue;
 bool nativeBackend{};unsigned verifiedBranches{};
+bool modernBackend402{};
+namespace ModernBackend402 {template<class Verify>std::vector<uint8_t> Normalize(std::vector<uint8_t>,Verify){assert(false&&"Legacy-only fixture must not enter modern normalization");return {};}}
 std::vector<uint8_t> ReadMemory(uintptr_t address,size_t count){
  assert(address>=game&&address-game+count<=capturedLive129.size());
  return {capturedLive129.begin()+address-game,capturedLive129.begin()+address-game+count};

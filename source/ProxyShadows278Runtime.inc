@@ -206,7 +206,12 @@ void PrepareHooks() noexcept {
   if(!requested)return;
 
   const auto shader=pe::ModulePath(GetModuleHandleW(nullptr)).parent_path()/L"update/common/shaders/win32_30/deferred_lighting.fxc";
-  Require(box_shader216::SupportsProxy(pe::Hash(pe::Read(shader))),"proxy278_exact_paired_shader_missing");
+  const auto shaderHash402=pe::Hash(pe::Read(shader));
+  Require(box_shader216::SupportsProxy(shaderHash402),"proxy278_exact_paired_shader_missing");
+  if(box_shader216::Modern402(shaderHash402)){
+   auto* device=VehicleBoxes216::Device();D3DCAPS9 caps{};
+   Require(device&&SUCCEEDED(device->GetDeviceCaps(&caps))&&caps.PixelShaderVersion>=D3DPS_VERSION(3,0)&&caps.MaxPixelShader30InstructionSlots>=560,"modern402_receiver_device_caps_insufficient");
+  }
   std::vector<proxy_input278::Region> regions;
   for(const auto& section:original->sections)regions.push_back({section.VirtualAddress,section.Misc.VirtualSize,section.Characteristics});
   const auto binding=proxy_input278::Discover(original->bytes,uint32_t(game),regions);
