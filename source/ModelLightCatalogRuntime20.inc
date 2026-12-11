@@ -90,6 +90,7 @@ void Pre(SafetyHookContext& regs) noexcept {
   sample.thread=GetCurrentThreadId();sample.invocation=*local.state.Current();
  }
 }
+#include "ModernModelBridge404Runtime.inc"
 bool InnerEvidence(const SafetyHookContext& regs,ResolveEvidence& evidence) noexcept {
  uint32_t arguments[8]{},saved[2]{};
  if(regs.ebp>UINT32_MAX-0x24)return false;
@@ -100,6 +101,7 @@ bool InnerEvidence(const SafetyHookContext& regs,ResolveEvidence& evidence) noex
  evidence.returnRva=arguments[0]-uint32_t(game);evidence.effect=arguments[1];
  evidence.matrix=arguments[2];evidence.savedOwner=saved[1];evidence.savedEffect=saved[0];
  evidence.descriptor=regs.edi;evidence.proposedKey=arguments[7];
+ if(const auto normalize=model_light_submission20::NormalizeResolveBridge404.load(std::memory_order_acquire);normalize&&!normalize(evidence))return false;
  return true;
 }
 #include "ModelPointFusion50Runtime.inc"
@@ -255,6 +257,7 @@ void Point(SafetyHookContext& regs,uint32_t site) noexcept {
  }
  PointEvidence evidence{Frame(),regs.ebp+8,returnAndEffect[0]-uint32_t(game),arguments[0],
    uint32_t(regs.edi),site,arguments[1],arguments[2],arguments[abi.keyOffset/4]};
+ if(const auto normalize=model_light_submission20::NormalizePointBridge404.load(std::memory_order_acquire);normalize&&!normalize(evidence)){local.state.Invalidate();++contextRejected;return;}
  if(returnAndEffect[1]!=arguments[0]||returnAndEffect[2]!=current->matrix||!local.state.Submission(evidence)){
   local.state.Invalidate();++contextRejected;return;
  }
@@ -296,7 +299,8 @@ void Post(SafetyHookContext& regs) noexcept {
 }
 void DisableHooks() noexcept {
  enabled.store(false,std::memory_order_release);
- for(auto* hook:{&directSpotHook,&wrapperSpotHook,&directHook,&wrapperHook,&resolveHook,&postHook,&preHook})if(*hook)(void)hook->disable();
+ model_light_submission20::NormalizeResolveBridge404=nullptr;model_light_submission20::NormalizePointBridge404=nullptr;
+ for(auto* hook:{&directSpotHook,&wrapperSpotHook,&directHook,&wrapperHook,&resolveHook,&postHook,&ModernBridge404::hook,&preHook})if(*hook)(void)hook->disable();
  prepared=false;
 }
 void PrepareHooks() noexcept {
@@ -333,6 +337,7 @@ void PrepareHooks() noexcept {
   Require(!memcmp(original->bytes.data()+PreSite,preInstruction,sizeof(preInstruction)),"model_observer_pre_instruction");
   constexpr uint8_t postInstruction[]{0xc6,0x44,0x24,0x17,0x01};
   Require(!memcmp(original->bytes.data()+PostSite,postInstruction,sizeof(postInstruction)),"model_observer_post_instruction");
+  if(modernBackend402)ModernBridge404::Prepare();
   Prepare(preHook,game+PreSite,Pre);Prepare(postHook,game+PostSite,Post);
   Require(preHook.original_bytes().size()==sizeof(preInstruction),"model_observer_pre_stole_call");
   Require(postHook.original_bytes().size()==sizeof(postInstruction),"model_observer_post_stole_cleanup");
@@ -346,9 +351,10 @@ void PrepareHooks() noexcept {
 void EnableHooks() noexcept {
  if(!requested||!prepared)return;
  try {
+  if(modernBackend402)ModernBridge404::Connect();
   // Enable entry last; no new tracked invocations until every exit is present.
-  for(auto* hook:{&postHook,&resolveHook,&wrapperHook,&directHook,&wrapperSpotHook,&directSpotHook,&preHook})
-   Require(bool(hook->enable()),"model_observer_hook_enable");
+  for(auto* hook:{&postHook,&resolveHook,&wrapperHook,&directHook,&wrapperSpotHook,&directSpotHook,&ModernBridge404::hook,&preHook})
+   if(hook!=&ModernBridge404::hook||modernBackend402)Require(bool(hook->enable()),"model_observer_hook_enable");
   enabled.store(true,std::memory_order_release);
   Event(1,"MODEL_OBSERVER_ACTIVE","sample_hash_mod=64 minimum_frame_interval=10 depth=8 ring=256 point_and_spot=1 authored_gates_preserved=1 promotion=0");
  }catch(const std::exception& e){DisableHooks();Event(1,"MODEL_OBSERVER_REFUSED",std::string(e.what())+" features_unavailable=model_attached_provenance,authored_corona_reconstruction stage=enable scope=optional core_disabled_by_this_failure=0");}

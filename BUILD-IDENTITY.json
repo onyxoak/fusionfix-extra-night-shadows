@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 403,
-  "status": "Combined modern implementation compiled and deployed in an independent test copy; activation and rendering qualification in progress. Production unchanged.",
-  "asi_sha256": "64c3ad449a670178750f3c82d6194f89c3cfa77140a417b73249afd8615c86d3",
-  "pdb_sha256": "0986ec4b778fce0ef29a7a8ee490c1d19cebe601075b36e7d65bf8f05ab5aacd",
+  "candidate": 405,
+  "status": "Development combined modern build reaches TAA night gameplay, primary model projection and both fallback consumers; scene and release qualification incomplete. Production unchanged.",
+  "asi_sha256": "51049fe8ea457c19e3573044ed4fee5fcdc57f535e6c387e82fa925bc8dfa492",
+  "pdb_sha256": "b03f5d56f99326d2b1472921bd3436e87f5d5d2546c6c66ae000dd7142eddc53",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "226 distinct earlier checks across a full run plus catalog rerun; updated modern callback and legacy traffic/pool fixtures passed, updated real fallback preparation fixture passed; latest full suite not rerun.",
-  "binary_build_log_label": "candidate403",
+  "regressions": "227 distinct checks passed across404 full run plus three fresh-directory reruns. Seven focused model/constructor/optional checks passed after405 native source-classification correction.",
+  "binary_build_log_label": "candidate405",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 403,
+  "maintenance_checkpoint": 405,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -20,5 +20,7 @@
   "runtime400_trace_sha256": "5ac8ad9b180e340c491a9448b7b84994e9c373f25bf9837af1fc9b8bbb2c4546",
   "runtime400_outcome": "Captured cold-TAA device-wrapper forwarding mismatch; separate guarded experiment restored earlier table once, reached rendered gameplay with native mode3, zero recorded refusals/protection errors. No combined LS, AA resolve/DLAA, original rendering-issue or FPS qualification.",
   "runtime403_followup": "docs/modern-combined403.md",
-  "release_candidate": false
+  "release_candidate": false,
+  "runtime405_followup": "docs/modern-model405.md",
+  "scene405_helper_sha256": "30981282e7c4d0253b027bf245878bad252d19328331dd5717ddc3855c6292b6"
 }

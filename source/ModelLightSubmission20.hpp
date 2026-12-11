@@ -1,9 +1,16 @@
 #pragma once
 #include "ModelEffectObserverState.hpp"
+#include <atomic>
 // CE's model-effect dispatcher has two native lighting types and two store
 // ABIs. The authored corona-only type 0 has no store path and is not inferred
 // to be a point source. These scalars do not authorize native memory writes.
 namespace model_light_submission20 {
+// Optional authenticated caller-frame bridge. Native and legacy paths leave
+// these null; the modern observer connects them before enabling its entry hook.
+using ResolveBridge404=bool(*)(model_effect_observer::ResolveEvidence&) noexcept;
+using PointBridge404=bool(*)(model_effect_observer::PointEvidence&) noexcept;
+inline std::atomic<ResolveBridge404> NormalizeResolveBridge404{nullptr};
+inline std::atomic<PointBridge404> NormalizePointBridge404{nullptr};
 inline constexpr std::uint32_t WrapperSpot=0x81ebab, DirectSpot=0x81ecfc;
 struct Abi {
  std::size_t words{}, keyOffset{};

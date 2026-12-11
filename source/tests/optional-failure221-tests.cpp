@@ -49,6 +49,7 @@ namespace ModelEffectObserver {
  using namespace model_effect_observer;
  bool requested=true,prepared=false;std::atomic<bool> enabled{false};
  SafetyHookMid preHook,postHook,resolveHook,wrapperHook,directHook,wrapperSpotHook,directSpotHook;
+ namespace ModernBridge404 {SafetyHookMid hook;void Prepare(){assert(false);}void Connect(){assert(false);}}
  void Pre(SafetyHookContext&)noexcept{} void Post(SafetyHookContext&)noexcept{} void Resolve(SafetyHookContext&)noexcept{}
  void Wrapper(SafetyHookContext&)noexcept{} void Direct(SafetyHookContext&)noexcept{}
  void WrapperSpot(SafetyHookContext&)noexcept{} void DirectSpot(SafetyHookContext&)noexcept{}

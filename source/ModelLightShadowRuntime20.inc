@@ -28,10 +28,18 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
  if(!requested||!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||!PlayerShadowAllocation::Enabled())return 0;
  const auto abi=model_light_submission20::Layout(site);
  const auto life389=registry.BeginLifetime389();
+ // Bounded rejection evidence for compatibility diagnosis; never retain an
+ // owner pointer or grant publication authority from a previous callback.
+ static std::atomic<uint32_t> gate404{},identity404{},registry404{};
  // Retain native cached/static shadow identity; only previously unshadowed
  // native point/spot packets acquire our private dynamic map identity.
  if(!life389.valid||!abi||(arguments[2]&6u)||arguments[abi.keyOffset/4]||!packetValid||c.invalid||!c.resolved||
-    !std::isfinite(std::bit_cast<float>(arguments[10]))||std::bit_cast<float>(arguments[10])<=0){++refused;return 0;}
+    !std::isfinite(std::bit_cast<float>(arguments[10]))||std::bit_cast<float>(arguments[10])<=0){
+  gate404.store((!life389.valid?1u:0u)|(!abi?2u:0u)|((arguments[2]&6u)?4u:0u)|
+   ((abi&&arguments[abi.keyOffset/4])?8u:0u)|(!packetValid?16u:0u)|(c.invalid?32u:0u)|(!c.resolved?64u:0u)|
+   (!std::isfinite(std::bit_cast<float>(arguments[10]))||std::bit_cast<float>(arguments[10])<=0?128u:0u),std::memory_order_relaxed);
+  ++refused;return 0;
+ }
  TrafficSignal::Match fresh{};std::array<uint8_t,0x6c> again{};bool descriptorCopied49=false;
  // Re-read final descriptor bytes alongside fresh pool headers. This only
  // batches permission work: owner generations, model evidence and final byte
@@ -39,7 +47,7 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
  if(!TrafficSignal::MatchOwnerWithDescriptor48(c.owner,fresh,c.descriptor,
      again.data(),again.size(),descriptorCopied49)||fresh.identity!=match.identity||
     fresh.modelInfo!=c.modelInfo||!descriptorCopied49||again!=descriptor||
-    ((match.kind==2||match.kind==3)&&(fresh.kind!=match.kind||fresh.ownerPose109!=match.ownerPose109))){++refused;return 0;}
+    ((match.kind==2||match.kind==3)&&(fresh.kind!=match.kind||fresh.ownerPose109!=match.ownerPose109))){++identity404;++refused;return 0;}
  if(lock.test_and_set(std::memory_order_acquire)){++refused;return 0;}
  if(!registry.Current389(life389)){++refused;return 0;}
  const auto oldUsed=registry.used;
@@ -51,7 +59,7 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
  if(ok&&active.load(std::memory_order_acquire)&&registry.Current389(life389)&&registry.Publish(entry->key)){
   resultKey=entry->key;
   publish68(resultKey);++promoted;
- }else ++refused;
+ }else {++registry404;++refused;}
  lock.clear(std::memory_order_release);
  return resultKey;
 }

@@ -51,7 +51,9 @@ class Scene394 final:public ScriptThread {
   const bool fixedOrigin=GetPrivateProfileIntW(L"scene",L"FixedCameraOrigin",0,ini)!=0;
   const float originX=fixedOrigin?Number(L"CameraOriginX",x):x,originY=fixedOrigin?Number(L"CameraOriginY",y):y,originZ=fixedOrigin?Number(L"CameraOriginZ",z):z;
   constexpr float radians=3.14159265358979323846f/180.f;
-  Call("SET_CAM_POS",cam,originX+std::sin(angle*radians)*distance,originY-std::cos(angle*radians)*distance,originZ+height);
+  if(GetPrivateProfileIntW(L"scene",L"CameraAbsolute",0,ini))
+   Call("SET_CAM_POS",cam,Number(L"CameraX",originX),Number(L"CameraY",originY),Number(L"CameraZ",originZ+height));
+  else Call("SET_CAM_POS",cam,originX+std::sin(angle*radians)*distance,originY-std::cos(angle*radians)*distance,originZ+height);
   Call("SET_CAM_ROT",cam,pitch,0.f,angle);Call("SET_CAM_FOV",cam,fov);
   Call("SET_CAM_ACTIVE",cam,true);Call("SET_CAM_PROPAGATE",cam,true);Call("ACTIVATE_SCRIPTED_CAMS",true,true);
  }
@@ -110,6 +112,7 @@ class Scene394 final:public ScriptThread {
   Call("SET_CAR_HEADING",car,heading);Call("SET_CAR_ON_GROUND_PROPERLY",car);
   Call("WARP_CHAR_INTO_CAR",ped,car);Call("FREEZE_CHAR_POSITION",ped,false);Call("SET_CAR_ENGINE_ON",car,true,true);
   Call("FORCE_CAR_LIGHTS",car,2u);Call("FREEZE_CAR_POSITION",car,true);
+  Call("SET_CAR_CAN_BE_DAMAGED",car,false);
   View();
   char detail[256]{};sprintf_s(detail,"xyz=(%.6f,%.6f,%.6f) ground=%.6f car=%u cam=%u heading=%.3f clock=see_CONDITIONS headlights=forced_on traffic=unchanged",x,y,z,ground,car,cam,heading);Log("READY",detail);
   stage=3;
@@ -147,7 +150,17 @@ protected:
     float px=0,py=0,pz=0;Call("GET_CHAR_COORDINATES",ped,&px,&py,&pz);
     unsigned h=99,m=99,w=99;Call("GET_TIME_OF_DAY",&h,&m);Call("GET_CURRENT_WEATHER",&w);
     float speed=0;Call("GET_CAR_SPEED",car,&speed);
-    char detail[256]{};sprintf_s(detail,"char=(%.6f,%.6f,%.6f) car=%u camera=%u time=%u:%02u weather=%u speed_m_s=%.6f",px,py,pz,car,cam,h,m,w,speed);Log("INSPECT",detail);
+    unsigned interior{};Call("GET_INTERIOR_FROM_CHAR",ped,&interior);
+    const auto* zone=Call<const char*>("GET_NAME_OF_ZONE",px,py,pz);
+    char detail[256]{};sprintf_s(detail,"char=(%.6f,%.6f,%.6f) car=%u camera=%u time=%u:%02u weather=%u speed_m_s=%.6f interior=%u zone=%.32s",px,py,pz,car,cam,h,m,w,speed,interior,zone?zone:"");Log("INSPECT",detail);
+   }
+   else if(lastAction==L"repair"){
+    Call("FIX_CAR",car);Call("SET_CAR_CAN_BE_DAMAGED",car,false);Call("SET_CAR_ENGINE_ON",car,true,true);Call("FORCE_CAR_LIGHTS",car,2u);Log("CONTROL_REPAIR");
+   }
+   else if(lastAction==L"walk-place"){
+    x=Number(L"X",x);y=Number(L"Y",y);z=Number(L"Z",z);heading=Number(L"Heading",heading);
+    Call("WARP_CHAR_FROM_CAR_TO_COORD",ped,x,y,z);Call("SET_CHAR_COORDINATES",ped,x,y,z);Call("SET_CHAR_HEADING",ped,heading);
+    Call("FREEZE_CHAR_POSITION",ped,true);Call("REQUEST_COLLISION_AT_POSN",x,y,z);Call("LOAD_SCENE",x,y,z);View();Log("CONTROL_WALK_PLACE");
    }
    else if(lastAction==L"drive"){
     const float speed=Number(L"Speed",0.f);if(speed<0||speed>45)throw std::runtime_error("invalid driving speed");
@@ -162,6 +175,7 @@ protected:
    }
    else if(lastAction==L"place"){
     x=Number(L"X",x);y=Number(L"Y",y);z=Number(L"Z",z);heading=Number(L"Heading",heading);
+    Call("FREEZE_CHAR_POSITION",ped,false);Call("WARP_CHAR_INTO_CAR",ped,car);
     Call("SET_CAR_COORDINATES",car,x,y,z);Call("SET_CAR_HEADING",car,heading);Call("LOAD_SCENE",x,y,z);
     Call("SET_CAR_ON_GROUND_PROPERLY",car);Call("FORCE_CAR_LIGHTS",car,2u);
     View();Log("CONTROL_PLACE");

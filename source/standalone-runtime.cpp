@@ -65,7 +65,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate403";
+constexpr char CandidateBuild32[]="candidate405";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -806,7 +806,7 @@ void AppendPreparedOptionalRanges221(std::vector<PreparedHookRange>& preparedRan
  // Failed optional groups retain disabled trampoline allocations for lifetime
  // safety, but those dormant objects must not reserve active hook ranges.
  if(ModelEffectObserver::prepared)for(const auto* hook:{&ModelEffectObserver::preHook,&ModelEffectObserver::postHook,
-     &ModelEffectObserver::resolveHook,&ModelEffectObserver::wrapperHook,&ModelEffectObserver::directHook,
+       &ModelEffectObserver::resolveHook,&ModelEffectObserver::wrapperHook,&ModelEffectObserver::directHook,&ModelEffectObserver::ModernBridge404::hook,
      &ModelEffectObserver::wrapperSpotHook,&ModelEffectObserver::directSpotHook})
   if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
  if(CoronaLight20::prepared&&CoronaLight20::activeHook)

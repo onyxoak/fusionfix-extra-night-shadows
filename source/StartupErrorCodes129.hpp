@@ -2,7 +2,7 @@
 #include <array>
 #include <string_view>
 namespace startup_conflict129 {
-inline constexpr std::array<std::string_view,466> KnownStartupErrors129{{
+inline constexpr std::array<std::string_view,469> KnownStartupErrors129{{
  "FusionFix_callback_code_changed",
  "FusionFix_code_modified",
  "activation_incomplete",
@@ -249,6 +249,9 @@ inline constexpr std::array<std::string_view,466> KnownStartupErrors129{{
  "modern403_pool_contract_missing",
  "modern403_submission_binding_refused",
  "modern403_traffic_continuation_changed",
+ "modern404_model_bridge_backend_missing",
+ "modern404_model_bridge_call_contract_changed",
+ "modern404_model_bridge_stolen_call",
  "modern_atlas397_binding_outside_image",
  "modern_atlas397_bindings_alias",
  "modern_atlas397_column_constant_changed",

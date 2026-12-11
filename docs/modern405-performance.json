@@ -1,0 +1,53 @@
+{
+  "candidate": 405,
+  "asi_sha256": "51049fe8ea457c19e3573044ed4fee5fcdc57f535e6c387e82fa925bc8dfa492",
+  "fusionfix_revision": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "conditions": {
+    "resolution": [
+      2560,
+      1440
+    ],
+    "fps_cap": 0,
+    "aa": "TAA3",
+    "clock": "23:00",
+    "weather": 1,
+    "quality": "High",
+    "traffic_setting_preserved": 100,
+    "logging": 0,
+    "fatal_monitor_attached": true,
+    "scene": "Star Junction fixed camera, stochastic traffic queue"
+  },
+  "pose_deltas": {
+    "view": 0,
+    "projection": 0,
+    "player_position": 0
+  },
+  "metrics": {
+    "pid": 33464,
+    "swapchain": "0x000000004eee5e60",
+    "runtime": "DXGI",
+    "rows": 4169,
+    "valid_interval_rows": 4169,
+    "invalid_interval_indices": [],
+    "endpoint_span_seconds": 59.961700199999996,
+    "endpoint_timestamp_column": "TimeInSeconds",
+    "endpoint_timestamp_unit": "seconds",
+    "summed_valid_intervals_seconds": 59.9765083,
+    "average_present_fps": 69.51054868260812,
+    "mean_ms": 14.386305660829935,
+    "median_ms": 14.1402,
+    "p95_ms": 16.7415,
+    "p99_ms": 22.0167,
+    "percentile_method": "sorted[floor((n-1)*p)]",
+    "one_percent_low_fps": 39.31274580996331,
+    "one_percent_slowest_count": 42,
+    "minimum_ms": 11.2037,
+    "maximum_ms": 44.4556,
+    "displayed_record_count": 4169,
+    "not_displayed_record_count": 0,
+    "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+    "qualification": "Fixed Star Junction observed traffic stress; no matched baseline or universal worst-case claim"
+  },
+  "csv_sha256": "d670b1ed2accf5b339ca80f405e277a91927e8dc86caf939ab2f3dad72e6fa19",
+  "comparison_admitted": false
+}

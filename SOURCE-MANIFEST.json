@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development combined modern candidate403; production unchanged; full runtime activation and rendering qualification in progress",
+  "status": "Development modern candidate405; scene qualification incomplete; production unchanged",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2316,
-      "sha256": "bf3b7a0bb5f3b8acc0fe85d78e5632b64e89f4cbc5c8489f0615c03702c22090"
+      "bytes": 2468,
+      "sha256": "a7d650d4de91250ad5514711a35f9996bcba202527696dc5a4941c6c58c4da89"
     },
     {
       "path": "BUILD.md",
@@ -132,6 +132,16 @@
       "path": "docs/modern-map398.md",
       "bytes": 2354,
       "sha256": "e64d8abf7821885ed74404d16c11567ca1d8635c4a6577cd4904c1bd9f5c9685"
+    },
+    {
+      "path": "docs/modern-model405.md",
+      "bytes": 3689,
+      "sha256": "688ad91537bff65b0d67b358eef70273e424cd7da6ef84e6ad2148e1e67dfbb9"
+    },
+    {
+      "path": "docs/modern405-performance.json",
+      "bytes": 1791,
+      "sha256": "52c3279c65423b2f4de6dcd4b871b66bc61de83ca1cdfc5fc4ed7bb4f2bb2906"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3095,8 +3105,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 65970,
-      "sha256": "bad35da741907a308c62aaea1d90b6cc59b088f049c6da52851416ffb94eaf83"
+      "bytes": 66315,
+      "sha256": "f3721198ff10c8ec6476ac612ccac1cfb87031ec82f2518d0d4cd1a9e123b2b4"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3540,8 +3550,8 @@
     },
     {
       "path": "source/ModelLightCatalogRuntime20.inc",
-      "bytes": 30192,
-      "sha256": "ed5e207ccf1b0f268ac436d4087ce2ba673fdd3bf8ae2b6bf85e5ded50351e18"
+      "bytes": 30904,
+      "sha256": "81000ac2053a475e39262855d4c4f4fa314de2a67e927dee76c24987e20a72d6"
     },
     {
       "path": "source/ModelLightRegistry20.hpp",
@@ -3550,13 +3560,13 @@
     },
     {
       "path": "source/ModelLightShadowRuntime20.inc",
-      "bytes": 8660,
-      "sha256": "eeb13dcec8dd996907f23231a5c33fe55510377dc0534ef5afac387b4f37eb35"
+      "bytes": 9235,
+      "sha256": "20d0c03c72b959b975041ba2cbffa5c7c934552d48cda5e55881407ee6a76c33"
     },
     {
       "path": "source/ModelLightSubmission20.hpp",
-      "bytes": 1419,
-      "sha256": "76a5d86b37da60349395aa0b23a442271ce18176320f1ce8d2ba76719c6e51ee"
+      "bytes": 1897,
+      "sha256": "33a4884cd84a681958732ebb918aaab012ebd1cbfa2132c662845acd2454966f"
     },
     {
       "path": "source/ModelNativeAssociation77.hpp",
@@ -3632,6 +3642,11 @@
       "path": "source/ModernManager401Runtime.inc",
       "bytes": 2894,
       "sha256": "039649ecc6305aeaa7aed397d991b9353566218aba0085b5bf4d96954a47817d"
+    },
+    {
+      "path": "source/ModernModelBridge404Runtime.inc",
+      "bytes": 5087,
+      "sha256": "45264b4ee3adff1e871c1fe440af3214948fb35457a4b9446fa44031bb3afbf1"
     },
     {
       "path": "source/ModernOwners396Runtime.inc",
@@ -3930,8 +3945,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 18413,
-      "sha256": "a4590481b9e5ae630ca6d3d4113163168959e21a6ce16ea2f78da81f42624154"
+      "bytes": 18547,
+      "sha256": "886f91b16684f52bd446e4e6935df906ef1a57fc235d3769ca786835a62484e3"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -4900,8 +4915,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 113686,
-      "sha256": "5fb3e26d7cb4e974436621c4b4eadb77f44c1d0352470787f2cbe602a2ab8b7d"
+      "bytes": 113732,
+      "sha256": "630b4d037914a96860ff86fc445e20ad25a95fa74769ed2977a023d5b334dcab"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5644,6 +5659,11 @@
       "sha256": "daafa1b299b3219f7331d05f50f9cc294c10df672a3f07decb0e3515bfd6a950"
     },
     {
+      "path": "source/tests/modern-model-bridge404-tests.cpp",
+      "bytes": 4733,
+      "sha256": "3e115c074895cae758a4522db042e339f9035457ba4c6e03b5da023525b9b914"
+    },
+    {
       "path": "source/tests/modern-submission-flow394-tests.cpp",
       "bytes": 1335,
       "sha256": "d7c8f5139d05e250652c05356ef67002871f353b8a0ff71cf01305fc874af530"
@@ -5830,8 +5850,8 @@
     },
     {
       "path": "source/tests/optional-failure221-tests.cpp",
-      "bytes": 9169,
-      "sha256": "3733a4d71d97fb1e610932857ccc59d7b53cd33b0d0c820121323da7fbcb5331"
+      "bytes": 9278,
+      "sha256": "83f31200a4b2b273591f12a989416d2324f389183bd6e902a41db99c9a391d37"
     },
     {
       "path": "source/tests/owned-image224-tests.cpp",
@@ -6630,8 +6650,8 @@
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 11079,
-      "sha256": "a6c16061f9d2bd65df27babba8985841358e425ea70bd07e58b5e9423f3ef00b"
+      "bytes": 12186,
+      "sha256": "31c75b24d8d85e969645fde833b88423844fcd2335c10e6f87e21a013d37fb07"
     },
     {
       "path": "tools/runtime/ScriptHook.def",
