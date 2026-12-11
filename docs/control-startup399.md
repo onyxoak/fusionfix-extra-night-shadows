@@ -56,3 +56,6 @@ Reusing native allocation, ownership and cache management could reduce duplicate
 CPU work and shadow-map redraws. Liberty's Shadows' additional sources and both
 fallbacks still have a cost. Compare equal feature scope and equal scene/settings
 before claiming either better FPS or lower overhead.
+
+Follow-up: [temporal-device400.md](temporal-device400.md) records the full-dump
+root cause and one successful fresh-TAA startup with a separate guarded experiment.

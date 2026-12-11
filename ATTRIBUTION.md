@@ -106,3 +106,11 @@ existing GPL and third-party notices remain applicable.
 GPL-3.0. The manager fixture executes the original wrapper in owned memory with
 external boundaries stubbed. The separate diagnostic module reuses this project's
 SafetyHook/Zydis dependencies and notices; it does not include the ScriptHook SDK.
+
+`source/FusionTemporal400.hpp` and `tools/runtime/TemporalDeviceTrace400.hpp`
+derive temporal install/draw instruction shapes and binding semantics from that
+pinned revision's `source/temporal.ixx`, by ThirteenAG and contributors under
+GPL-3.0. The separate interoperation experiment retains upstream temporal AA.
+Its owned-memory fixture uses the installed ScriptHook forwarding instruction
+shape for diagnosis, without linking or distributing its runtime DLL. Existing
+ScriptHook, DXVK, SafetyHook and Zydis attribution and license files are preserved.

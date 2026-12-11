@@ -7,11 +7,12 @@
 #include "../../source/core/ShadowAdapterCE.hpp"
 #include <psapi.h>
 #include <iostream>
+#include "TemporalDeviceTrace400.hpp"
 using namespace onyxoak;
 int wmain(int argc,wchar_t** argv){
- if(argc!=5&&argc!=6)return 2;HANDLE process{};
+ if(argc!=5&&argc!=6&&argc!=7)return 2;HANDLE process{};
  try{
-  const bool managerCheck=argc==6;if(managerCheck&&std::wcscmp(argv[5],L"--manager"))throw std::runtime_error("unknown inspection mode");
+  const bool managerCheck=argc==6,deviceTrace=argc==7;if((managerCheck&&std::wcscmp(argv[5],L"--manager"))||(deviceTrace&&std::wcscmp(argv[5],L"--device-trace")))throw std::runtime_error("unknown inspection mode");
   const auto pid=uint32_t(std::stoul(argv[1]));const auto creation=std::stoull(argv[2]);const std::filesystem::path expected(argv[3]),output(argv[4]);
   if(std::filesystem::exists(output))throw std::runtime_error("report already exists");
   process=OpenProcess(PROCESS_QUERY_INFORMATION|PROCESS_VM_READ,FALSE,pid);if(!process)throw std::runtime_error("read-only process access denied");
@@ -32,7 +33,12 @@ int wmain(int argc,wchar_t** argv){
   if(!game||!fusion||_wcsicmp(fusionPath.c_str(),required.c_str())||game>UINT32_MAX||fusion>UINT32_MAX)throw std::runtime_error("loaded module identity mismatch");
   const auto gameRaw=pe::Read(expected),fusionRaw=pe::Read(fusionPath);
   if(pe::Hash(gameRaw)!="08759a5516f9837920ea504436236bbab89d0826a8e4d04ff106345177b5345d")throw std::runtime_error("unqualified CE executable");
-  const pe::Image native(gameRaw,game),image(fusionRaw,fusion);const auto bindings=fusion_atlas397::Discover(image);
+  const pe::Image native(gameRaw,game),image(fusionRaw,fusion);
+  if(deviceTrace){
+   if(liberty||pe::Hash(fusionRaw)!="08eda94d9f2f80e76a0e1fed41e382d9aee56bd62c85d78eb33ad02e332ae43c")throw std::runtime_error("device trace requires authenticated pinned FF-only control");
+   const auto result=temporal_trace400::Trace(process,native,image,output,pid,creation,unsigned(std::stoul(argv[6])));CloseHandle(process);process=nullptr;return result;
+  }
+  const auto bindings=fusion_atlas397::Discover(image);
   const auto owners=fusion_owner396::Discover(image);
   const auto read=[&](uint32_t at,size_t n){
    if(at<0x10000||!n||n>131072||uint64_t(at)+n>0x100000000ull)return std::vector<uint8_t>{};

@@ -1,19 +1,22 @@
 {
   "version": "2.1.1-dev",
   "candidate": 398,
-  "status": "Development mod candidate398 retained; manager399 discovery and separate diagnostic/replay tooling added. Modern installation and runtime qualification incomplete; independent control startup AV under investigation.",
+  "status": "Development main mod candidate398 retained; separate temporal interop400 experiment reached gameplay on one fresh native-TAA control startup. Full modern lighting installation and release qualification incomplete.",
   "asi_sha256": "568ce6be8c7ce0d21d9596a95e6eb7967d3a09629a85c34209bfbab5e93f8c13",
   "pdb_sha256": "4ccbf26b70c7f1fe11798f2ef90f48fb9bcafb22673c5694218bc98512b3ad8a",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "224 distinct offline checks across retained398 and targeted399 results. Read-only native hook ownership verified; no modern combined gameplay/visual/performance pass.",
+  "regressions": "225 distinct checks across retained399 evidence and new temporal400 fixture; four current targeted checks passed. No fresh full-suite run.",
   "binary_build_log_label": "candidate398",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 399,
+  "maintenance_checkpoint": 400,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
   "runtime399_scene_sha256": "f3d94c5792f7ef96ea35c2c709ac81fb437baa6bbee748f395185d359e91abea",
   "runtime399_outcome": "Observer-disabled TAA startup also failed: captured ScriptHook D3D9 draw-forwarder AV. Startup AA Off reached gameplay with exact pose/view replay; warm change returned TAA and remained responsive. No combined installation, temporal-shadow, dark-night or FPS qualification.",
-  "runtime399_followup": "docs/control-startup399.md"
+  "runtime399_followup": "docs/control-startup399.md",
+  "runtime400_interop_sha256": "a30e2731e185e6ea0c67e09f46e1fd0c8977c78037f10676514c99b60de76afc",
+  "runtime400_trace_sha256": "5ac8ad9b180e340c491a9448b7b84994e9c373f25bf9837af1fc9b8bbb2c4546",
+  "runtime400_outcome": "Captured cold-TAA device-wrapper forwarding mismatch; separate guarded experiment restored earlier table once, reached rendered gameplay with native mode3, zero recorded refusals/protection errors. No combined LS, AA resolve/DLAA, original rendering-issue or FPS qualification."
 }

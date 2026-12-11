@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source snapshot; native manager discovery added; independent control cold-TAA crash isolated but unresolved; modern combined transaction and runtime qualification incomplete",
+  "status": "Development source; temporal400 separate control startup correction observed; main modern installation, all original scene/performance tests and RC qualification incomplete",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,13 +20,13 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 7194,
-      "sha256": "03dc296535196b1a42b3a511294d1ba31728cd7afbde05df6fe8c3a0986ff36b"
+      "bytes": 7750,
+      "sha256": "736a761ee6a17b00d5194b79b3fd731e88eb633acbb322e81f00741915cdb802"
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 1742,
-      "sha256": "958ce937f1994803ae9a5a5103aece72d96efd447c77c4c6a9ae8ea4f728cbb9"
+      "bytes": 2216,
+      "sha256": "f361177ecb1b21b743b37c27636fcb6ed9dc3440e14a6112e8dfefcf61978b0f"
     },
     {
       "path": "BUILD.md",
@@ -110,8 +110,8 @@
     },
     {
       "path": "docs/control-startup399.md",
-      "bytes": 3867,
-      "sha256": "e8d960d1753bf9b04ac9a8c6b1f033a5be279827f416703683e4ecb0f3375a7e"
+      "bytes": 4093,
+      "sha256": "2c00901972d3f30b928f7cec51073b955ad2bf80b8c12d7cef13ac20b0d9a0cb"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -159,9 +159,19 @@
       "sha256": "bca0387ebcf2858228446387643fa8e03842062da17f1aa7f18ebf1d20903ed9"
     },
     {
+      "path": "docs/regression400.json",
+      "bytes": 920,
+      "sha256": "342fd480883f830130dea61b296e5db62c039be5e40840c45ebb74b17387f993"
+    },
+    {
       "path": "docs/submission394.md",
       "bytes": 4998,
       "sha256": "b038fa22b61f9a2b6c4a82ebb66a827f9a4a7d7ec3cb254545f7ea6142f7d89b"
+    },
+    {
+      "path": "docs/temporal-device400.md",
+      "bytes": 6150,
+      "sha256": "1850a4119933ccc0cd4927daef99821291c148b5328f121804cdb34a1021ee1f"
     },
     {
       "path": "historical/ce-1.6/ATTRIBUTION.md",
@@ -3080,8 +3090,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 64598,
-      "sha256": "b834b5515ab29d7d87d06d097a9c5eba01705753c2f01c654a4048694f12a0fd"
+      "bytes": 65658,
+      "sha256": "c702f6b25822d16f81bb3aa6c8f5c1b71a592b7a410fdec67ceb17aecbf415f6"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3337,6 +3347,11 @@
       "path": "source/FusionSubmitHooks275.hpp",
       "bytes": 3628,
       "sha256": "edaea40faaf820e06bd14274b75a681d4de7c4ead274cfc73578c50df7371543"
+    },
+    {
+      "path": "source/FusionTemporal400.hpp",
+      "bytes": 4578,
+      "sha256": "662280b4f181827068c50dce40b91533be1dd6606c9605d348a6bc68267b877b"
     },
     {
       "path": "source/GenerateStartupErrors274.py",
@@ -6514,6 +6529,11 @@
       "sha256": "486f75aab754b429011d6220cffa0855361d0080a660d57dbeb77527c51c20c8"
     },
     {
+      "path": "tools/compatibility/TestTemporal400.cpp",
+      "bytes": 5660,
+      "sha256": "86b6ad4b73d25e6effdff8fd100ff71d689993a082f41e84c97e5d6d25970729"
+    },
+    {
       "path": "tools/performance/README.md",
       "bytes": 1077,
       "sha256": "e3803cdb48f9f9ce143b9469a162ed1ba3f95e1c59c36b7ed2902eafdc315dc0"
@@ -6560,8 +6580,8 @@
     },
     {
       "path": "tools/runtime/ReadNativeAtlas397.cpp",
-      "bytes": 6658,
-      "sha256": "1c643efcdef9937fabeccc4cda4e7e7cffd75801695100a64b9c5f68833f9596"
+      "bytes": 7169,
+      "sha256": "1fc45f6b6192ffa0d77f33c2fdfc7ac97bcbe44dedc219f1c5924cc8e721d310"
     },
     {
       "path": "tools/runtime/Scene394.cpp",
@@ -6572,6 +6592,16 @@
       "path": "tools/runtime/ScriptHook.def",
       "bytes": 5348,
       "sha256": "6d681acc350046da6280d90ec69b184f5e73b941c154ad2cbc07bf3f2736f208"
+    },
+    {
+      "path": "tools/runtime/TemporalDeviceTrace400.hpp",
+      "bytes": 7507,
+      "sha256": "8350b2bbfd72a0f7f71ffc150c797220a7bcb8855438685812222e632acb7702"
+    },
+    {
+      "path": "tools/runtime/TemporalInterop400.cpp",
+      "bytes": 6872,
+      "sha256": "49fc908f60f31ace17a933994f407999dbc499db6276395022bcbbc9b34f0cb3"
     },
     {
       "path": "tools/runtime/vendor/PROVENANCE.json",

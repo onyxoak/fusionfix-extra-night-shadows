@@ -1,0 +1,23 @@
+{
+  "checkpoint": 400,
+  "retained": "regression399.json",
+  "retained_distinct": 224,
+  "new_distinct": [
+    "modern-temporal400"
+  ],
+  "total_distinct_with_retained": 225,
+  "fresh_full_suite": false,
+  "targeted_passes": [
+    "modern-temporal400",
+    "modern-native-manager399",
+    "modern-native-atlas397",
+    "modern-map398"
+  ],
+  "runtime": {
+    "configuration": "Independent pinned modern FF/ScriptHook/DXVK control; Liberty Shadows absent",
+    "before": "Cold native TAA startup AV; full dump plus trace establish stale-table forwarding mismatch",
+    "after": "One fresh native TAA startup reached gameplay; earlier table restored once; zero recorded refusals/protection errors; live public mode3 confirmed",
+    "qualification": "Bounded startup/chain correction only; no full lighting integration, temporal resolve, DLAA, scene or FPS pass"
+  },
+  "release_candidate": false
+}
