@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development source snapshot; modern geometry contract implemented; complete manager/resource/shader integration and runtime qualification outstanding",
+  "status": "Development source snapshot; manager399 discovery/diagnostics added; modern production transaction, native scene qualification and startup AV diagnosis incomplete",
   "files": [
     {
       "path": ".gitattributes",
@@ -20,13 +20,13 @@
     },
     {
       "path": "ATTRIBUTION.md",
-      "bytes": 6784,
-      "sha256": "99ef967c6f419a19e1430a785364c8a64da86dbb95364f7414a3daaf92bdb927"
+      "bytes": 7194,
+      "sha256": "03dc296535196b1a42b3a511294d1ba31728cd7afbde05df6fe8c3a0986ff36b"
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 900,
-      "sha256": "df0ccdfc07936fdade4cc2c062db482ed535e3aa71efce4147a385d11aca0f4f"
+      "bytes": 1590,
+      "sha256": "116bb0a2fcc08cafda9faefaf33a9ccc25c6d05918e2aa5729cc46a71df3d19e"
     },
     {
       "path": "BUILD.md",
@@ -105,8 +105,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 11657,
-      "sha256": "601991a845e5166730875bc158a0fa1b49481e2811b69090a02a45c4ffaf1876"
+      "bytes": 11895,
+      "sha256": "e9b5cc745e922136313d12ae191f81cbf7b15814c07493ca2d7f0d7cbaf1b16a"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -129,6 +129,11 @@
       "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
     },
     {
+      "path": "docs/native-manager399.md",
+      "bytes": 4652,
+      "sha256": "fda5279b5c81c25a487505bf831dffe53d744a59d81f3c2c7a2149544c019504"
+    },
+    {
       "path": "docs/native-owners396.md",
       "bytes": 3053,
       "sha256": "b0e61d9b74a67f54bb273be12d2473bbeb6b8a9b99555d690d857ff7aa6b17fa"
@@ -142,6 +147,11 @@
       "path": "docs/regression398.json",
       "bytes": 35001,
       "sha256": "fb32b3fa84cba0cc9cd3cfc89cdf001b6c1dad83435c89572c7943c5fc6da498"
+    },
+    {
+      "path": "docs/regression399.json",
+      "bytes": 35293,
+      "sha256": "812925dfde317e52d8b518aadece0e2e58aa41fa1900f90584f1c26657b583a7"
     },
     {
       "path": "docs/submission394.md",
@@ -3065,8 +3075,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 63843,
-      "sha256": "189f1b4edec41b5c71c90ec5823e4ffcf47776857ced2fc2709af664151458bd"
+      "bytes": 64598,
+      "sha256": "b834b5515ab29d7d87d06d097a9c5eba01705753c2f01c654a4048694f12a0fd"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3279,9 +3289,19 @@
       "sha256": "dd73aaf4d72544f54f93caacd49cf30481ef18ee8840f6f5294bdcd76e592d44"
     },
     {
+      "path": "source/FusionManagerPatterns399.hpp",
+      "bytes": 11428,
+      "sha256": "ca80a928b1d80f761bef8c340814b083e3b6f26da633c9768f65f50e825b5e88"
+    },
+    {
       "path": "source/FusionNativeAtlas397.hpp",
       "bytes": 5256,
       "sha256": "5390badce78579a07c3dedc8e483ecf5c500f8a7aa10dae52031c52b616593ce"
+    },
+    {
+      "path": "source/FusionNativeManager399.hpp",
+      "bytes": 5148,
+      "sha256": "9d3c3bf15b4b4f8255391006a7518c1d0c75c5af1e39a284a53814ea649a4dfe"
     },
     {
       "path": "source/FusionNativeOwners396.hpp",
@@ -6424,6 +6444,11 @@
       "sha256": "86cb4c51a377b0159f49a8e976115e49ff191833e41cf8ce97f4f58fb7d2343e"
     },
     {
+      "path": "tools/compatibility/GenerateManagerPatterns399.py",
+      "bytes": 3367,
+      "sha256": "d6106b5e070704987324a6389720c1b3ecc1a4a86c63224dc3d53788d1623b18"
+    },
+    {
       "path": "tools/compatibility/GenerateOwnerPatterns396.py",
       "bytes": 2474,
       "sha256": "d4583e1fbda24a67d1bfa6cfa5b73e50f87ff8520727f26d91d484e33f175653"
@@ -6462,6 +6487,11 @@
       "path": "tools/compatibility/TestNativeAtlas397.cpp",
       "bytes": 6126,
       "sha256": "9bc0a417d546202c3a184faa197805af5bd93c55c08ce7850097d4009cf5196d"
+    },
+    {
+      "path": "tools/compatibility/TestNativeManager399.cpp",
+      "bytes": 7266,
+      "sha256": "477eb2365fb749da58f87ae7e1db99b701dc248adf223adfee488df7ac978d48"
     },
     {
       "path": "tools/compatibility/TestNativeOwners396.cpp",
@@ -6509,6 +6539,11 @@
       "sha256": "2e628bf7825811cbf2c0215809ee89e7e628e91fea39dd3f4d589dc23f471262"
     },
     {
+      "path": "tools/runtime/ManagerObserver399.cpp",
+      "bytes": 10275,
+      "sha256": "9d33dd145fe5771489cf343e0fa4f5b1a5826903e513b7c7a33c1fb2959a55de"
+    },
+    {
       "path": "tools/runtime/README.md",
       "bytes": 3971,
       "sha256": "0d810c75d6aa34adc161ef1a8a7f2915c1e1c76bec8deafee147d0299a8794a3"
@@ -6520,13 +6555,13 @@
     },
     {
       "path": "tools/runtime/ReadNativeAtlas397.cpp",
-      "bytes": 5965,
-      "sha256": "59727375ca54e037311d387ce44d4b445561b60394d9c4d0c7d91dfcf7e87a28"
+      "bytes": 6658,
+      "sha256": "1c643efcdef9937fabeccc4cda4e7e7cffd75801695100a64b9c5f68833f9596"
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 10706,
-      "sha256": "646f2d5d376d534692ab6b0b19966ca8f5aaf30feddc2af1a4d0232d06c0d7ea"
+      "bytes": 11079,
+      "sha256": "a6c16061f9d2bd65df27babba8985841358e425ea70bd07e58b5e9423f3ef00b"
     },
     {
       "path": "tools/runtime/ScriptHook.def",

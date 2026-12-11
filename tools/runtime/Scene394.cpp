@@ -48,8 +48,10 @@ class Scene394 final:public ScriptThread {
   const float height=Number(L"CameraHeight",2.f),pitch=Number(L"CameraPitch",-7.f),fov=Number(L"CameraFov",60.f);
   if(distance<1||distance>30||height<.1f||height>20||pitch<-80||pitch>80||fov<20||fov>100)
    throw std::runtime_error("invalid scene camera controls");
+  const bool fixedOrigin=GetPrivateProfileIntW(L"scene",L"FixedCameraOrigin",0,ini)!=0;
+  const float originX=fixedOrigin?Number(L"CameraOriginX",x):x,originY=fixedOrigin?Number(L"CameraOriginY",y):y,originZ=fixedOrigin?Number(L"CameraOriginZ",z):z;
   constexpr float radians=3.14159265358979323846f/180.f;
-  Call("SET_CAM_POS",cam,x+std::sin(angle*radians)*distance,y-std::cos(angle*radians)*distance,z+height);
+  Call("SET_CAM_POS",cam,originX+std::sin(angle*radians)*distance,originY-std::cos(angle*radians)*distance,originZ+height);
   Call("SET_CAM_ROT",cam,pitch,0.f,angle);Call("SET_CAM_FOV",cam,fov);
   Call("SET_CAM_ACTIVE",cam,true);Call("SET_CAM_PROPAGATE",cam,true);Call("ACTIVATE_SCRIPTED_CAMS",true,true);
  }
@@ -82,7 +84,7 @@ class Scene394 final:public ScriptThread {
   const auto h=GetPrivateProfileIntW(L"scene",L"Hour",21,ini);
   const auto m=GetPrivateProfileIntW(L"scene",L"Minute",0,ini);
   if(h>23||m>59)throw std::runtime_error("invalid test clock");
-  Call("RELEASE_TIME_OF_DAY");Call("FORCE_TIME_OF_DAY",h,m);
+  Call("RELEASE_TIME_OF_DAY");Call("SET_TIME_OF_DAY",h,m);Call("FORCE_TIME_OF_DAY",h,m);
   Call("FORCE_WEATHER_NOW",1u);
   unsigned actualH=99,actualM=99,actualWeather=99;
   Call("GET_TIME_OF_DAY",&actualH,&actualM);Call("GET_CURRENT_WEATHER",&actualWeather);
@@ -120,7 +122,7 @@ protected:
     GetPrivateProfileStringW(L"scene",L"GameExecutable",L"",expected,32768,ini);
     if(!expected[0]){stage=4;return;}
     if(_wcsicmp(path,expected)||GetPrivateProfileIntW(L"scene",L"Enabled",0,ini)!=1){stage=4;return;}
-    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());stage=1;
+    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene399 set_clock_then_force optional_fixed_camera_origin");stage=1;
    }
    if(stage==1){
     player=Call<unsigned>("CONVERT_INT_TO_PLAYERINDEX",Call<unsigned>("GET_PLAYER_ID"));

@@ -100,3 +100,9 @@ does not claim upstream authorship. Existing licenses remain unchanged.
 field semantics in `ChooseSlotProjection` and `SetUpPerspectiveSlot`. Its
 fallback integration retains Alexey/MrBulkinAleksey's existing credits. All
 existing GPL and third-party notices remain applicable.
+
+`source/FusionManagerPatterns399.hpp` derives from the pinned FusionFix revision's
+`CWarpShadowUpdate` and `SkipStillShadows`, by ThirteenAG and contributors under
+GPL-3.0. The manager fixture executes the original wrapper in owned memory with
+external boundaries stubbed. The separate diagnostic module reuses this project's
+SafetyHook/Zydis dependencies and notices; it does not include the ScriptHook SDK.

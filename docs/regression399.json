@@ -1,0 +1,1354 @@
+{
+  "checkpoint": 399,
+  "scope": "Offline only; 398 checks retained for unchanged mod paths plus four targeted manager/map checks. No modern combined runtime or GPU/FPS pass.",
+  "total": 224,
+  "passed": 224,
+  "latest_run": "20261211T012838295990Z",
+  "results": [
+    {
+      "name": "modern-submission-flow394",
+      "returncode": 0,
+      "seconds": 0.01024610000604298,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "modern-native-submission394",
+      "returncode": 0,
+      "seconds": 0.10879329999443144,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "modern-native-owners396",
+      "returncode": 0,
+      "seconds": 0.12297949999629054,
+      "run": "20261211T012838295990Z"
+    },
+    {
+      "name": "modern-native-atlas397",
+      "returncode": 0,
+      "seconds": 0.1121943000034662,
+      "run": "20261211T012838295990Z"
+    },
+    {
+      "name": "player-interior345",
+      "returncode": 0,
+      "seconds": 0.013832900003762916,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-ped-retention334",
+      "returncode": 0,
+      "seconds": 0.011044300001231022,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-emitter332",
+      "returncode": 0,
+      "seconds": 0.03914370000711642,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-distance279",
+      "returncode": 0,
+      "seconds": 0.00952740000502672,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-retention279",
+      "returncode": 0,
+      "seconds": 0.00955190000240691,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "modern-fusion-cfg394",
+      "returncode": 0,
+      "seconds": 0.16854939999757335,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-terminal344",
+      "returncode": 0,
+      "seconds": 0.13850630000524689,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "floating-point278",
+      "returncode": 0,
+      "seconds": 0.009738199994899333,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-shapes278",
+      "returncode": 0,
+      "seconds": 0.009555500000715256,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-shader278",
+      "returncode": 0,
+      "seconds": 0.057382599989068694,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-math278",
+      "returncode": 0,
+      "seconds": 89.53053770000406,
+      "run": "20261211T010718357622Z"
+    },
+    {
+      "name": "proxy-compatibility278",
+      "returncode": 0,
+      "seconds": 0.0550954000063939,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-input278",
+      "returncode": 0,
+      "seconds": 0.4408614999993006,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-capture278",
+      "returncode": 0,
+      "seconds": 0.010456799995154142,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-runtime278",
+      "returncode": 0,
+      "seconds": 0.01794169998902362,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fixture-light244",
+      "returncode": 0,
+      "seconds": 0.010151700000278652,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fixture-shadow244",
+      "returncode": 0,
+      "seconds": 0.012360699998680502,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "local-shader244",
+      "returncode": 0,
+      "seconds": 0.07929169999260921,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "contained-reads236",
+      "returncode": 0,
+      "seconds": 0.009873100003460422,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "contained-production236",
+      "returncode": 0,
+      "seconds": 0.019376800002646632,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "volumetric199",
+      "returncode": 0,
+      "seconds": 0.32607110000390094,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "volumetric-chain199",
+      "returncode": 0,
+      "seconds": 0.08443390000320505,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "log",
+      "returncode": 0,
+      "seconds": 0.1515785999945365,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "ownership",
+      "returncode": 0,
+      "seconds": 0.010172200010856614,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "lab-siren",
+      "returncode": 0,
+      "seconds": 0.009393600004841574,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "lab-blink",
+      "returncode": 0,
+      "seconds": 0.009345999991637655,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "lab-police",
+      "returncode": 0,
+      "seconds": 0.010410100003355183,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "lab-vacancy",
+      "returncode": 0,
+      "seconds": 0.009616600000299513,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "traffic-identity",
+      "returncode": 0,
+      "seconds": 0.009510000003501773,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "traffic-pool-hook-guard",
+      "returncode": 0,
+      "seconds": 0.012722500003292225,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "traffic-promotion",
+      "returncode": 0,
+      "seconds": 0.009552800009259954,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "traffic-registry",
+      "returncode": 0,
+      "seconds": 0.009452300000702962,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "nearby-police",
+      "returncode": 0,
+      "seconds": 0.009859899990260601,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "combined-traffic-police",
+      "returncode": 0,
+      "seconds": 0.009632500004954636,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "performance-equivalence",
+      "returncode": 0,
+      "seconds": 0.01091420000011567,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "traffic-distance-equivalence",
+      "returncode": 0,
+      "seconds": 0.3184431000117911,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "header-batch",
+      "returncode": 0,
+      "seconds": 0.04542379999475088,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "vehicle-lamps20",
+      "returncode": 0,
+      "seconds": 0.009318399999756366,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-effect-observer",
+      "returncode": 0,
+      "seconds": 0.009675199995399453,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "physical-lamp-continuity",
+      "returncode": 0,
+      "seconds": 0.009722700007841922,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "player-camera-allocation",
+      "returncode": 0,
+      "seconds": 0.009376200003316626,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-light-submission20",
+      "returncode": 0,
+      "seconds": 0.009356700000353158,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "world-caster-mask20",
+      "returncode": 0,
+      "seconds": 0.010427399989566766,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "tail-light20",
+      "returncode": 0,
+      "seconds": 0.009018999990075827,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-light-registry20",
+      "returncode": 0,
+      "seconds": 0.009813800003030337,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "shadow-key-isolation27",
+      "returncode": 0,
+      "seconds": 0.009551199997076765,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "shadow-cpu-profile29",
+      "returncode": 0,
+      "seconds": 0.009363499993924052,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fresh-read-batch30",
+      "returncode": 0,
+      "seconds": 0.009493199991993606,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fresh-region31",
+      "returncode": 0,
+      "seconds": 0.009756800005561672,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "owner-runtime32",
+      "returncode": 0,
+      "seconds": 0.01591069999267347,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "beam-selection32",
+      "returncode": 0,
+      "seconds": 0.009634399990318343,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "beam-runtime32",
+      "returncode": 0,
+      "seconds": 0.014362800007802434,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "immediate-region33",
+      "returncode": 0,
+      "seconds": 0.009294100003899075,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "shadow-selection-loss38",
+      "returncode": 0,
+      "seconds": 0.011864400003105402,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "gpu-query39",
+      "returncode": 0,
+      "seconds": 0.010066400005598553,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-native-inactive40",
+      "returncode": 0,
+      "seconds": 0.012436799996066839,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fresh-read-operation44",
+      "returncode": 0,
+      "seconds": 0.009565100001054816,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "receiver-consequence44",
+      "returncode": 0,
+      "seconds": 0.009934099987731315,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "capture-lease44-tests",
+      "returncode": 0,
+      "seconds": 0.010644699999829754,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "capture-trace44-tests",
+      "returncode": 0,
+      "seconds": 0.011909100008779205,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-deferred46",
+      "returncode": 0,
+      "seconds": 0.011805500005721115,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "memory-read-profile46",
+      "returncode": 0,
+      "seconds": 0.009643999990657903,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "capture-lifecycle46",
+      "returncode": 0,
+      "seconds": 0.016485300002386793,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-owner-transform46",
+      "returncode": 0,
+      "seconds": 0.009601400000974536,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "point-permissions47",
+      "returncode": 0,
+      "seconds": 0.011300600002869032,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-owner-batch48",
+      "returncode": 0,
+      "seconds": 0.015260300002410077,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "gpu-stage48",
+      "returncode": 0,
+      "seconds": 0.009721900001750328,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "gpu-stage48-production",
+      "returncode": 0,
+      "seconds": 0.011721099988790229,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "gpu-target270-production",
+      "returncode": 0,
+      "seconds": 0.01460929999302607,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "shortlist-helper48",
+      "returncode": 0,
+      "seconds": 0.010284100004355423,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "deferred-model-shortlist48",
+      "returncode": 0,
+      "seconds": 0.8844775000034133,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-shortlist-preview48",
+      "returncode": 0,
+      "seconds": 0.0326509000005899,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-shortlist-collect48",
+      "returncode": 0,
+      "seconds": 0.01225809998868499,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fresh-window49",
+      "returncode": 0,
+      "seconds": 0.009930799991707318,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "queued-window49",
+      "returncode": 0,
+      "seconds": 0.1285788999957731,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "queued-permission54",
+      "returncode": 0,
+      "seconds": 0.14324350000242703,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "promote-batch49",
+      "returncode": 0,
+      "seconds": 0.014969099996960722,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "point-production50",
+      "returncode": 0,
+      "seconds": 0.34144540000124834,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "queued-scratch59",
+      "returncode": 0,
+      "seconds": 0.2794458999997005,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "parallel-selection61",
+      "returncode": 0,
+      "seconds": 0.12721500000043306,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-projection66",
+      "returncode": 0,
+      "seconds": 0.03094799999962561,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-projection-intern66",
+      "returncode": 0,
+      "seconds": 0.012824299992644228,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-projection-sidecar66",
+      "returncode": 0,
+      "seconds": 0.02007130000856705,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-effect-getter62",
+      "returncode": 0,
+      "seconds": 0.009792600001674145,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-effect-getter62-log",
+      "returncode": 0,
+      "seconds": 0.015551500007859431,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-point-value68",
+      "returncode": 0,
+      "seconds": 0.039065400007530116,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "shadow-transition69",
+      "returncode": 0,
+      "seconds": 0.009494700003415346,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-copy-guard70",
+      "returncode": 0,
+      "seconds": 0.014546700011123903,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "projection-snow70",
+      "returncode": 0,
+      "seconds": 0.009340799995698035,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "traffic-native-auth71",
+      "returncode": 0,
+      "seconds": 1.2264305999997305,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "projection-identity74",
+      "returncode": 0,
+      "seconds": 0.05716199999733362,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-shadow75",
+      "returncode": 0,
+      "seconds": 0.012158800003817305,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "projection-volume78",
+      "returncode": 0,
+      "seconds": 0.05638760000874754,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-native-association77",
+      "returncode": 0,
+      "seconds": 0.009580400001141243,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-guard80",
+      "returncode": 0,
+      "seconds": 0.012105000001611188,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "alias-index91",
+      "returncode": 0,
+      "seconds": 0.5900974000105634,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "public-settings93",
+      "returncode": 0,
+      "seconds": 0.0589520000066841,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "scene-score96",
+      "returncode": 0,
+      "seconds": 0.009209399999235757,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "projection-domains101",
+      "returncode": 0,
+      "seconds": 0.014833299996098503,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-class-domains105",
+      "returncode": 0,
+      "seconds": 0.013920099998358637,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-key-ownership108",
+      "returncode": 0,
+      "seconds": 0.009497700011706911,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "grace-prefix108",
+      "returncode": 0,
+      "seconds": 0.019362499995622784,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-owner-batch115",
+      "returncode": 0,
+      "seconds": 0.8738734000071418,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "settings117",
+      "returncode": 0,
+      "seconds": 0.2241314999992028,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-graphics-menu117",
+      "returncode": 0,
+      "seconds": 0.010190200002398342,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-chain117",
+      "returncode": 0,
+      "seconds": 0.009204599991790019,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-graphics-runtime117",
+      "returncode": 0,
+      "seconds": 0.009260399994673207,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-bootstrap300-chained",
+      "returncode": 0,
+      "seconds": 0.012205099992570467,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-bootstrap300-native",
+      "returncode": 0,
+      "seconds": 0.01073789999645669,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-bootstrap300-changed",
+      "returncode": 0,
+      "seconds": 0.010054899990791455,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-bootstrap300-throw",
+      "returncode": 0,
+      "seconds": 0.009531599993351847,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "settings-runtime117",
+      "returncode": 0,
+      "seconds": 0.07079639998846687,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-synchronization315",
+      "returncode": 0,
+      "seconds": 0.021182900003623217,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "public-runtime125",
+      "returncode": 0,
+      "seconds": 0.038800099995569326,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "dual-issued-keys127",
+      "returncode": 0,
+      "seconds": 0.010111499999766238,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "dual-key-production127",
+      "returncode": 0,
+      "seconds": 0.011867900000652298,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-night128",
+      "returncode": 0,
+      "seconds": 0.00878010000451468,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-night-runtime128",
+      "returncode": 0,
+      "seconds": 0.012811099993996322,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "night-hook236",
+      "returncode": 0,
+      "seconds": 0.009097400004975498,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "startup-conflict129",
+      "returncode": 0,
+      "seconds": 0.032701800009817816,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "startup-error-catalog274",
+      "returncode": 0,
+      "seconds": 0.1618270000035409,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fusion-backend130",
+      "returncode": 0,
+      "seconds": 0.009962099997210316,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fusion-backend130-runtime",
+      "returncode": 0,
+      "seconds": 0.013058999989880249,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "public-startup124",
+      "returncode": 0,
+      "seconds": 0.03193409999948926,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "live-reach122",
+      "returncode": 0,
+      "seconds": 0.035606799996457994,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-producer-gate116",
+      "returncode": 0,
+      "seconds": 0.009999500005505979,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-producer-gate116-runtime",
+      "returncode": 0,
+      "seconds": 0.010323199996491894,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "recorded-spacer124",
+      "returncode": 0,
+      "seconds": 0.009340400007204153,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "visible-receiver133",
+      "returncode": 0,
+      "seconds": 0.009300999998231418,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "visible-receiver133-runtime",
+      "returncode": 0,
+      "seconds": 0.01142979999713134,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "pole-callback134",
+      "returncode": 0,
+      "seconds": 0.012959700005012564,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-reach136",
+      "returncode": 0,
+      "seconds": 0.00948969999444671,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-reach136-runtime",
+      "returncode": 0,
+      "seconds": 0.01228409999748692,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-prefilter142",
+      "returncode": 0,
+      "seconds": 0.009122600007685833,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "pole-batch144",
+      "returncode": 0,
+      "seconds": 0.00954739999724552,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "readscope147",
+      "returncode": 0,
+      "seconds": 0.027184299993677996,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "pole-permission147b",
+      "returncode": 0,
+      "seconds": 0.010273699997924268,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "head-capture146",
+      "returncode": 0,
+      "seconds": 0.013767199998255819,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "pole-draw145-runtime",
+      "returncode": 0,
+      "seconds": 0.01356849999865517,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "log-publish150",
+      "returncode": 0,
+      "seconds": 0.24195650000183377,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "present-time151",
+      "returncode": 0,
+      "seconds": 0.00914599999669008,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "frame-boundary154",
+      "returncode": 0,
+      "seconds": 0.010281900002155453,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-scoped157",
+      "returncode": 0,
+      "seconds": 0.009771700002602302,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "pole-prefilter160",
+      "returncode": 0,
+      "seconds": 0.1607724000059534,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "clock-config162",
+      "returncode": 0,
+      "seconds": 0.015766900003654882,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "world-counters162",
+      "returncode": 0,
+      "seconds": 0.015396299990243278,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "brightness164",
+      "returncode": 0,
+      "seconds": 0.011148900011903606,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-reference189",
+      "returncode": 0,
+      "seconds": 0.0101037999993423,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "caster-fast195",
+      "returncode": 0,
+      "seconds": 0.5824430000066059,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fresh-read-fast196",
+      "returncode": 0,
+      "seconds": 0.0094319999916479,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-region196",
+      "returncode": 0,
+      "seconds": 0.01646479999180883,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "cross-page202",
+      "returncode": 0,
+      "seconds": 0.010142600003746338,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-region202",
+      "returncode": 0,
+      "seconds": 0.021114700008183718,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "packet-permissions203",
+      "returncode": 0,
+      "seconds": 0.01187940000090748,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "read-domains205",
+      "returncode": 0,
+      "seconds": 0.01894610001181718,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "arcade-placement197-runtime",
+      "returncode": 0,
+      "seconds": 0.013216100007412024,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "consumer-transition198",
+      "returncode": 0,
+      "seconds": 0.008983099993201904,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "scenery-fade198B",
+      "returncode": 0,
+      "seconds": 0.011295599993900396,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "attribution199c-runtime",
+      "returncode": 0,
+      "seconds": 0.11109500000020489,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "attribution199c-decoder",
+      "returncode": 0,
+      "seconds": 0.08049110000138171,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "attribution199c-wiring",
+      "returncode": 0,
+      "seconds": 0.05018779999227263,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "attribution199c-mid",
+      "returncode": 0,
+      "seconds": 0.08466500000213273,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "map-contribution198C",
+      "returncode": 0,
+      "seconds": 0.010823899996466935,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "map-contribution198C-decoder",
+      "returncode": 0,
+      "seconds": 0.04871640000783373,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "indoor-priority211",
+      "returncode": 0,
+      "seconds": 0.009545699998852797,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "indoor-bubble212",
+      "returncode": 0,
+      "seconds": 0.009441700007300824,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "indoor-bubble212-runtime",
+      "returncode": 0,
+      "seconds": 0.009476099992753007,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fusion-hooks213",
+      "returncode": 0,
+      "seconds": 0.45040859999426175,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "headlight-failure213",
+      "returncode": 0,
+      "seconds": 0.16760420000355225,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fusion-discovery218",
+      "returncode": 0,
+      "seconds": 0.30853389999538194,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "optional-failure221",
+      "returncode": 0,
+      "seconds": 0.15173280000453815,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "vehicle-box216",
+      "returncode": 0,
+      "seconds": 0.009784299996681511,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "volumetric-discovery220",
+      "returncode": 0,
+      "seconds": 0.30954849999397993,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fallback-rank224",
+      "returncode": 0,
+      "seconds": 0.5153258000063943,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "caster-gate224",
+      "returncode": 0,
+      "seconds": 0.013416399990092032,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fallback-negative224",
+      "returncode": 0,
+      "seconds": 0.011841900006402284,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "owned-image224",
+      "returncode": 0,
+      "seconds": 0.01238260000536684,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "pixel-constants225",
+      "returncode": 0,
+      "seconds": 0.012546500001917593,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "receiver-caster226",
+      "returncode": 0,
+      "seconds": 0.08191049999732058,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "receiver-caster226-runtime",
+      "returncode": 0,
+      "seconds": 0.009921099990606308,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "late-draw228",
+      "returncode": 0,
+      "seconds": 0.00980379999964498,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-bounds229",
+      "returncode": 0,
+      "seconds": 0.013946800012490712,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "paired-shader230",
+      "returncode": 0,
+      "seconds": 0.012010899998131208,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "region-reuse231",
+      "returncode": 0,
+      "seconds": 0.05208459999994375,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-hook233",
+      "returncode": 0,
+      "seconds": 0.4302437000005739,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "shutdown-resource235",
+      "returncode": 0,
+      "seconds": 0.10080300000845455,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "receiver-hull241",
+      "returncode": 0,
+      "seconds": 0.14981279999483377,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fusion-submit275",
+      "returncode": 0,
+      "seconds": 0.43521170000894926,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "corona-fixture309",
+      "returncode": 0,
+      "seconds": 0.011820400002761744,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-fixture299",
+      "returncode": 0,
+      "seconds": 0.012898600005428307,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "menu-startup300",
+      "returncode": 0,
+      "seconds": 0.009271900009480305,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-retention303",
+      "returncode": 0,
+      "seconds": 0.010151000009500422,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "legacy-fixture304",
+      "returncode": 0,
+      "seconds": 0.013834699988365173,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-car-rejection305",
+      "returncode": 0,
+      "seconds": 0.010402100000646897,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "map-projection317",
+      "returncode": 0,
+      "seconds": 0.011104899997008033,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "vehicle-handoff317-runtime",
+      "returncode": 0,
+      "seconds": 0.047497799998382106,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "modern-map398",
+      "returncode": 0,
+      "seconds": 0.16186010000819806,
+      "run": "20261211T012838295990Z"
+    },
+    {
+      "name": "owner-init324",
+      "returncode": 0,
+      "seconds": 0.015759100002469495,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "map-hook317",
+      "returncode": 0,
+      "seconds": 0.009260400009225123,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "map-prepare319",
+      "returncode": 0,
+      "seconds": 0.03800010000122711,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "committed-selection320",
+      "returncode": 0,
+      "seconds": 0.012419100006809458,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fixture-pass326",
+      "returncode": 0,
+      "seconds": 0.013146199999027885,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "interior-producer347",
+      "returncode": 0,
+      "seconds": 0.02553519999491982,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "interior-producer350-abi",
+      "returncode": 0,
+      "seconds": 0.08549080000375398,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-pass368",
+      "returncode": 0,
+      "seconds": 0.01146840000001248,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-cached368",
+      "returncode": 0,
+      "seconds": 0.014606099997763522,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-cached-binding368",
+      "returncode": 0,
+      "seconds": 0.009518099992419593,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-cache-body368",
+      "returncode": 0,
+      "seconds": 0.08261939999647439,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-consumer368",
+      "returncode": 0,
+      "seconds": 0.012171900001703762,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-cached-runtime368",
+      "returncode": 0,
+      "seconds": 0.014881800001603551,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-store-binding369",
+      "returncode": 0,
+      "seconds": 0.08610339999722783,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "native-interior370",
+      "returncode": 0,
+      "seconds": 0.012115300007280894,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "empty-work371",
+      "returncode": 0,
+      "seconds": 0.02269279999018181,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "proxy-finite372",
+      "returncode": 0,
+      "seconds": 2.1345943000051193,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "marker-lifetime372",
+      "returncode": 0,
+      "seconds": 0.11757219998980872,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "fixture-caster373",
+      "returncode": 0,
+      "seconds": 0.013540200001443736,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "final-caster374",
+      "returncode": 0,
+      "seconds": 0.01690960000269115,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "building-caster375",
+      "returncode": 0,
+      "seconds": 0.011607699998421595,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "model-retirement389",
+      "returncode": 0,
+      "seconds": 0.009606499996152706,
+      "run": "20261211T010619006333Z"
+    },
+    {
+      "name": "modern-native-manager399",
+      "returncode": 0,
+      "seconds": 0.12513359999866225,
+      "run": "20261211T012838295990Z"
+    }
+  ],
+  "runtime": "Read-only installed manager hook ownership validated in FF-only control. New control startup exited0xc0000005 during loading; observer timed out without hooks and no new helper first-tick log was observed. Cause unresolved; own observer now disabled for controlled isolation."
+}
