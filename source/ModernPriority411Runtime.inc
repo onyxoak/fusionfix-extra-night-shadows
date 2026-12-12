@@ -42,7 +42,10 @@ float __cdecl Priority(const rage::CLightSource* light,float distance) {
  const auto result=hook.ccall<float>(light,adjusted);
  if(!active)return result;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
- ModernCache413::After();return ModernCache413::Retain(light,result);
+ // One native rank serves both live and cached allocation. Reapplying cache
+ // retention here can keep a fully faded live slot ahead of its waiting
+ // replacement. Preserve the upstream result, including completed releases.
+ ModernCache413::After();return result;
 }
 void PrepareHooks(const pe::Image& image){
  Require(!hook&&ModernOwners396::prepared,"modern_priority411_preparation_order");

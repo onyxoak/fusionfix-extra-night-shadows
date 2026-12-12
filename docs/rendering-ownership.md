@@ -36,3 +36,9 @@ the previous public version. Record submission identity, native eligibility,
 slot/cache ownership, projection/fade, caster classes and actual temporal images.
 A path may be retired only after that comparison shows equivalent or better
 coverage, stability and artistic appearance. Keep the rollback and attribution.
+
+
+417 follow-up: the413-416 private priority-retention override also affected live
+selection and could stall fully faded slots. It has been removed; native priority
+returns are unchanged. Static-cache fade continuity remains separate. See
+[the handover report](modern-handover417.md). General fading is not fixed.

@@ -53,3 +53,10 @@ the recorded flash cycle. Other emergency scenes and repeated environmental
 fading remain under visual qualification. See
 [the test report](docs/modern-source412.md). This is not a release candidate.
 
+
+
+Development417: stop a private cache-retention hint from keeping fully faded live
+shadow slots ahead of waiting lights. The bounded night replay shows shorter
+handover stalls; nearby signal shadows and native DLAA remain active. General
+fade cycling, dense coverage and full release qualification are still open.
+See docs/modern-handover417.md for evidence and limits.

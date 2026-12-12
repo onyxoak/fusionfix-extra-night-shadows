@@ -43,12 +43,6 @@ struct Policy {
   if(index<0||index>=16||!key)return nullptr;
   const auto& p=protectedEntries[index];return p.key==key&&p.index==index?&p:nullptr;
  }
- float Retain(uint32_t key,int index,float noted,float native) const noexcept {
-  if(!Find(key,index)||!std::isfinite(noted)||noted<0||!std::isfinite(native)||native<0)return native;
-  // The native helper has already noted the unprotected visual priority once.
-  // This is its existing cache-retention multiplier, independently of whether
-  // its combined release state was completed by a live-slot handover.
-  return std::min(native,noted*.1f);
- }
+
 };
 }

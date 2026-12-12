@@ -47,11 +47,11 @@ int main(){
  fixtureBank[0].mCastShadows=int32_t(key);fixtureBank[0].mShadowCacheIndex=2;fixtureBank[0].mFlags=6;fixtureBank[0].mColor={1,2,3,4};fixtureBank[0].mIntensity=7;
  const auto original=fixtureBank;
  std::fill(fades,fades+16,.8f);Before();assert(pending&&policy.Find(key,2));table.frame=fixtureFrame;After();
- assert(fades[2]<.8f&&fades[3]==.8f);assert(Retain(&fixtureBank[0],6.24f)<.625f);
+ assert(fades[2]<.8f&&fades[3]==.8f);
  assert(std::memcmp(fixtureBank.data(),original.data(),sizeof(fixtureBank))==0);
  Before();assert(!pending);fades[2]=.75f;After();assert(fades[2]==.75f);
  // Invalidation between the snapshot and publication must prevent every write.
- ++fixtureFrame;Before();table.frame=fixtureFrame;assert(pending);ModernAtlas397::metadataAdmitted=false;After();assert(fades[2]==.75f);assert(Retain(&fixtureBank[0],6.24f)==6.24f);ModernAtlas397::metadataAdmitted=true;
+ ++fixtureFrame;Before();table.frame=fixtureFrame;assert(pending);ModernAtlas397::metadataAdmitted=false;After();assert(fades[2]==.75f);ModernAtlas397::metadataAdmitted=true;
  // Genuine native camera cuts and recovery remain authoritative. Re-entry
  // adopts an already visible map rather than introducing a new blackout.
  *reinterpret_cast<bool*>(ff+bindings.haveCut)=true;*reinterpret_cast<uint32_t*>(ff+bindings.cutFrame)=++fixtureFrame;
@@ -59,13 +59,13 @@ int main(){
  ++fixtureFrame;Before();assert(!policy.Find(key,2));table.frame=fixtureFrame;
  ++fixtureFrame;fades[2]=0;Before();table.frame=fixtureFrame;After();assert(policy.Find(key,2)&&fades[2]==0);
  // A real cache contender or stale cache-owner tag gets native behavior.
- ++fixtureFrame;table.waiting=5;Before();table.frame=fixtureFrame;assert(!policy.Find(key,2));assert(Retain(&fixtureBank[0],6.24f)==6.24f);
+ ++fixtureFrame;table.waiting=5;Before();table.frame=fixtureFrame;assert(!policy.Find(key,2));
  ++fixtureFrame;table.waiting=12;owners[2]=key+64;Before();table.frame=fixtureFrame;assert(!policy.Find(key,2));owners[2]=key;
  ++fixtureFrame;ModernOwners396::fresh=false;Before();table.frame=fixtureFrame;assert(!policy.Find(key,2));ModernOwners396::fresh=true;
  ++fixtureFrame;Before();table.frame=fixtureFrame;assert(pending);assert(policy.Find(key,2)&&policy.Find(key,2)->fade==0);
  // A foreign caller cannot cancel or publish the owner thread's pending state.
  const auto ownerThread=ModernOwners396::ownerThread;ModernOwners396::ownerThread=0;
  fades[2]=.7f;Before();After();assert(pending&&fades[2]==.7f);ModernOwners396::ownerThread=ownerThread;
- ModelLightShadow20::registry.Free(id.pool,id.owner);After();assert(fades[2]==.7f);assert(Retain(&fixtureBank[0],6.24f)==6.24f);
+ ModelLightShadow20::registry.Free(id.pool,id.owner);After();assert(fades[2]==.7f);
 }
 

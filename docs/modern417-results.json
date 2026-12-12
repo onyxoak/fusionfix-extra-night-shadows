@@ -1,0 +1,58 @@
+{
+  "candidate": 417,
+  "asi_sha256": "cb0e6588f858da15fb2020d97b590f3892e4e168ad311b475701986f798cf12d",
+  "release_qualified": false,
+  "pin": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "before_after": [
+    {
+      "candidate": 416,
+      "samples": 164,
+      "live_slot_samples": 1148,
+      "fully_faded_slot_samples": 133,
+      "longest_fully_faded_consecutive_samples": 78,
+      "fully_faded_model_slot_samples": 132,
+      "longest_fully_faded_model_consecutive_samples": 78,
+      "not_every_game_frame": true
+    },
+    {
+      "candidate": 417,
+      "samples": 165,
+      "live_slot_samples": 1155,
+      "fully_faded_slot_samples": 7,
+      "longest_fully_faded_consecutive_samples": 1,
+      "fully_faded_model_slot_samples": 4,
+      "longest_fully_faded_model_consecutive_samples": 1,
+      "not_every_game_frame": true
+    }
+  ],
+  "matching_actual_view_and_player": true,
+  "scene": "Star Junction close signal,23:00 clear,1440p uncapped,High,nativeDLAA",
+  "signal": {
+    "input": 165,
+    "live": 165,
+    "cached": 165,
+    "samples": 165,
+    "live_fade_min": 0,
+    "live_fade_max": 0
+  },
+  "native_dlaa": {
+    "successful_evaluations": 30,
+    "evaluations": 30,
+    "width": 2560,
+    "height": 1440
+  },
+  "offline": {
+    "current": 233,
+    "retained_fresh_directory": 3,
+    "retained_unchanged_gpu": 1
+  },
+  "general_fade_fixed": false,
+  "performance_remeasured": false,
+  "limitations": [
+    "Sampling is not every game frame",
+    "Traffic and animated billboards are not deterministic",
+    "Static cache fade/eviction cycling remains",
+    "No additional live capacity",
+    "Other required scenes and legacy compatibility unqualified"
+  ]
+}

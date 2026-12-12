@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development416: bounded static-cache continuity improvement; general live fading and full release qualification unresolved",
+  "status": "Development417: preserve native live/cache handover priority; general fading unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2813,
-      "sha256": "2d5509fa79bfed9ae55f7885a323eecfe09c305d519954a0881657f5f580dc6c"
+      "bytes": 2796,
+      "sha256": "04d8e406aa7e6f1e9206cbb23ce0d376b95c22a7b5749065cd844a0cd762a619"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 3524,
-      "sha256": "c06983a55e07aadda5eb3f7ec372a902ea16e55ef590871ced558b9523195f39"
+      "bytes": 3895,
+      "sha256": "e993f8d9e20214a3a22d367a1638dee79827b47e49bae434f58f9c6f12a5c6a4"
     },
     {
       "path": "CHANGELOG.md",
@@ -154,14 +154,24 @@
       "sha256": "a21212f3edc58f9335a2db15a789e2028786bb11b982c7a439baba9a22ea9850"
     },
     {
+      "path": "docs/media/traffic417-exact.jpg",
+      "bytes": 481306,
+      "sha256": "0f3950fdb19d6add7ffb5e2c94dc5d84b71b6ffa31710cd73601b76d8594dbf3"
+    },
+    {
       "path": "docs/modern-cache416.md",
-      "bytes": 6802,
-      "sha256": "abccb86d8b7206a6ececea9d4dff0a48ec6b3b2989ccce59fa2e8df966d4432d"
+      "bytes": 7011,
+      "sha256": "b438afb6b3cbb19c9aa5b5e17b6b3799ef821d29b38557a6b596e80d8ca4922f"
     },
     {
       "path": "docs/modern-combined403.md",
       "bytes": 2774,
       "sha256": "b32848d90dfd8d567a9cf4ab1b2069188f17dc21d78e2a42cd93b4f59ccb1f46"
+    },
+    {
+      "path": "docs/modern-handover417.md",
+      "bytes": 2989,
+      "sha256": "ebd6c9ef33f3b33070adda5437e622d6f3f1cf51c407f5b0f443cf938565b7dd"
     },
     {
       "path": "docs/modern-map398.md",
@@ -204,6 +214,11 @@
       "sha256": "465b55d0241cb8ba2dd22516268aaff25998335c10086515d6ca6fb628dc32f3"
     },
     {
+      "path": "docs/modern417-results.json",
+      "bytes": 1688,
+      "sha256": "ffd11fec9c1aeae7900063eadb853b5c7400629a5ab4b87794f63ef04eb5bc8c"
+    },
+    {
       "path": "docs/native-atlas397.md",
       "bytes": 3084,
       "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
@@ -240,8 +255,8 @@
     },
     {
       "path": "docs/rendering-ownership.md",
-      "bytes": 3735,
-      "sha256": "e7b4c84ff44b77c42db52471dfbcbc61691d4dd68cfa766b57956f98a4b675b4"
+      "bytes": 4049,
+      "sha256": "bd9a2c77fc878cf889ee4be66986ccbed81372deab7c13f5b923908b57bda60a"
     },
     {
       "path": "docs/submission394.md",
@@ -3170,8 +3185,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 70069,
-      "sha256": "b689a07cf34e376dda228819dce7220d998dbcde7dd36dbf25ba9eccaba6ec76"
+      "bytes": 71103,
+      "sha256": "85de37173e569a7de301e658654dacd78d4978915b810939f1451ec32317f0b8"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3730,13 +3745,13 @@
     },
     {
       "path": "source/ModernCacheContinuity413.hpp",
-      "bytes": 2836,
-      "sha256": "5bf0d23228cadd7bd1a4a3eebb8d22903ca2b8eb2525e596b987e42dc7571076"
+      "bytes": 2385,
+      "sha256": "25f3a18dd0035713ecfe3e6ec5a90c5fc692c92983c1eb967c9393343c2a1547"
     },
     {
       "path": "source/ModernCacheContinuity413Runtime.inc",
-      "bytes": 6459,
-      "sha256": "50aac5034b81a37f312efc48aed69f24645ed54162a966ea18ca96a1f2d116ff"
+      "bytes": 5241,
+      "sha256": "981192ae569449da1e8f3b41c423eb8239afe46032f7f086ffd80720ae9e9ba5"
     },
     {
       "path": "source/ModernManager401Runtime.inc",
@@ -3755,8 +3770,8 @@
     },
     {
       "path": "source/ModernPriority411Runtime.inc",
-      "bytes": 3737,
-      "sha256": "b56605533619bb1aa55eb87ef920b2b75f545aff09158f71fb5372c767dac9d1"
+      "bytes": 3934,
+      "sha256": "19b23a81c48c0b9792428c505bcaf0c1d5cd1ff3ae8ee1b4cb3b5eac4eb4395f"
     },
     {
       "path": "source/ModernPriorityWeight411.hpp",
@@ -5775,13 +5790,13 @@
     },
     {
       "path": "source/tests/modern-cache-continuity413-runtime-tests.cpp",
-      "bytes": 5008,
-      "sha256": "a9578abe7a8eb2f3cb8c08d836337acb536662721e3795ef30f991b154189648"
+      "bytes": 4828,
+      "sha256": "32882cefdd828a6c7f195b5924729293fad38bfccc5b880dedba06098b4da78f"
     },
     {
       "path": "source/tests/modern-cache-continuity413-tests.cpp",
-      "bytes": 2959,
-      "sha256": "595e53d19072a9ac7be5d0baac6941cfc004bf8e147136d444444df65eb9bf75"
+      "bytes": 2654,
+      "sha256": "f8bfd387f3ba31ebb5178f4ad1336b26575305dfccde0ab457ee4ce8f7a359b8"
     },
     {
       "path": "source/tests/modern-manager401-tests.cpp",
@@ -5797,6 +5812,11 @@
       "path": "source/tests/modern-model-bridge404-tests.cpp",
       "bytes": 4733,
       "sha256": "3e115c074895cae758a4522db042e339f9035457ba4c6e03b5da023525b9b914"
+    },
+    {
+      "path": "source/tests/modern-priority-dispatch417-tests.cpp",
+      "bytes": 2321,
+      "sha256": "6e7b5dc604a59f4fcfb2af3ad16954dff19c2b6f3ddcd992c6b64c23aed2e478"
     },
     {
       "path": "source/tests/modern-priority-weight411-tests.cpp",

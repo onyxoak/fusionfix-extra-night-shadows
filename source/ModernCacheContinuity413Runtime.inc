@@ -8,7 +8,7 @@ uint32_t seenFrame{};bool prepared{},pending{},warm=true;
 uint64_t resourceEpoch{};
 std::chrono::steady_clock::time_point last{};
 model_light20::Registry<>::Lifetime389 lifetime{};
-std::atomic<uint32_t> admitted{},retained{},refused{};
+std::atomic<uint32_t> admitted{},refused{};
 // Exact upstream ShadowPriorities layout, admitted through all four native
 // references and the complete validated helper. Never copied from an owner.
 struct Priorities {
@@ -42,7 +42,7 @@ void Before() noexcept {
  // 415: track the actual native resource separately from source admission.
  // Native bank rotation or a transient failed owner read must not restart a
  // retained map's arrival envelope. New/retired owners still require every
- // fresh validator below before either a fade write or priority retention.
+ // fresh validator below before either a fade write before publication.
  uint32_t residentCache{};
  if(Liberty20::Copy(ff+ModernAtlas397::bindings.cache,&residentCache,4)&&residentCache==ModernAtlas397::snapshot.cacheAddress){
   for(uint32_t index=0;index<16;++index){uint32_t key{};
@@ -77,18 +77,6 @@ void After() noexcept {
   // live overlay keeps the complete upstream fade, selection and caster path.
   fades[p.index]=p.fade;
  }
-}
-float Retain(const rage::CLightSource* light,float native) noexcept {
- if(!prepared||!ModernAtlas397::metadataAdmitted||resourceEpoch!=ModernAtlas397::resourceEpoch||!light||!CShadows::pFrameCounter||policy.frame!=*CShadows::pFrameCounter||GetCurrentThreadId()!=ModernOwners396::ownerThread)return native;
- const auto* bank=PlayerShadowAllocation::CurrentLights();const auto count=PlayerShadowAllocation::CurrentCount();
- const auto atLight=reinterpret_cast<uintptr_t>(light),base=reinterpret_cast<uintptr_t>(bank);
- if(!bank||count>640||atLight<base||uint64_t(atLight-base)>=uint64_t(count)*sizeof(*light)||(atLight-base)%sizeof(*light))return native;
- const auto index=light->mShadowCacheIndex;const auto key=uint32_t(light->mCastShadows);
- if(!policy.Find(key,index)||!ModelLightShadow20::registry.Current389(lifetime)||!CacheKey(index,key))return native;
- const auto* entry=ModelLightShadow20::registry.Lookup(key);if(!entry||!entry->active)return native;
- const auto& table=Table();const auto at=Find(table,key);
- if(at<0||table.frame!=policy.frame||table.cache[at]!=index)return native;
- const auto value=policy.Retain(key,index,table.values[at],native);if(value!=native)++retained;return value;
 }
 void PrepareBindings(const pe::Image& image,const fusion_priority411::Bindings& priority){
  Require(!prepared,"modern_cache413_preparation_order");

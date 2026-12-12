@@ -103,3 +103,9 @@ Separate21:00 performance endpoints; the native timecycle is warm and bright.
 These are not the dark-night visual comparison:
 
 ![Performance endpoints](media/performance415-21.jpg)
+
+
+417 follow-up: the413-416 private priority-retention override also affected live
+selection and could stall fully faded slots. It has been removed; native priority
+returns are unchanged. Static-cache fade continuity remains separate. See
+[the handover report](modern-handover417.md). General fading is not fixed.
