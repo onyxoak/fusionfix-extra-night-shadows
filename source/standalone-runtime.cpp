@@ -65,7 +65,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate405";
+constexpr char CandidateBuild32[]="candidate420";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -612,6 +612,7 @@ uintptr_t LightCasterOwner(uintptr_t key) noexcept {
 #include "ModernOwners396Runtime.inc"
 #include "ModernAtlas397Runtime.inc"
 #include "ModernCacheContinuity413Runtime.inc"
+#include "ModernLiveFade419Runtime.inc"
 #include "ModernPriority411Runtime.inc"
 #include "ModernManager401Runtime.inc"
 void ModernBackend402::Poll() noexcept {
@@ -783,7 +784,7 @@ void PreCacheSelection(SafetyHookContext& regs) noexcept {
  PlayerShadowAllocation::StabilizeMapOrdinals(regs);
 }
 void DisableAll() noexcept {
- ModernManager401::Close();ModernPriority411::Close();ModernOwners396::Close();ModernBackend402::ReleaseSubmission403();traffic_signal::ModernStaticCache410=false;
+ ModernLiveFade419::Close();ModernManager401::Close();ModernPriority411::Close();ModernOwners396::Close();ModernBackend402::ReleaseSubmission403();traffic_signal::ModernStaticCache410=false;
  HeadlightAtlas388::DisableHooks();
  NativeCachedIndoor368::Disable();
  InteriorProducer347::Disable();
@@ -922,7 +923,7 @@ void Install() {
  Prepare(shsub_925DB0,game+0x525db0,Lookup);Prepare(caster,game+0x6e3736,Caster);
  }else{
   Require(ModernBackend402::image!=nullptr,"modern403_image_missing");
-  ModernOwners396::PrepareHooks(*ModernBackend402::image);ModernPriority411::PrepareHooks(*ModernBackend402::image);ModernAtlas397::PrepareBindings(*ModernBackend402::image);ModernManager401::PrepareHooks(*ModernBackend402::image);ModernBackend402::managerContract403=true;
+  ModernOwners396::PrepareHooks(*ModernBackend402::image);ModernPriority411::PrepareHooks(*ModernBackend402::image);ModernLiveFade419::PrepareHooks(*ModernBackend402::image);ModernAtlas397::PrepareBindings(*ModernBackend402::image);ModernManager401::PrepareHooks(*ModernBackend402::image);ModernBackend402::managerContract403=true;
   Prepare(playerSubmit,ff+ModernBackend402::submission.player,ModernSubmission394::Player);Prepare(npcSubmit,ff+ModernBackend402::submission.npc,ModernSubmission394::NPC);
   ModernSubmission394::nativeOriginal403=reinterpret_cast<CShadows::SubmitHeadlight>(game+fusionfix::shadows::ce::SubmitRva);
   CShadows::hbStoreStaticShadow.fun=ModernSubmission394::nativeOriginal403;
@@ -963,7 +964,7 @@ void Install() {
  unsigned requiredHooks=0;
  std::vector<PreparedHookRange> preparedRanges;
  for(const auto* hook:inlinePlan)if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
- if(modernBackend402)for(const auto* hook:{&ModernOwners396::ownerHook,&ModernOwners396::setupHook,&ModernOwners396::excludedHook,&ModernManager401::updateHook,&ModernPriority411::hook})if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
+ if(modernBackend402)for(const auto* hook:{&ModernOwners396::ownerHook,&ModernOwners396::setupHook,&ModernOwners396::excludedHook,&ModernManager401::updateHook,&ModernPriority411::hook,&ModernLiveFade419::hook})if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
  for(const auto* hook:midPlan)if(*hook)preparedRanges.push_back({hook->target_address(),hook->original_bytes().size()});
  if(ownerProbe)preparedRanges.push_back({ownerProbe.target_address(),ownerProbe.original_bytes().size()});
  if(NativeProjection66::constructorHook)preparedRanges.push_back({NativeProjection66::constructorHook.target_address(),NativeProjection66::constructorHook.original_bytes().size()});
@@ -992,7 +993,9 @@ void Install() {
  else {
   Require(ModernOwners396::Enable(ModernAtlas397::MetadataReady(VehicleBoxes216::atlasResourceEpoch317.load(std::memory_order_acquire))),"modern403_owner_enable_refused");
   Require(ModernManager401::Enable(ProxyShadows278::prepared&&VehicleBoxes216::mapPrepared317),"modern403_manager_enable_refused");requiredHooks+=4;
-  Require(ModernPriority411::Enable(),"modern_priority411_enable_refused");++requiredHooks;traffic_signal::ModernStaticCache410=true;
+  Require(ModernPriority411::Enable(),"modern_priority411_enable_refused");++requiredHooks;
+  if(ProxyShadows278::completeReceiver418){Require(ModernLiveFade419::Enable(true),"modern_live419_enable_refused");++requiredHooks;}
+  traffic_signal::ModernStaticCache410=true;
   Require(ModernBackend402::BindSubmission403(uint32_t(reinterpret_cast<uintptr_t>(&ModernSubmission394::Store))),"modern403_submission_binding_refused");
  }
  requiredHooks+=GpuProfiling39::EnableHooks();

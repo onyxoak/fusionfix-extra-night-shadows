@@ -3,7 +3,7 @@
 namespace ProxyShadows278 {
 // Optional post-draw client; set only during startup, before preparation.
 bool postDrawOnly388=false;
-bool requested=false,prepared=false;
+bool requested=false,prepared=false,completeReceiver418=false;
 std::atomic<bool> active{false};
 SafetyHookMid postDraw;
 bool postEnabled=false,postPrepared372=false;
@@ -207,6 +207,7 @@ void PrepareHooks() noexcept {
 
   const auto shader=pe::ModulePath(GetModuleHandleW(nullptr)).parent_path()/L"update/common/shaders/win32_30/deferred_lighting.fxc";
   const auto shaderHash402=pe::Hash(pe::Read(shader));
+  completeReceiver418=shaderHash402=="0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da";
   Require(box_shader216::SupportsProxy(shaderHash402),"proxy278_exact_paired_shader_missing");
   if(box_shader216::Modern402(shaderHash402)){
    auto* device=VehicleBoxes216::Device();D3DCAPS9 caps{};

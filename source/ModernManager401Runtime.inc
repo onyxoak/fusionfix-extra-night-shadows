@@ -26,7 +26,7 @@ void __cdecl Update(){
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  std::array<uint32_t,7> keys{};
  for(int slot=1;slot<8;++slot)(void)ModernOwners396::ReadSlot(slot,&keys[size_t(slot-1)]);
- VehicleBoxes216::SelectedModern401(keys);++updates;
+ VehicleBoxes216::SelectedModern401(keys);ModernLiveFade419::Publish420();++updates;
 }
 void PrepareHooks(const pe::Image& image){
  Require(!prepared&&!updateHook&&ModernAtlas397::prepared&&ModernOwners396::prepared,"modern_manager401_preparation_order");

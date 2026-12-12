@@ -66,6 +66,10 @@ public:
   const auto index=KeyIndex(key);if(index==Capacity)return false;
   return (std::atomic_ref<uint32_t>(issued[index/32]).load(std::memory_order_acquire)&(1u<<(index%32)))!=0;
  }
+ bool ActivePublished420(uint32_t key) const noexcept {
+  const auto index=KeyIndex(key);
+  return index<Capacity&&Contains(key)&&bool(entries[index].active);
+ }
  Entry* Lookup(uint32_t key) noexcept {
   const auto index=KeyIndex(key);return index<used?&entries[index]:nullptr;
  }

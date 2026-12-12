@@ -1,5 +1,10 @@
 # Rendering ownership and preservation requirements
 
+420 supplements only a validated private retained-cache draw's fade, using an
+explicit synchronized scene-to-render certificate. Native priority results,
+internal release progress, selection and resource management remain upstream.
+This is a bounded experiment; foreground/NPC flicker remains unresolved.
+
 For the modern FusionFix integration, each operation has one effective owner.
 Delegating map management does not delegate away light eligibility or geometry
 coverage. No existing caster, light family or required fallback may be removed

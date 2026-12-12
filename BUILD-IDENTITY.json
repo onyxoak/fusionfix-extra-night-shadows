@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 418,
-  "status": "Development418: restore both supplemental fallback families across all11 established modern light programs and initialize their receiver-position input. Bounded runtime/DLAA checks passed; repeated fading, performance cost and full qualification remain open.",
-  "asi_sha256": "9898c03430ba037db500fb7bf46975185de94bca295675d11c0e88e897270d10",
-  "pdb_sha256": "413ba9d68365b2e1fc32249ee103f65795c1a1a281e6127387853775df3d9550",
+  "candidate": 420,
+  "status": "Development420: synchronized retained-cache draw envelope executes; foreground/NPC flicker and general fade qualification remain unresolved.",
+  "asi_sha256": "f041cd17fe29031377b41bbe062e93056ad0b27fd3b6c0b51fa374d1979e3196",
+  "pdb_sha256": "4d4e21ad281c739636350aecf8779a14e1d9d655c6870c2432581ef9a35ffa8e",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "233 current CTests plus rerun legacy shader numerical check passed;3 unrelated fresh-directory results retained. Additional11-program CPU differential and owned-device checks passed.",
-  "binary_build_log_label": "418",
+  "regressions": "234 current offline checks passed after affected build; two repeated-run fresh-directory fixtures rerun separately. Unchanged418 shader numerical/device results retained. No general visual/fade/performance acceptance.",
+  "binary_build_log_label": "candidate420",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 418,
+  "maintenance_checkpoint": 420,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -30,5 +30,6 @@
   "runtime416_followup": "docs/modern-cache416.md",
   "runtime417_followup": "docs/modern-handover417.md",
   "runtime418_followup": "docs/modern-fallback418.md",
-  "receiver418_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da"
+  "receiver418_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da",
+  "runtime420_followup": "docs/modern-fade420.md"
 }

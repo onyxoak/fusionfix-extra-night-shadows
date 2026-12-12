@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development418: restore complete modern supplemental light-program coverage; general fading and performance qualification unresolved",
+  "status": "Development420: synchronized retained-cache draw envelope; foreground NPC flicker and general fading remain unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 3000,
-      "sha256": "dd5f32accc03bf97fc3fa15f5eebcf2cb31fba930191b5a9d3b322a6a1385e66"
+      "bytes": 2977,
+      "sha256": "c070a984a519e8d984e79541f31e6f0359712c7b709595da4d9a84ead5a9af95"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 4454,
-      "sha256": "cb30021e5e4d7ae89968f8bc7c237b4a0577944da0c1ff6b88695f5a2b240cd2"
+      "bytes": 4921,
+      "sha256": "20b4135bbfce06de702eaf6195ecddfb71574d0f305ba28d0aad7d0d89a42ebe"
     },
     {
       "path": "CHANGELOG.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 13320,
-      "sha256": "69bcb662a6fd4d70b89cbcc2e0ca0f3c2074dc540a332f7773ca324d76c86cd6"
+      "bytes": 13333,
+      "sha256": "dfd82039f759bca642fc44d699aa62ce7c0d339ef52be77fa6f0a41fd3df3cb9"
     },
     {
       "path": "docs/control-startup399.md",
@@ -142,6 +142,11 @@
       "path": "docs/media/cache415-stationary.jpg",
       "bytes": 427556,
       "sha256": "cdfa2ee83882122df8829508a8161e41777a99b83fc9b1ade7f69b41ff9e8066"
+    },
+    {
+      "path": "docs/media/fade420-sequence.jpg",
+      "bytes": 623170,
+      "sha256": "7e5c4116fd8c5318a4ba86bac11380f790fde281e034458e62a421b40caff955"
     },
     {
       "path": "docs/media/performance415-21.jpg",
@@ -177,6 +182,11 @@
       "path": "docs/modern-combined403.md",
       "bytes": 2774,
       "sha256": "b32848d90dfd8d567a9cf4ab1b2069188f17dc21d78e2a42cd93b4f59ccb1f46"
+    },
+    {
+      "path": "docs/modern-fade420.md",
+      "bytes": 4081,
+      "sha256": "610f0addc417c79bb9dacb65b968a87133295af77ef9a8c135823d47c8850ce2"
     },
     {
       "path": "docs/modern-fallback418.md",
@@ -239,6 +249,11 @@
       "sha256": "72f46b9dd1c7db99812cf151d8d064de72fa78f6ac1891abb5846c3de26f7588"
     },
     {
+      "path": "docs/modern420-results.json",
+      "bytes": 2454,
+      "sha256": "dd8823486a9561ba4207c7fb4e263510432623c98e152668c36641c5050de861"
+    },
+    {
       "path": "docs/native-atlas397.md",
       "bytes": 3084,
       "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
@@ -275,8 +290,8 @@
     },
     {
       "path": "docs/rendering-ownership.md",
-      "bytes": 4428,
-      "sha256": "73741d97224680b55528c4b53d758e24a76ad8d8e590b00f66b514b34910e5e4"
+      "bytes": 4734,
+      "sha256": "0f241b43ac1f4dc8e8e4cf7b9d40f8e12afb772e6f166b0eeb9ecf516de1fe73"
     },
     {
       "path": "docs/submission394.md",
@@ -3205,8 +3220,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 71103,
-      "sha256": "85de37173e569a7de301e658654dacd78d4978915b810939f1451ec32317f0b8"
+      "bytes": 72084,
+      "sha256": "356bc7dd3eb2fee541caa360b813f67bf392ae5d7f0de4a7cb694a9a865e017f"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3437,6 +3452,11 @@
       "path": "source/FusionHooks213.hpp",
       "bytes": 5758,
       "sha256": "dd73aaf4d72544f54f93caacd49cf30481ef18ee8840f6f5294bdcd76e592d44"
+    },
+    {
+      "path": "source/FusionLiveFade419.hpp",
+      "bytes": 867,
+      "sha256": "fb28fa3b10753d93ba9d4d3384b16b019f0cb5f278182e830a53db6359020b75"
     },
     {
       "path": "source/FusionManagerPatterns399.hpp",
@@ -3675,8 +3695,8 @@
     },
     {
       "path": "source/ModelLightRegistry20.hpp",
-      "bytes": 6628,
-      "sha256": "20e8decd0e57c7a85cfed3dfe116b2515051d5ec52ac09fd7195272db6ac8b81"
+      "bytes": 6790,
+      "sha256": "ca4d61bc42be2f29ce434a1ff3357469347b8612b32d427470a5f8bc637143ab"
     },
     {
       "path": "source/ModelLightShadowRuntime20.inc",
@@ -3774,9 +3794,19 @@
       "sha256": "981192ae569449da1e8f3b41c423eb8239afe46032f7f086ffd80720ae9e9ba5"
     },
     {
+      "path": "source/ModernFadeMailbox420.hpp",
+      "bytes": 720,
+      "sha256": "f6b99ebbde48b956cb1beda8798e1f69163aff362bf6c8d3e242820c7cb85d82"
+    },
+    {
+      "path": "source/ModernLiveFade419Runtime.inc",
+      "bytes": 7399,
+      "sha256": "f4a2ffa2e7abf1266c8498521f1ea23e6716c51915fdb49e25436447ef35e523"
+    },
+    {
       "path": "source/ModernManager401Runtime.inc",
-      "bytes": 2972,
-      "sha256": "fd294eaeb3832299a896e4b62f34b33e6c36601f8963263e32644c3096566a94"
+      "bytes": 3004,
+      "sha256": "d8a3b0906c34248eff2d8f14b36bbae4e1ca209685d012687cb28eb9b5b8185e"
     },
     {
       "path": "source/ModernModelBridge404Runtime.inc",
@@ -4000,8 +4030,8 @@
     },
     {
       "path": "source/ProxyShadows278Runtime.inc",
-      "bytes": 16162,
-      "sha256": "5e0a520842cbd8bdfe7854e375f0055a6cc1f0501e58fd6f933f8fadb12ea172"
+      "bytes": 16294,
+      "sha256": "d43e9f4786a6d94dbeba603fd64a8238de7d62e194588c011a65313881665fff"
     },
     {
       "path": "source/PublicLightingIni93.hpp",
@@ -4100,8 +4130,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 18970,
-      "sha256": "e60e9dfd571d44012b73bcd650a9944d91d13fb9c52a8cd6ed565e6d4a96bd05"
+      "bytes": 19084,
+      "sha256": "6576ec2461f918d8df5a53a9719c2cca1eb69f36a13e5f182322d93d7fb2aaff"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -5070,8 +5100,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 114246,
-      "sha256": "7b81d999494b808433be956ff7fefb6721d31c78cb0868ff9ecf6116227d1db8"
+      "bytes": 114533,
+      "sha256": "5148f6ae9f367e96dfb6466a8251d5ba3d92332cd9ad4759a711824a9316c014"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5817,6 +5847,11 @@
       "path": "source/tests/modern-cache-continuity413-tests.cpp",
       "bytes": 2654,
       "sha256": "f8bfd387f3ba31ebb5178f4ad1336b26575305dfccde0ab457ee4ce8f7a359b8"
+    },
+    {
+      "path": "source/tests/modern-live-fade419-runtime-tests.cpp",
+      "bytes": 9262,
+      "sha256": "dec17292082af6deacd472ff0ca99767665182ffc23a021a11b8eed7ad44e9a8"
     },
     {
       "path": "source/tests/modern-manager401-tests.cpp",
@@ -6765,8 +6800,8 @@
     },
     {
       "path": "tools/compatibility/TestCacheContinuity413.cpp",
-      "bytes": 1949,
-      "sha256": "0892930adac6f6315e62aee58b39dfdf2eb90c2f1210623f133ab2931b10cd00"
+      "bytes": 2675,
+      "sha256": "debfb2f437c601ff9646c5c7fb47350ca5378a38ae460733fb038d30b174c609"
     },
     {
       "path": "tools/compatibility/TestFallbackReceiver418.py",

@@ -2,6 +2,7 @@
 #define NOMINMAX
 #include "../../source/standalone-pe.hpp"
 #include "../../source/FusionCacheContinuity413.hpp"
+#include "../../source/FusionLiveFade419.hpp"
 #include <cassert>
 #include <iostream>
 using namespace onyxoak;
@@ -10,6 +11,16 @@ int wmain(int argc,wchar_t** argv){
  for(uintptr_t base:{uintptr_t(0x10000000),uintptr_t(0x31000000)}){
   pe::Image image(raw,base);const auto priority=fusion_priority411::Discover(image);
   const auto b=fusion_cache413::Discover(image,priority);
+  const auto live=fusion_live419::Discover(image,b);
+  assert(live.slotFades==0x56c8e8&&live.bankBinding!=live.copiesBinding);
+  for(auto offset:{45u,65u,81u}){
+   auto invalid=image;const uint32_t outside=uint32_t(base)-4;
+   std::memcpy(invalid.bytes.data()+b.consumer+offset,&outside,4);
+   bool rejected=false;try{(void)fusion_live419::Discover(invalid,b);}catch(const std::exception&){rejected=true;}assert(rejected);
+   const uint32_t executable=uint32_t(base)+b.consumer;
+   std::memcpy(invalid.bytes.data()+b.consumer+offset,&executable,4);
+   rejected=false;try{(void)fusion_live419::Discover(invalid,b);}catch(const std::exception&){rejected=true;}assert(rejected);
+  }
   assert(b.priorities==0x548fb0&&b.owners==0x548f70&&b.fades==0x56c8a8&&b.haveCut==0x550c25&&b.cutFrame==0x5511e8);
   const auto read=[&](uint32_t address,size_t n){assert(address>=base&&uint64_t(address-base)+n<=image.bytes.size());return std::vector<uint8_t>(image.bytes.begin()+address-base,image.bytes.begin()+address-base+n);};
   fusion_cache413::ValidateLive(image,b,read);

@@ -2,6 +2,13 @@
 
 Development preview; not a qualified public release.
 
+- Added a guarded retained-scenery fade adapter for the pinned modern renderer.
+  Scene preparation publishes a synchronized certificate for the rendering
+  thread; native allocation and internal handovers remain upstream-owned.
+  Runtime execution and native DLAA were checked. Repeated foreground/NPC
+  flicker and approach/departure behavior remain under investigation; this is
+  not a verified general flicker fix. See [fade experiment](docs/modern-fade420.md).
+
 - Publish modern model/signal cache eligibility at authenticated source
   submission, retaining queued lifetime validation and legacy behavior.
 - Preserve a valid, uncontested additional model light's static-cache fade
