@@ -40,6 +40,7 @@ DWORD StartShadow117(const std::filesystem::path&){++shadowStarts;return 19;}
 void StartupFailure129(const char*) noexcept {}
 bool ownExtra{},ownHeadlight{},ownVehicle{},policeTestEnabled{},nearbyPoliceEnabled{},nativeBackend{},ownerProbe{};std::atomic<bool> addonActive{};
 bool modernBackend402{};
+namespace ModernSourceCache410 {void Reconcile(rage::CLightSource*,uint32_t) noexcept {}}
 namespace ModernBackend402 {bool vehicle{};struct ApiFixture402 {void* Get{};}api;}
 namespace NativeNightPrerequisite128 {void Refresh() noexcept{}}
 namespace FusionBackend130 {bool limited=false;bool Limited() noexcept{return limited;}}

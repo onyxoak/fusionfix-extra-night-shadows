@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development candidate407: modern menu and native DLAA bounded runtime; full scene/geometry qualification pending",
+  "status": "Development412: bounded occupied-police improvement; general fade and full compatibility/scene/performance qualification unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2645,
-      "sha256": "400703211e814204c457948ff73066daadbd306ff7c2b7fb8e3529865d1e73d1"
+      "bytes": 2778,
+      "sha256": "8d7afe552344f6221942455ac884fe6d9312b06d2e38c675b6479579679d03b4"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 2361,
-      "sha256": "acc35eb0fda951eab07ef2f5816d00afc2edab3046e910ce2e7e839394085f2a"
+      "bytes": 2915,
+      "sha256": "dd8b8c06407d486fd4b8c36568bab9cbbea7df82cd2c8e8e314751767d4bbe44"
     },
     {
       "path": "CHANGELOG.md",
@@ -149,6 +149,11 @@
       "sha256": "688ad91537bff65b0d67b358eef70273e424cd7da6ef84e6ad2148e1e67dfbb9"
     },
     {
+      "path": "docs/modern-source412.md",
+      "bytes": 6619,
+      "sha256": "5203515b3af11ad94c521df5a8b2b0128b31d0676fa8cfd5cc8fd99d66af5dec"
+    },
+    {
       "path": "docs/modern405-performance.json",
       "bytes": 1791,
       "sha256": "52c3279c65423b2f4de6dcd4b871b66bc61de83ca1cdfc5fc4ed7bb4f2bb2906"
@@ -157,6 +162,11 @@
       "path": "docs/modern407-performance.json",
       "bytes": 5699,
       "sha256": "d5bee29f04a588106e36acd0ec2043cd6f776c1425c73a9e0be12205685f8f3e"
+    },
+    {
+      "path": "docs/modern412-performance.json",
+      "bytes": 1916,
+      "sha256": "eb843d0166b52a63706927982dc4e20ecebcd62d46e1202513513dd16d0f4498"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3125,8 +3135,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 66315,
-      "sha256": "f3721198ff10c8ec6476ac612ccac1cfb87031ec82f2518d0d4cd1a9e123b2b4"
+      "bytes": 67994,
+      "sha256": "af7e39bdcffd3bc6e1c5dd06e2b01c9614eaca8f3811d43777495553b7548f57"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3374,6 +3384,11 @@
       "sha256": "cef5d649d377af7fed3df8aff31a9b6755bd92341e4c60084b3aac7c8d29cb1a"
     },
     {
+      "path": "source/FusionNativePriority411.hpp",
+      "bytes": 985,
+      "sha256": "232c845d3ff5c4359f118799a2e623b2efc62c4742e5a0f20d80fa9f884947f0"
+    },
+    {
       "path": "source/FusionNativeSubmission394.hpp",
       "bytes": 3871,
       "sha256": "542fcfbf15b5240826a621d1fc43697b7c64bed33338181d29bd3bbb8aecc90c"
@@ -3387,6 +3402,11 @@
       "path": "source/FusionPatterns218.hpp",
       "bytes": 17031,
       "sha256": "9d47ed69035a5e49a2071f16e9841896b9168efb6ab6d6dbd5d9f0dffd1582c7"
+    },
+    {
+      "path": "source/FusionPriorityPatterns411.hpp",
+      "bytes": 9729,
+      "sha256": "49220b964455273099267434e68e73cde21d991a01a01ab338df924bbcd2ee72"
     },
     {
       "path": "source/FusionSubmitHooks275.hpp",
@@ -3634,6 +3654,11 @@
       "sha256": "7797fa8cd13243302492ba83f3bb65c957d3ad044ff6a582479b37d624c3d77c"
     },
     {
+      "path": "source/ModelProjectionOwnership409.hpp",
+      "bytes": 745,
+      "sha256": "d4aacdf7ede0f9f4fc803fe6e5b198edc805d0d980d6810198c217e4933f573d"
+    },
+    {
       "path": "source/ModelQueuedScratch59Runtime.inc",
       "bytes": 8063,
       "sha256": "e352617b5dbf1635548c275ceeba694382ebf74b5d68444b5382ae3288e530e7"
@@ -3672,6 +3697,26 @@
       "path": "source/ModernOwners396Runtime.inc",
       "bytes": 6390,
       "sha256": "860f21cdd966d58d079f42074b6a199f83c0d4249d026ce147698d2016a150ef"
+    },
+    {
+      "path": "source/ModernPriority411Runtime.inc",
+      "bytes": 3402,
+      "sha256": "cc1f228ce12dc06dcd70b8b6c006296bc017f7892d0aac65cfb59696525f9f91"
+    },
+    {
+      "path": "source/ModernPriorityWeight411.hpp",
+      "bytes": 1323,
+      "sha256": "aea33fb3ce543736b1912f24610ca7e1041471be2dcc58ddaae85a549094e58f"
+    },
+    {
+      "path": "source/ModernSourceCache410.hpp",
+      "bytes": 545,
+      "sha256": "72f1a4df3a47a9a6ed85ff585160cc0141a9ddb5b5faa83e013c766596617546"
+    },
+    {
+      "path": "source/ModernSourceCache410Runtime.inc",
+      "bytes": 973,
+      "sha256": "fe5f57a46a966e26303f3f0d9c71646818ff9e0fa6aa84378280f898ef2479ec"
     },
     {
       "path": "source/ModernSubmission394Runtime.inc",
@@ -3770,8 +3815,8 @@
     },
     {
       "path": "source/NativeProjectionRuntime105.inc",
-      "bytes": 18527,
-      "sha256": "48cf3815e570597c0c69389e8bacf1238ca38889d4e398f835df595c804aa0d5"
+      "bytes": 19367,
+      "sha256": "51d75039af3c2782853596c8c1b89a12c771602adaeef8ccf03b524fdd209286"
     },
     {
       "path": "source/NativeProjectionRuntime66.inc",
@@ -3965,8 +4010,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 18547,
-      "sha256": "886f91b16684f52bd446e4e6935df906ef1a57fc235d3769ca786835a62484e3"
+      "bytes": 18718,
+      "sha256": "d032a9d7f62e961e1d6faac52fbce5b70f4f0759ee415128343764ffb83bb961"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -4010,8 +4055,8 @@
     },
     {
       "path": "source/TrafficSignalNativeQueue.hpp",
-      "bytes": 1068,
-      "sha256": "959b94ed9c9c84d7ab41a9656dfa3ce3b62c79420fd86ba62f03f0545c20d886"
+      "bytes": 1384,
+      "sha256": "305678f1cc6ce6f1d0d8c3a10a279950e9ac85aa96b3d201902859c093bc75b5"
     },
     {
       "path": "source/TrafficSignalPromotion.hpp",
@@ -4935,8 +4980,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 113732,
-      "sha256": "630b4d037914a96860ff86fc445e20ad25a95fa74769ed2977a023d5b334dcab"
+      "bytes": 114199,
+      "sha256": "ac33620dede3fb185160cd306c92bdc3dc79ee953b6d4614edad4b33022f95b9"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5030,8 +5075,8 @@
     },
     {
       "path": "source/tests/Extract-SettingsRuntime117.py",
-      "bytes": 1005,
-      "sha256": "c0874ad25144a8588df13258c3ba139d469e4f673aa524951e7dfccd38600c09"
+      "bytes": 1313,
+      "sha256": "5296102a7d0c8d2e9713d06690ca9300a9cd94ea42e30df8191d0abd324961e1"
     },
     {
       "path": "source/tests/NativeBytes77.hpp",
@@ -5649,6 +5694,11 @@
       "sha256": "858138c467e53b230d7ee2a38dac004e3a15acf83432f92484dcc1537bcc6365"
     },
     {
+      "path": "source/tests/model-projection-ownership409-tests.cpp",
+      "bytes": 2639,
+      "sha256": "57984a9202a28963b6b3d506b79b214099b7830982722e36926a0be58fc7e018"
+    },
+    {
       "path": "source/tests/model-publish143-reference.inc",
       "bytes": 27166,
       "sha256": "be51aafc2dbf644eef96b0d59478311cc242c6c09fe47f8ac1a82f250dad53b2"
@@ -5682,6 +5732,21 @@
       "path": "source/tests/modern-model-bridge404-tests.cpp",
       "bytes": 4733,
       "sha256": "3e115c074895cae758a4522db042e339f9035457ba4c6e03b5da023525b9b914"
+    },
+    {
+      "path": "source/tests/modern-priority-weight411-tests.cpp",
+      "bytes": 1784,
+      "sha256": "57960d8efe9c34f041a6ea3fa1499cf40872a243a7ca1d4afcf2635247649a6a"
+    },
+    {
+      "path": "source/tests/modern-source-cache410-runtime-tests.cpp",
+      "bytes": 1514,
+      "sha256": "2b6ef329bff33665a19e7ebd4a5a7a8c9ee0c298fda9afc93ce6bcd8319d7976"
+    },
+    {
+      "path": "source/tests/modern-source-cache410-tests.cpp",
+      "bytes": 1294,
+      "sha256": "f2531a0821103fa37fcfaadf6c98cc918005edf12316d447a9dced826a6fddc7"
     },
     {
       "path": "source/tests/modern-submission-flow394-tests.cpp",
@@ -6220,8 +6285,8 @@
     },
     {
       "path": "source/tests/settings-runtime117-tests.cpp",
-      "bytes": 13627,
-      "sha256": "3945256653aa32506e42baa8324c65fe431d62691d076f83da3823942cb2d4b8"
+      "bytes": 13718,
+      "sha256": "9794056fb81ccf4c93a95e59a65e7bc35200038737cc572677f9e116b6bb0c4f"
     },
     {
       "path": "source/tests/settings117-tests.cpp",
@@ -6604,6 +6669,11 @@
       "sha256": "f85ec04e83921522069d3ea9ab71709326da38c37654edcfd9faec1050de9d4a"
     },
     {
+      "path": "tools/compatibility/TestNativePriority411.cpp",
+      "bytes": 1832,
+      "sha256": "d2f954c5ced29f52e264d3bcb25a856a08beaa7ed5bf3b0833eaa0aa4ff4b7fe"
+    },
+    {
       "path": "tools/compatibility/TestNativeSubmission394.cpp",
       "bytes": 7272,
       "sha256": "e5c4d30be01ab943d6325814421cb445f28a71512c37e11c56aacd1800f3973e"
@@ -6733,5 +6803,6 @@
       "bytes": 1373,
       "sha256": "e3aee9d36ad3e08f62651a584d835769457cbf62926d6631ee3bb405643613ee"
     }
-  ]
+  ],
+  "hash_basis": "Git index blob bytes, canonical source archive"
 }

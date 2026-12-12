@@ -1,0 +1,52 @@
+{
+  "candidate": 412,
+  "asi_sha256": "1640d5b13111e5a14279ec950c341d3b2acf16531aef58c7d2d67a40c0ac7de6",
+  "scenario": "Star Junction stationary occupied-police scene",
+  "conditions": {
+    "resolution": [
+      2560,
+      1440
+    ],
+    "clock": "21:00",
+    "weather": 1,
+    "traffic": 100,
+    "fps_cap": 0,
+    "aa": "native DLAA4",
+    "preset": "High",
+    "logging": 0
+  },
+  "metrics": {
+    "runtime": "DXGI",
+    "rows": 3516,
+    "valid_interval_rows": 3516,
+    "invalid_interval_indices": [],
+    "endpoint_span_seconds": 59.962458700000006,
+    "endpoint_timestamp_column": "TimeInSeconds",
+    "endpoint_timestamp_unit": "seconds",
+    "summed_valid_intervals_seconds": 59.9792328,
+    "average_present_fps": 58.620289654655274,
+    "mean_ms": 17.058939931740614,
+    "median_ms": 16.8467,
+    "p95_ms": 21.0276,
+    "p99_ms": 25.9421,
+    "percentile_method": "sorted[floor((n-1)*p)]",
+    "one_percent_low_fps": 34.021210712825635,
+    "one_percent_slowest_count": 36,
+    "minimum_ms": 11.2526,
+    "maximum_ms": 42.2291,
+    "displayed_record_count": 3516,
+    "not_displayed_record_count": 0,
+    "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+    "qualification": "Native DLAA4, Star Junction occupied-police scene, requested21:00 clear; one observation, no matched regression or optimization verdict"
+  },
+  "csv_sha256": "432549a0bbbe16192b48ed230d93808ca12a7e19ffafac73b2fa5c95980824b8",
+  "comparison_admitted": false,
+  "performance_improvement_established": false,
+  "dark_night_visual_acceptance": false,
+  "limitations": [
+    "One view with stochastic traffic; not a global worst-case bound",
+    "Native21:00 warm/bright timecycle; separate23:00 visual captures",
+    "Incoming phone overlay before timing",
+    "No matched accepted-release comparison"
+  ]
+}

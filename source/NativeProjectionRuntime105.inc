@@ -4,6 +4,7 @@
 #include "NativeProjectionRead66.hpp"
 #include "NativeCopyGuard70.hpp"
 #include "ArcadePlacement197.hpp"
+#include "ModelProjectionOwnership409.hpp"
 #include <intrin.h>
 namespace NativeProjection66 {
 bool requested=false,replacementRequested=false,authenticated=false;
@@ -20,6 +21,7 @@ std::atomic_flag lock=ATOMIC_FLAG_INIT;
 std::atomic<uint32_t> constructed{0},promoted{0},fallback{0},modelDeferred{0},modelFallback{0},
  accepted{0},invalidQueued{0},aliasPackets{0},contended{0},capacityFallback{0},bankPreflights{0},bankDenied{0},packetFaults{0},permissionQueries{0},winnerPreflights{0},winnerDenied{0},tokensUsed74{0};
 std::array<std::atomic<uint32_t>,4> classTokensUsed105{};
+std::atomic<uint32_t> stableModelIssued409{},stableModelRefused409{};
 using native_projection66::Packet;
 // Integration68 supplies a synchronous, exact current-submission fallback.
 // No stored owner/argument pointers or pending source scope are owned here.
@@ -116,13 +118,24 @@ __declspec(noinline) uint32_t __fastcall Constructor(void* destination,void*,uin
   const ModelEffectObserver::LastErrorScope error;
   const fusionfix::shadows::FloatingPointState fp;
   const auto frame=*CShadows::pFrameCounter;
+  bool stableAttempted409=false;
   const bool success=arcade_placement197::Adapt(packet,currentModel&&placeModel197,
    [&](Packet& p,Packet& before) noexcept{return placeModel197(p,before,frame,context);},
-   [&](Packet& p,bool relocated) noexcept{return Enabled()&&(relocated?InternPlacement197(p,frame):Intern(p,frame))!=0;},
+   [&](Packet& p,bool relocated) noexcept {
+    if(!Enabled())return false;
+    const auto result409=model_projection409::Route(p,modernBackend402,currentModel,relocated,
+     [&](Packet& value) noexcept{return legacyFallback66&&legacyFallback66(value,frame,context)!=0;},
+     [&](Packet& value) noexcept{return (relocated?InternPlacement197(value,frame):Intern(value,frame))!=0;});
+    stableAttempted409=result409.stableAttempted;
+    if(stableAttempted409){if(result409.issued)++stableModelIssued409;else ++stableModelRefused409;}
+    return result409.issued;
+   },
    [&](Packet& p,bool issued) noexcept{return finishPlacement197&&finishPlacement197(p,frame,context,issued);});
-  if(success){++promoted;if(currentModel)if(const auto observe=constructed244.load(std::memory_order_acquire))observe(packet,frame,context);}
-  else {++fallback;if(currentModel&&legacyFallback66)(void)legacyFallback66(packet,frame,context);}
-  if(currentModel&&constructorCompleted66)constructorCompleted66(success,context);
+  if(success&&!stableAttempted409){++promoted;if(currentModel)if(const auto observe=constructed244.load(std::memory_order_acquire))observe(packet,frame,context);}
+  else if(!success){++fallback;if(currentModel&&!stableAttempted409&&legacyFallback66)(void)legacyFallback66(packet,frame,context);}
+  // The stable path's existing publication callback owns its fixture observer.
+  // Preserve its old Completed(false) contract; never publish/observe twice.
+  if(currentModel&&constructorCompleted66)constructorCompleted66(success&&!stableAttempted409,context);
  },[](void* output,const void* packet) noexcept {
   // The authenticated original copier is exactly120 bytes of bitwise copies.
   // This destination is the caller's temporary, not the native lighting bank.

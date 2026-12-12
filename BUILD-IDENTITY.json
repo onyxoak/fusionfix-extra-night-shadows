@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 407,
-  "status": "Development modern menu restored; native DLAA backend evaluation and bounded gameplay measured; full lighting/geometry and legacy runtime qualification incomplete. Production unchanged.",
-  "asi_sha256": "b56b8c89d6a8f3732b3cd8f847972c89a87af1298b3a34bc2b6e2e639d5c330a",
-  "pdb_sha256": "98ea5f9625add673c501acef3b430a5c562145b446b5c25238684eee7d69c3fb",
+  "candidate": 412,
+  "status": "Development: stable additional model identities, native cache eligibility and additional source priority adapter. Stationary occupied-police shadow retained across172 sampled frames; general fade/capacity and scene/performance qualification unresolved. Production unchanged.",
+  "asi_sha256": "1640d5b13111e5a14279ec950c341d3b2acf16531aef58c7d2d67a40c0ac7de6",
+  "pdb_sha256": "f71fda02d8493e0ee2b6fb1d1b898ea8be6039b7283cfd9b8fe185c128ed28b5",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "227 distinct checks passed across a fresh226/227 run and the local-execution shader-math rerun; modern layout preservation/refusal/rollback assertions included.",
-  "binary_build_log_label": "menu406-candidate407",
+  "regressions": "232 distinct offline checks:228 current CTest,3 current fresh-directory cases,1 retained unchanged410 GPU shader-math check. Full source/test build completed.",
+  "binary_build_log_label": "protected412c",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 407,
+  "maintenance_checkpoint": 412,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -25,5 +25,6 @@
   "scene405_helper_sha256": "30981282e7c4d0253b027bf245878bad252d19328331dd5717ddc3855c6292b6",
   "runtime407_followup": "docs/modern-menu407.md",
   "scene408_compiled_sha256": "48aa82122e0942ac7f15ed1a39fbc2fc28e134a2733d76d50d34cc8e9f9d0bb2",
-  "scene408_runtime_verified": false
+  "scene408_runtime_verified": true,
+  "runtime412_followup": "docs/modern-source412.md"
 }

@@ -1,6 +1,7 @@
 #pragma once
 #include <cstdint>
 #include <cstddef>
+#include <atomic>
 namespace traffic_signal {
 // CE 1.2.0.59: 0x6BD2C0 writes the producer buffer. 0x6C2DD0
 // publishes it to the renderer, rotates three buffers and resets this count.
@@ -8,8 +9,12 @@ inline constexpr uint32_t SubmissionPointerRva=0xC3EEDC;
 inline constexpr uint32_t SubmissionCountRva=0x114CBBC;
 inline constexpr uint32_t SubmissionCapacity=0x280;
 inline constexpr uint32_t StoredTrafficFlags=0x264;
+// Enabled only after the modern manager/resource contract commits. Legacy
+// producers and fixtures retain the exact original stored-packet contract.
+inline std::atomic<bool> ModernStaticCache410{false};
 inline bool StoredPrivateTraffic(uint32_t type,uint32_t flags,uint32_t key,uint32_t reserved) noexcept {
- return type==2&&flags==StoredTrafficFlags&&key==reserved;
+ return type==2&&key==reserved&&(flags==StoredTrafficFlags||
+  (ModernStaticCache410.load(std::memory_order_acquire)&&flags==(StoredTrafficFlags|2u)));
 }
 template<class KeyAt>
 uint32_t SubmissionCollision(uint32_t count,uintptr_t producer,uintptr_t completed,

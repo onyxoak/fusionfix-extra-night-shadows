@@ -34,3 +34,13 @@ remain incomplete. Do not replace the previous public release with this preview.
 The next release must preserve the public version's extra light families and
 caster geometry. FusionFix handles native facilities it can cover correctly;
 Liberty's Shadows extends those facilities and retains necessary fallbacks.
+# Current source experiments409–412
+
+Testing stable identities for additional model lights, native static-cache use
+for added environmental/signal shadows, and nearby signal/emergency priorities
+that run through FusionFix's own manager. Both supplemental fallback systems
+remain. The stationary occupied-police-car test now retains its shadow through
+the recorded flash cycle. Other emergency scenes and repeated environmental
+fading remain under visual qualification. See
+[the test report](docs/modern-source412.md). This is not a release candidate.
+
