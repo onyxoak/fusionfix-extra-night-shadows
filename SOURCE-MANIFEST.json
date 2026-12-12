@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development423: release acquired registration lock on retirement rejection; foreground NPC flicker remains unresolved",
+  "status": "Development427: restore the primary nearby emergency preference on foot; add bounded pedestrian replay. Foreground NPC flicker remains unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 3023,
-      "sha256": "f7d93ca7ae68a61c6c54044e74f2ff7c60a76019e1fba97c2cb9aa16b6c2dfc5"
+      "bytes": 3136,
+      "sha256": "3fc724db1028de1a5fd59efb09e907f8ca0c535ed7e2babdae6aed8a29c79baa"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 5310,
-      "sha256": "216fce36212f680f278729eb8997f15cc9f462cba5bce0f37782f4928673c7a6"
+      "bytes": 5968,
+      "sha256": "1780ab7ffab449edba547620bc46a51aab558570b397138ebd61c1b2950452ce"
     },
     {
       "path": "CHANGELOG.md",
@@ -115,13 +115,18 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 13348,
-      "sha256": "c2d46374a369c4c739f2e8019cd1260186c80d0a1e2f86958e7cb21fcec2a485"
+      "bytes": 13708,
+      "sha256": "0213b21a800eb4bc84814171f51276c7ec7db251a8003dd2a0342d127c77ba75"
     },
     {
       "path": "docs/control-startup399.md",
       "bytes": 4093,
       "sha256": "2c00901972d3f30b928f7cec51073b955ad2bf80b8c12d7cef13ac20b0d9a0cb"
+    },
+    {
+      "path": "docs/foreground-actor424.md",
+      "bytes": 1907,
+      "sha256": "7c48dda085093f8b912c0f8c80afe939b25e272bcf919190d595bd9336f03f05"
     },
     {
       "path": "docs/fusionfix-e9475a7-pin.json",
@@ -219,6 +224,11 @@
       "sha256": "688ad91537bff65b0d67b358eef70273e424cd7da6ef84e6ad2148e1e67dfbb9"
     },
     {
+      "path": "docs/modern-primary427.md",
+      "bytes": 3265,
+      "sha256": "57bde437b7b3bc7682dbb1cf30b477ce835126263a65dca7a9c01c0851a78073"
+    },
+    {
       "path": "docs/modern-source412.md",
       "bytes": 6619,
       "sha256": "5203515b3af11ad94c521df5a8b2b0128b31d0676fa8cfd5cc8fd99d66af5dec"
@@ -262,6 +272,11 @@
       "path": "docs/modern423-results.json",
       "bytes": 2673,
       "sha256": "3410a60206806c8bc4b8a87bd607ac24b9496fed53f57c0c8624518eead4f2ea"
+    },
+    {
+      "path": "docs/modern427-results.json",
+      "bytes": 9305,
+      "sha256": "fe1248dddbe68c45ee518d7ade9bf127cc51d401e72dda48b78afeca65d035fd"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3230,8 +3245,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 73179,
-      "sha256": "540c02be8704ff98417acced9b6fe5a9ea6a917e9a2f6070e6135a68fd3c8884"
+      "bytes": 74125,
+      "sha256": "a3b87e327b2fd743acdd94698ca490f14211770158ec7c656634c39277eea91c"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3830,13 +3845,13 @@
     },
     {
       "path": "source/ModernPriority411Runtime.inc",
-      "bytes": 3934,
-      "sha256": "19b23a81c48c0b9792428c505bcaf0c1d5cd1ff3ae8ee1b4cb3b5eac4eb4395f"
+      "bytes": 4080,
+      "sha256": "2d155f26fb7d640b33bed071166bba3577b79c980af490ed6831547f0c5a2906"
     },
     {
       "path": "source/ModernPriorityWeight411.hpp",
-      "bytes": 1323,
-      "sha256": "aea33fb3ce543736b1912f24610ca7e1041471be2dcc58ddaae85a549094e58f"
+      "bytes": 1523,
+      "sha256": "4bc5cf9f418ae5e5aea043e85b6b4b8d92d6bf85dc7ac4116d4e7741f9efae10"
     },
     {
       "path": "source/ModernSourceCache410.hpp",
@@ -5111,7 +5126,7 @@
     {
       "path": "source/standalone-runtime.cpp",
       "bytes": 114533,
-      "sha256": "88588950ae66d3f62dc02f2229c14d94d0e85fc495509b56c688e1c5798b82f1"
+      "sha256": "7dd2e910f036fb942af52d0fda841fa44387505a4a7612574c5072838a461595"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5884,14 +5899,19 @@
       "sha256": "3e115c074895cae758a4522db042e339f9035457ba4c6e03b5da023525b9b914"
     },
     {
+      "path": "source/tests/modern-primary-emergency427-tests.cpp",
+      "bytes": 3674,
+      "sha256": "35078a5faaac5118158158c881f634508b77864601b23ac82aeaee31299ade3f"
+    },
+    {
       "path": "source/tests/modern-priority-dispatch417-tests.cpp",
-      "bytes": 2321,
-      "sha256": "6e7b5dc604a59f4fcfb2af3ad16954dff19c2b6f3ddcd992c6b64c23aed2e478"
+      "bytes": 2366,
+      "sha256": "c13bf00acaca140118ab789e827cd6ca886f98e7292a823996243a3b25854ef9"
     },
     {
       "path": "source/tests/modern-priority-weight411-tests.cpp",
-      "bytes": 1784,
-      "sha256": "57960d8efe9c34f041a6ea3fa1499cf40872a243a7ca1d4afcf2635247649a6a"
+      "bytes": 1893,
+      "sha256": "32fd46e42cd56c9b6f4e50250c08dbcfbe611804f5e7c82f114eb1f8a5c66fa5"
     },
     {
       "path": "source/tests/modern-source-cache410-runtime-tests.cpp",
@@ -6879,6 +6899,11 @@
       "sha256": "49f2ac72eacf4d53f1efae768e67afe12b02710bc67a82b975aae93a75bd0fef"
     },
     {
+      "path": "tools/runtime/ActorScene424.json",
+      "bytes": 135,
+      "sha256": "d05f8a0e908eaf7705d4276cbcd82298ac449c0f207cdfb0facc8360a80cbc1c"
+    },
+    {
       "path": "tools/runtime/BuildReadAtlas397.cmd",
       "bytes": 379,
       "sha256": "702fa06d3ca719ae5409475f0214baa79b68d8d10bc8d8f93872d310da9b3ce2"
@@ -6920,8 +6945,8 @@
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 16036,
-      "sha256": "addd541f0679aa3dd54fbe79f7457f9ee618f94ce9cecf1245ea9786c5103429"
+      "bytes": 21002,
+      "sha256": "02efb42b251a246882219f49a6b51a1b1c5f5fa350e5e93a3ad98449beeaebc9"
     },
     {
       "path": "tools/runtime/ScriptHook.def",

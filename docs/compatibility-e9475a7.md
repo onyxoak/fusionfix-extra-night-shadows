@@ -174,3 +174,9 @@ derived shader/ASI package. The upstream package is kept separately for tests.
 in bounded night scenes. This does not add a version-support claim beyond the
 pinned revision. Other legacy/current revisions require their existing separate
 packages and runtime qualification. See [418 results](modern-fallback418.md).
+
+427 follow-up: the on-foot primary nearby siren now receives its established
+native protected preference. Bounded selection recovered0/92 to97/97 coherent
+samples, native DLAA30/30,236 current offline checks. General foreground flicker,
+broader lightbar coverage and legacy runtime qualification remain open. See
+[primary siren report](modern-primary427.md).

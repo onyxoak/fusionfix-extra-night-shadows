@@ -37,7 +37,7 @@ int main(){
  for(bool active:{true,false})for(bool addon:{true,false}){
   enabled=active;addonActive=addon;
   for(auto kind:{modern_priority411::Source::Other,modern_priority411::Source::Signal,
-                modern_priority411::Source::Emergency,modern_priority411::Source::OccupiedEmergency}){
+                modern_priority411::Source::Emergency,modern_priority411::Source::OccupiedEmergency,modern_priority411::Source::PrimaryEmergency}){
    fixtureSource=kind;
    for(float rank:{3.557061672f,.853072643f,.0035570617f,0.f,80.f,std::numeric_limits<float>::infinity()}){
     returned=rank;stage=calls=beforeCalls=afterCalls=0;

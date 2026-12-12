@@ -2,6 +2,17 @@
 
 Development preview; not a qualified public release.
 
+- Restored the primary nearby police lightbar's preference when Niko is on
+  foot in the pinned modern integration. It now receives the native protected
+  priority already used in the occupied vehicle. Native allocation remains in
+  control; the secondary siren retains distance weighting. Runtime selection
+  recovered in the bounded test, and236 offline checks pass. General foreground
+  flicker remains unresolved. See [test report](docs/modern-primary427.md).
+
+- Added an optional repeatable civilian crossing to the development scene
+  helper, with actual movement logs, reset and explicit cleanup. It is excluded
+  from the installation package.
+
 - Fixed an ownership-lock release error when a native owner retires during
   model-light registration. Stale light packets remain rejected, and subsequent
   valid registrations can proceed. A test reproduces the old failure and checks
@@ -56,7 +67,7 @@ remain incomplete. Do not replace the previous public release with this preview.
 The next release must preserve the public version's extra light families and
 caster geometry. FusionFix handles native facilities it can cover correctly;
 Liberty's Shadows extends those facilities and retains necessary fallbacks.
-# Current source experiments409–412
+# Current source experiments409â€“412
 
 Testing stable identities for additional model lights, native static-cache use
 for added environmental/signal shadows, and nearby signal/emergency priorities

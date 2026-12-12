@@ -10,6 +10,8 @@ int main(){
  assert(Distance(10,Source::Emergency,0)==1.25f);
  assert(Distance(10,Source::Emergency,900)==10);
  assert(Distance(10,Source::OccupiedEmergency,4)==0);
+ assert(Distance(10,Source::PrimaryEmergency,81)==0);
+ assert(Distance(10,Source::PrimaryEmergency,-1)==10);
  assert(Distance(10,Source::OccupiedEmergency,-1)==10);
  assert(Distance(10,Source::Signal,225)==10);
  float previous=0;

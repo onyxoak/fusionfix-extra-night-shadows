@@ -35,6 +35,64 @@ class Scene394 final:public ScriptThread {
  unsigned pendingModel{};
  std::wstring lastAction;bool saved=false,simulationFrozen=false,following=false;
  float followDistance=5.f,followHeight=1.5f,followPitch=-5.f;
+ // Optional424 visual fixture: a separate civilian, never a cloned player.
+ // Native ABI references: Aru/HazardX ScriptHookDotNet ScriptingOrig.h and
+ // ScriptingDirty.h. Existing SDK attribution/license remains unchanged.
+ unsigned actor424{},actorModel424{};bool actorPending424=false,actorWalking424=false;
+ ULONGLONG actorDeadline424{},actorSample424{};
+ float actorStart424[3]{},actorTarget424[3]{},actorReset424[3]{};
+ void ActorLog424(const char* marker){
+  if(!actor424||actor424==ped||!Call<bool>("DOES_CHAR_EXIST",actor424))throw std::runtime_error("actor424 identity lost");
+  float ax{},ay{},az{};Call("GET_CHAR_COORDINATES",actor424,&ax,&ay,&az);
+  char text[192]{};sprintf_s(text,"actor=%u model=%u xyz=(%.6f,%.6f,%.6f) walking=%u",actor424,actorModel424,ax,ay,az,unsigned(actorWalking424));Log(marker,text);
+ }
+ void RemoveActor424(){
+  actorWalking424=actorPending424=false;
+  if(actor424){
+   if(actor424==ped)throw std::runtime_error("actor424 cannot own player");
+   if(Call<bool>("DOES_CHAR_EXIST",actor424))Call("DELETE_CHAR",&actor424);
+  }
+  actor424=0;if(actorModel424)Call("MARK_MODEL_AS_NO_LONGER_NEEDED",actorModel424);actorModel424=0;
+ }
+ void RequestActor424(){
+  if(actor424||actorPending424)throw std::runtime_error("remove existing actor424 before creating another");
+  actorStart424[0]=Number(L"ActorX",x);actorStart424[1]=Number(L"ActorY",y);actorStart424[2]=Number(L"ActorZ",z);
+  actorTarget424[0]=Number(L"ActorTargetX",actorStart424[0]);actorTarget424[1]=Number(L"ActorTargetY",actorStart424[1]);actorTarget424[2]=Number(L"ActorTargetZ",actorStart424[2]);
+  float px{},py{},pz{};Call("GET_CHAR_COORDINATES",ped,&px,&py,&pz);
+  const float dx=actorStart424[0]-px,dy=actorStart424[1]-py,dz=actorStart424[2]-pz;
+  const float rx=actorTarget424[0]-actorStart424[0],ry=actorTarget424[1]-actorStart424[1],rz=actorTarget424[2]-actorStart424[2];
+  if(dx*dx+dy*dy+dz*dz>10000.f||rx*rx+ry*ry+rz*rz>3600.f||std::abs(rz)>10.f)throw std::runtime_error("actor424 route out of bounds");
+  // Present in this game's peds.ide; no arbitrary player/model replacement.
+  actorModel424=Call<unsigned>("GET_HASH_KEY","M_Y_business_01");
+  if(!actorModel424||!Call<bool>("IS_THIS_MODEL_A_PED",actorModel424))throw std::runtime_error("actor424 civilian model invalid");
+  Call("REQUEST_MODEL",actorModel424);Call("REQUEST_COLLISION_AT_POSN",actorStart424[0],actorStart424[1],actorStart424[2]);
+  actorDeadline424=GetTickCount64()+15000;actorPending424=true;Log("ACTOR424_REQUESTED");
+ }
+ void ActorTick424(){
+  if(actorPending424){
+   if(!Call<bool>("HAS_MODEL_LOADED",actorModel424)){if(GetTickCount64()>actorDeadline424)throw std::runtime_error("actor424 model timeout");return;}
+   Call("CREATE_CHAR",4u,actorModel424,actorStart424[0],actorStart424[1],actorStart424[2],&actor424,true);
+   if(!actor424||actor424==ped||!Call<bool>("DOES_CHAR_EXIST",actor424))throw std::runtime_error("actor424 creation failed");
+   Call("SET_BLOCKING_OF_NON_TEMPORARY_EVENTS",actor424,true);Call("FREEZE_CHAR_POSITION",actor424,true);
+   Call("GET_CHAR_COORDINATES",actor424,&actorReset424[0],&actorReset424[1],&actorReset424[2]);
+   actorPending424=false;ActorLog424("ACTOR424_CREATED");
+  }
+  if(!actorWalking424||GetTickCount64()<actorSample424)return;actorSample424=GetTickCount64()+100;
+  ActorLog424("ACTOR424_SAMPLE");
+  float ax{},ay{},az{};Call("GET_CHAR_COORDINATES",actor424,&ax,&ay,&az);
+  const float dx=ax-actorTarget424[0],dy=ay-actorTarget424[1];
+  if(dx*dx+dy*dy<.16f||GetTickCount64()>actorDeadline424){
+   const bool reached=dx*dx+dy*dy<.16f;Call("CLEAR_CHAR_TASKS",actor424);Call("FREEZE_CHAR_POSITION",actor424,true);actorWalking424=false;
+   ActorLog424(reached?"ACTOR424_ARRIVED":"ACTOR424_TIMEOUT");
+  }
+ }
+ void WalkActor424(){
+  ActorLog424("ACTOR424_PREPARE");Call("CLEAR_CHAR_TASKS",actor424);
+  Call("FREEZE_CHAR_POSITION",actor424,false);
+  // Native movement mode is recorded, not claimed to guarantee a fixed speed.
+  Call("TASK_GO_STRAIGHT_TO_COORD",actor424,actorTarget424[0],actorTarget424[1],actorTarget424[2],2u,15000u);
+  actorWalking424=true;actorDeadline424=GetTickCount64()+15000;actorSample424=0;ActorLog424("ACTOR424_WALK");
+ }
  void Follow(){
   if(!following||!cam)return;
   float cx{},cy{},cz{},angle{};Call("GET_CAR_COORDINATES",car,&cx,&cy,&cz);Call("GET_CAR_HEADING",car,&angle);
@@ -98,6 +156,7 @@ class Scene394 final:public ScriptThread {
  }
  void Restore() {
   if(!saved)return;
+  RemoveActor424();
   StopDriving();
   if(simulationFrozen){Call("SET_TIME_SCALE",1.f);simulationFrozen=false;}
   NativeCamera();
@@ -162,7 +221,7 @@ protected:
     GetPrivateProfileStringW(L"scene",L"GameExecutable",L"",expected,32768,ini);
     if(!expected[0]){stage=4;return;}
     if(_wcsicmp(path,expected)||GetPrivateProfileIntW(L"scene",L"Enabled",0,ini)!=1){stage=4;return;}
-    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene399 set_clock_then_force optional_fixed_camera_origin");stage=1;
+    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene424 bounded_civilian_route explicit_actor_cleanup no_save_operations");stage=1;
    }
    if(stage==1){
     player=Call<unsigned>("CONVERT_INT_TO_PLAYERINDEX",Call<unsigned>("GET_PLAYER_ID"));
@@ -176,11 +235,20 @@ protected:
    // Moving visual tests use a bounded native follow camera. No INI reads in
    // this frame loop; performance measurements leave following disabled.
    if(stage==3&&following)Follow();
+   if(stage==3&&(actorPending424||actorWalking424))ActorTick424();
    // Static tests retain low-frequency control polling only.
    if(stage!=3||GetTickCount64()<poll)return;poll=GetTickCount64()+1000;
    wchar_t action[64]{};GetPrivateProfileStringW(L"scene",L"Action",L"",action,64,ini);
    if(lastAction==action)return;lastAction=action;
    if(lastAction==L"restore")Restore();
+   else if(lastAction==L"actor-create")RequestActor424();
+   else if(lastAction==L"actor-walk")WalkActor424();
+   else if(lastAction==L"actor-inspect")ActorLog424("ACTOR424_INSPECT");
+   else if(lastAction==L"actor-remove"){RemoveActor424();Log("ACTOR424_REMOVED");}
+   else if(lastAction==L"actor-reset"){
+    ActorLog424("ACTOR424_PRE_RESET");actorWalking424=false;Call("CLEAR_CHAR_TASKS",actor424);Call("FREEZE_CHAR_POSITION",actor424,false);
+    Call("SET_CHAR_COORDINATES",actor424,actorReset424[0],actorReset424[1],actorReset424[2]-1.f);Call("FREEZE_CHAR_POSITION",actor424,true);ActorLog424("ACTOR424_RESET");
+   }
    else if(lastAction==L"vehicle"){
     StopDriving();pendingModel=RequestedModel();Call("REQUEST_MODEL",pendingModel);deadline=GetTickCount64()+15000;stage=6;
    }

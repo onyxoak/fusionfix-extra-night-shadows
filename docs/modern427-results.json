@@ -1,0 +1,304 @@
+{
+  "candidate": 427,
+  "release_qualified": false,
+  "pin": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "asi_sha256": "f88ad5d30576586cab4c86d5dad27d50ceaf15a533dee9bf8cf0f81610b04d61",
+  "pdb_sha256": "2e10670e446e78bbb015b5ce703485b89d30738d8bcccb70c86835b5bcbc3b08",
+  "receiver_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da",
+  "offline": {
+    "current_passed": 236,
+    "focused_passed": 8,
+    "old_classifier_negative_exit": 7,
+    "excluded": [
+      "proxy-math278",
+      "startup-conflict129",
+      "log-publish150",
+      "clock-config162"
+    ]
+  },
+  "lightbar": {
+    "before": {
+      "samples": 138,
+      "coherent": 92,
+      "selected": 0,
+      "priority_min": 0.7534549832344055,
+      "priority_max": 0.7544553875923157
+    },
+    "after": {
+      "samples": 139,
+      "coherent": 97,
+      "selected": 97,
+      "priority_min": 0,
+      "priority_max": 0,
+      "native_fade_min": 0,
+      "native_fade_max": 0
+    },
+    "scope": "Bounded on-foot primary lightbar allocation; not universal visual or per-flash qualification"
+  },
+  "replay": {
+    "actual_pose_max_deltas": {
+      "view": 0.0,
+      "world_position": 0.0,
+      "player": 0.0
+    },
+    "clear_hour": 23,
+    "actors": [
+      {
+        "run": "trace427-20261212T132954582809Z",
+        "samples": 236,
+        "actor_samples": 94,
+        "arrival": {
+          "tick": 201304531,
+          "event": "ACTOR424_ARRIVED",
+          "actor": 20226,
+          "model": 1530937394,
+          "position": [
+            -227.639374,
+            247.00412,
+            14.740049
+          ],
+          "walking": 0
+        },
+        "horizontal_extent": [
+          16.639374000000004,
+          0.18663000000000807
+        ],
+        "actual_first": {
+          "tick": 201294203,
+          "event": "ACTOR424_SAMPLE",
+          "actor": 20226,
+          "model": 1530937394,
+          "position": [
+            -211.0,
+            247.0,
+            14.899409
+          ],
+          "walking": 1
+        },
+        "actual_last": {
+          "tick": 201304531,
+          "event": "ACTOR424_SAMPLE",
+          "actor": 20226,
+          "model": 1530937394,
+          "position": [
+            -227.639374,
+            247.00412,
+            14.740049
+          ],
+          "walking": 1
+        },
+        "not_constant_speed": true,
+        "not_every_game_frame": true,
+        "not_visual_pass": true
+      },
+      {
+        "run": "trace427-20261212T133322717306Z",
+        "samples": 239,
+        "actor_samples": 93,
+        "arrival": {
+          "tick": 201512890,
+          "event": "ACTOR424_ARRIVED",
+          "actor": 20226,
+          "model": 1530937394,
+          "position": [
+            -227.668701,
+            246.999237,
+            14.739746
+          ],
+          "walking": 0
+        },
+        "horizontal_extent": [
+          16.668701,
+          0.02024800000000937
+        ],
+        "actual_first": {
+          "tick": 201502593,
+          "event": "ACTOR424_SAMPLE",
+          "actor": 20226,
+          "model": 1530937394,
+          "position": [
+            -211.0,
+            247.0,
+            14.899193
+          ],
+          "walking": 1
+        },
+        "actual_last": {
+          "tick": 201512890,
+          "event": "ACTOR424_SAMPLE",
+          "actor": 20226,
+          "model": 1530937394,
+          "position": [
+            -227.668701,
+            246.999237,
+            14.739746
+          ],
+          "walking": 1
+        },
+        "not_constant_speed": true,
+        "not_every_game_frame": true,
+        "not_visual_pass": true
+      },
+      {
+        "run": "trace427-20261212T133602199683Z",
+        "samples": 234,
+        "actor_samples": 93,
+        "arrival": {
+          "tick": 201672296,
+          "event": "ACTOR424_ARRIVED",
+          "actor": 20742,
+          "model": 1530937394,
+          "position": [
+            -227.741653,
+            252.002106,
+            14.790377
+          ],
+          "walking": 0
+        },
+        "horizontal_extent": [
+          16.741653000000014,
+          0.1857599999999877
+        ],
+        "actual_first": {
+          "tick": 201661890,
+          "event": "ACTOR424_SAMPLE",
+          "actor": 20742,
+          "model": 1530937394,
+          "position": [
+            -211.0,
+            252.0,
+            14.899129
+          ],
+          "walking": 1
+        },
+        "actual_last": {
+          "tick": 201672296,
+          "event": "ACTOR424_SAMPLE",
+          "actor": 20742,
+          "model": 1530937394,
+          "position": [
+            -227.741653,
+            252.002106,
+            14.790377
+          ],
+          "walking": 1
+        },
+        "not_constant_speed": true,
+        "not_every_game_frame": true,
+        "not_visual_pass": true
+      }
+    ],
+    "temporal_visual_status": "Unresolved: sampled crossings inspected; no per-light GPU attribution or quantified general-flicker pass"
+  },
+  "native_dlaa": {
+    "ok_samples": 30,
+    "total": 30,
+    "render": [
+      2560,
+      1440
+    ],
+    "output": [
+      2560,
+      1440
+    ]
+  },
+  "performance_observations": [
+    {
+      "siren": false,
+      "pid": 34732,
+      "swapchain": "0x000000004f4fc8e0",
+      "runtime": "DXGI",
+      "rows": 3297,
+      "valid_interval_rows": 3297,
+      "invalid_interval_indices": [],
+      "endpoint_span_seconds": 59.9607239,
+      "endpoint_timestamp_column": "TimeInSeconds",
+      "endpoint_timestamp_unit": "seconds",
+      "summed_valid_intervals_seconds": 59.975724,
+      "average_present_fps": 54.972241769019746,
+      "mean_ms": 18.190999090081892,
+      "median_ms": 17.9195,
+      "p95_ms": 22.2104,
+      "p99_ms": 27.2138,
+      "percentile_method": "sorted[floor((n-1)*p)]",
+      "one_percent_low_fps": 32.61487056245036,
+      "one_percent_slowest_count": 33,
+      "minimum_ms": 13.2083,
+      "maximum_ms": 45.4095,
+      "displayed_record_count": 3297,
+      "not_displayed_record_count": 0,
+      "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+      "qualification": "Native DLAA4, Star Junction close-signal scene; on-foot Niko/siren disabled, requested21:00 clear; one observation, no matched regression or optimization verdict",
+      "foreground": {
+        "samples": 599,
+        "maximum_gap_seconds": 0.101203,
+        "sum_gaps_seconds": 60.059227
+      },
+      "pose": {
+        "view": 0.0,
+        "projection": 0.0006172840076033026,
+        "player_position": 0.0
+      },
+      "csv_sha256": "3b5dd3cdc5267b5524d07709323c9dbe4ef3db38dab79e81b586f237dd60a9b1"
+    },
+    {
+      "siren": true,
+      "pid": 34732,
+      "swapchain": "0x000000004f4fc8e0",
+      "runtime": "DXGI",
+      "rows": 3535,
+      "valid_interval_rows": 3535,
+      "invalid_interval_indices": [],
+      "endpoint_span_seconds": 59.945135,
+      "endpoint_timestamp_column": "TimeInSeconds",
+      "endpoint_timestamp_unit": "seconds",
+      "summed_valid_intervals_seconds": 59.963043400000004,
+      "average_present_fps": 58.95297836066806,
+      "mean_ms": 16.962671400282886,
+      "median_ms": 16.663,
+      "p95_ms": 20.609,
+      "p99_ms": 25.9393,
+      "percentile_method": "sorted[floor((n-1)*p)]",
+      "one_percent_low_fps": 34.268149411415976,
+      "one_percent_slowest_count": 36,
+      "minimum_ms": 12.5774,
+      "maximum_ms": 41.6737,
+      "displayed_record_count": 3535,
+      "not_displayed_record_count": 0,
+      "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+      "qualification": "Native DLAA4, Star Junction close-signal scene; on-foot Niko/siren enabled, requested21:00 clear; one observation, no matched regression or optimization verdict",
+      "foreground": {
+        "samples": 599,
+        "maximum_gap_seconds": 0.101086,
+        "sum_gaps_seconds": 60.065521
+      },
+      "pose": {
+        "view": 0.0,
+        "projection": 0.0,
+        "player_position": 0.0
+      },
+      "csv_sha256": "c1cea394de5319756332cf06ed46d1006e6daa15661194d49467c86b301ae29c"
+    }
+  ],
+  "subsequent_rebuild": {
+    "asi_sha256": "446bf6879995987f6c2215ac26dce8473c9878b6d8b089acf64b72575076ad5d",
+    "pdb_sha256": "bc7ca6b29687c2acd3d7e1370585bacfb2d8269bef41be5bce4a0a0b5f60d32b",
+    "runtime_tested": false,
+    "note": "Full rebuild after restoring original CMake EOL; package uses preserved runtime-tested artifact, no byte-reproducibility claim"
+  },
+  "unchanged": [
+    "Native map allocation and resource ownership",
+    "Both supplemental fallback consumers",
+    "Complete modern receiver418",
+    "Legacy routing and licenses"
+  ],
+  "remaining": [
+    "Foreground NPC/object flicker",
+    "Approach/departure fade qualification",
+    "Broader police and dense-traffic coverage",
+    "Highway cutoff",
+    "Westminster tunnel",
+    "Bahama Mamas halos/stage lights",
+    "Public-release matched performance and broad legacy runtime qualification"
+  ]
+}
