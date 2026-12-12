@@ -1,5 +1,14 @@
 # Modern FusionFix compatibility investigation
 
+Current416 qualification is recorded in [the cache report](modern-cache416.md).
+
+| Configuration | Current evidence | Distribution boundary |
+| --- | --- | --- |
+| CE1.2.0.59 + pinned official e9475a7 Actions build + DXVK/Vulkan + native DLAA |Combined416 initializes; native DLAA and bounded23:00 signal replay checked. General fade/coverage and full scene/performance qualification incomplete. |Separate development playtest, not a qualified release. |
+| Accepted2.1.0/candidate389 + preserved official FF5.1.2 stack |Existing qualified production baseline preserved; no matched current benchmark yet. |Keep its accepted package and rollback. |
+| Older recognized FusionFix layouts |Legacy routing retained; offline contract/guard tests do not establish fresh runtime parity. |Do not mix modern shader overlays into legacy installs or claim universal compatibility. |
+| Native DLAA together with external DLSS-IV |Not qualified; external provider disabled only in the isolated native-AA tests. |One verified provider in the current test stack. |
+
 Development branch: `compatibility/ff-e9475a7`. Production remains accepted
 2.1.0/candidate389. This branch is incomplete and must not be installed as a
 release. The target below is an Actions build, not a newer official stable release.
@@ -19,8 +28,9 @@ release. The target below is an Actions build, not a newer official stable relea
 
 The forensic nightshadows and temporal source copies match the pinned source
 bytes. The cached Git trees response's `sha` identifies its requested commit;
-it is not a second, contradictory tree identity. The stable release API still
-identifies v5.1.2. Keep the two compatibility lanes separate.
+it is not a second, contradictory tree identity. The original stable-release API
+snapshot identified v5.1.2; this is not a current latest-release claim. Keep the
+two compatibility lanes separate.
 
 ## Hook and resource ownership
 

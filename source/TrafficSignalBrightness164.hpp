@@ -10,8 +10,11 @@ namespace traffic_signal {
 template<class Registry,class Identity>
 bool ApplySignalSpill164(Registry& registry,uint32_t index,Identity current,
  uint32_t frame,uint32_t caller,uint32_t phase,bool collision,uint32_t* args,
- const float* rgb) noexcept {
+ const float* rgb,bool modernCache414=false) noexcept {
  if(!registry.Apply(index,current,frame,caller,args[2],phase,collision,args[3],args[16]))return false;
+ // Publish static-cache eligibility at the authenticated producer, before
+ // native submission consumes the packet; the queued validator can withdraw it.
+ if(modernCache414)args[3]|=2u;
  const float intensity=std::bit_cast<float>(args[8]);
  if(!rgb||!std::isfinite(intensity)||intensity<=0)return true;
  bool emission=false;

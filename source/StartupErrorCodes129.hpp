@@ -2,7 +2,7 @@
 #include <array>
 #include <string_view>
 namespace startup_conflict129 {
-inline constexpr std::array<std::string_view,473> KnownStartupErrors129{{
+inline constexpr std::array<std::string_view,479> KnownStartupErrors129{{
  "FusionFix_callback_code_changed",
  "FusionFix_code_modified",
  "activation_incomplete",
@@ -259,6 +259,12 @@ inline constexpr std::array<std::string_view,473> KnownStartupErrors129{{
  "modern_atlas397_live_layout_changed",
  "modern_atlas397_module_or_state_mismatch",
  "modern_atlas397_repeated_bindings_disagree",
+ "modern_cache413_consumer_changed",
+ "modern_cache413_cut_bindings_disagree",
+ "modern_cache413_data_binding_invalid",
+ "modern_cache413_fade_binding_invalid",
+ "modern_cache413_preparation_order",
+ "modern_cache413_priority_bindings_disagree",
  "modern_manager399_binding_outside_image",
  "modern_manager399_hook_changed_during_read",
  "modern_manager399_installed_hook_missing",

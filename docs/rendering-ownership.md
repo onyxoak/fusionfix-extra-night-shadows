@@ -7,7 +7,8 @@ merely because upstream has a similarly named option.
 
 | Operation | Intended owner | Integration requirement |
 | --- | --- | --- |
-| Native atlas/resources, allocation, eviction, cache and map fades | FusionFix | Submit validated additional sources to its manager; do not install the legacy allocator/comparator/cache hooks alongside it. |
+| Native atlas/resources, allocation, eviction and live-overlay fades | FusionFix | Submit validated additional sources to its manager; do not install the legacy allocator/comparator/cache hooks alongside it. |
+| Additional model-light static-cache continuity | Liberty's Shadows policy through the native manager | Preserve a freshly validated, uncontested resident cache through live-slot changes. Ordinary native lights, real cache contention and cut recovery stay upstream. No additional allocator or map is installed. |
 | Ordinary native headlight/streetlight pass | FusionFix | Preserve its projection, filtering, render states and source lifetimes. Avoid a duplicate illuminating or shadow submission. |
 | Native TAA/DLAA and motion-vector programs | FusionFix | Preserve upstream programs/bindings and let its supported backend resolve AA. |
 | Additional eligible model/fixture, traffic, emergency and tail sources | Liberty's Shadows | Preserve identity, animation, eligibility and intentional colour/attenuation. Route them through the native manager where it can represent them. |
@@ -24,7 +25,9 @@ prove that every domain is free of overlap or missing work.
 
 Current playtesting reports missing police-lightbar shadows, missing or delayed
 traffic/neon shadows, rapid fade cycling and some plaza geometry artifacts.
-These are unresolved regressions. Other interior scenes were reported improved
+These remain incompletely qualified.416 improves a bounded retained-cache case;
+close signal coverage and a low-speed occupied-police sequence were checked.
+See [the current cache report](modern-cache416.md). Other interior scenes were reported improved
 by the user. A bounded performance gain cannot count as acceptance if required
 shadows disappeared or coverage decreased.
 

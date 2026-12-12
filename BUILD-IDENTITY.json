@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 412,
-  "status": "Development: stable additional model identities, native cache eligibility and additional source priority adapter. Stationary occupied-police shadow retained across172 sampled frames; general fade/capacity and scene/performance qualification unresolved. Production unchanged.",
-  "asi_sha256": "1640d5b13111e5a14279ec950c341d3b2acf16531aef58c7d2d67a40c0ac7de6",
-  "pdb_sha256": "f71fda02d8493e0ee2b6fb1d1b898ea8be6039b7283cfd9b8fe185c128ed28b5",
+  "candidate": 416,
+  "status": "Development416: earlier modern source/cache publication and independent validated static-cache continuity. Bounded retained-cache, close-signal and police-drive results improved; general live fading and full release qualification unresolved. Production unchanged.",
+  "asi_sha256": "58e807d437edf1aa6646aa02ed6d2203033bd32934698914220db9ae2ceb55dc",
+  "pdb_sha256": "805d422ab294f81538b2b07349ff24fb4a751c3b16fe63da4681e43237420613",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "232 distinct offline checks:228 current CTest,3 current fresh-directory cases,1 retained unchanged410 GPU shader-math check. Full source/test build completed.",
-  "binary_build_log_label": "protected412c",
+  "regressions": "236 distinct offline checks:232 current cases,3 current fresh-directory cases and1 retained unchanged GPU shader-math check. Full source/test build completed.",
+  "binary_build_log_label": "all416",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 412,
+  "maintenance_checkpoint": 416,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -26,5 +26,6 @@
   "runtime407_followup": "docs/modern-menu407.md",
   "scene408_compiled_sha256": "48aa82122e0942ac7f15ed1a39fbc2fc28e134a2733d76d50d34cc8e9f9d0bb2",
   "scene408_runtime_verified": true,
-  "runtime412_followup": "docs/modern-source412.md"
+  "runtime412_followup": "docs/modern-source412.md",
+  "runtime416_followup": "docs/modern-cache416.md"
 }

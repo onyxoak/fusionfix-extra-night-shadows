@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development412: bounded occupied-police improvement; general fade and full compatibility/scene/performance qualification unresolved",
+  "status": "Development416: bounded static-cache continuity improvement; general live fading and full release qualification unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2778,
-      "sha256": "8d7afe552344f6221942455ac884fe6d9312b06d2e38c675b6479579679d03b4"
+      "bytes": 2813,
+      "sha256": "2d5509fa79bfed9ae55f7885a323eecfe09c305d519954a0881657f5f580dc6c"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 2915,
-      "sha256": "dd8b8c06407d486fd4b8c36568bab9cbbea7df82cd2c8e8e314751767d4bbe44"
+      "bytes": 3524,
+      "sha256": "c06983a55e07aadda5eb3f7ec372a902ea16e55ef590871ced558b9523195f39"
     },
     {
       "path": "CHANGELOG.md",
@@ -109,9 +109,14 @@
       "sha256": "868992f90b61f41ebd227e2ecbe2e09c90dc67367abc3163053a2945cc1151ba"
     },
     {
+      "path": "docs/cache-continuity413-experiment.md",
+      "bytes": 2900,
+      "sha256": "9aa360e70521e417e33bcd62105d494f9aa05382ec8e26ac266b1103b585865f"
+    },
+    {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 11895,
-      "sha256": "e9b5cc745e922136313d12ae191f81cbf7b15814c07493ca2d7f0d7cbaf1b16a"
+      "bytes": 13000,
+      "sha256": "39eb72c9cbdf42063b22d8c51e9d2996d48fb9d6e63250ee946aba7186233803"
     },
     {
       "path": "docs/control-startup399.md",
@@ -127,6 +132,31 @@
       "path": "docs/maintenance-390.md",
       "bytes": 6037,
       "sha256": "367ef5d5a962789b9a89963aa2c7a395b0819f531719c86c29dbe4768a4bb35f"
+    },
+    {
+      "path": "docs/media/cache415-moving.jpg",
+      "bytes": 584780,
+      "sha256": "39bf7d4395bd1fae08dd717bce183e33ca8baa410eeb53f161b06dec306aa724"
+    },
+    {
+      "path": "docs/media/cache415-stationary.jpg",
+      "bytes": 427556,
+      "sha256": "cdfa2ee83882122df8829508a8161e41777a99b83fc9b1ade7f69b41ff9e8066"
+    },
+    {
+      "path": "docs/media/performance415-21.jpg",
+      "bytes": 68432,
+      "sha256": "6c699253c177624e95882de1c81c52f7b57a640368dd158238b3a25ad8462f73"
+    },
+    {
+      "path": "docs/media/traffic416-exact.jpg",
+      "bytes": 482346,
+      "sha256": "a21212f3edc58f9335a2db15a789e2028786bb11b982c7a439baba9a22ea9850"
+    },
+    {
+      "path": "docs/modern-cache416.md",
+      "bytes": 6802,
+      "sha256": "abccb86d8b7206a6ececea9d4dff0a48ec6b3b2989ccce59fa2e8df966d4432d"
     },
     {
       "path": "docs/modern-combined403.md",
@@ -169,6 +199,11 @@
       "sha256": "eb843d0166b52a63706927982dc4e20ecebcd62d46e1202513513dd16d0f4498"
     },
     {
+      "path": "docs/modern416-results.json",
+      "bytes": 2722,
+      "sha256": "465b55d0241cb8ba2dd22516268aaff25998335c10086515d6ca6fb628dc32f3"
+    },
+    {
       "path": "docs/native-atlas397.md",
       "bytes": 3084,
       "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
@@ -205,8 +240,8 @@
     },
     {
       "path": "docs/rendering-ownership.md",
-      "bytes": 3244,
-      "sha256": "7222073099ab32c9391ba7ef5abd93bbb70ee60066c0b42c15924ca0903f7287"
+      "bytes": 3735,
+      "sha256": "e7b4c84ff44b77c42db52471dfbcbc61691d4dd68cfa766b57956f98a4b675b4"
     },
     {
       "path": "docs/submission394.md",
@@ -3135,8 +3170,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 67994,
-      "sha256": "af7e39bdcffd3bc6e1c5dd06e2b01c9614eaca8f3811d43777495553b7548f57"
+      "bytes": 70069,
+      "sha256": "b689a07cf34e376dda228819dce7220d998dbcde7dd36dbf25ba9eccaba6ec76"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3337,6 +3372,16 @@
       "path": "source/FusionBackendLease130.hpp",
       "bytes": 3252,
       "sha256": "f94d36bfe9f18a96b8f32817ef8f23b1314e4a27956939706439d16620c6ddd4"
+    },
+    {
+      "path": "source/FusionCacheContinuity413.hpp",
+      "bytes": 2077,
+      "sha256": "61b16054ed8b0393c1d9443b08a8e1cf1899b58499c722ad437dc64c2bc1d0ca"
+    },
+    {
+      "path": "source/FusionCachePatterns413.hpp",
+      "bytes": 1899,
+      "sha256": "bdc10e192aca4efcc52edfaa876e35034ef3cb4e5176409f1368768e9f818a57"
     },
     {
       "path": "source/FusionCopyPattern403.hpp",
@@ -3655,8 +3700,8 @@
     },
     {
       "path": "source/ModelProjectionOwnership409.hpp",
-      "bytes": 745,
-      "sha256": "d4aacdf7ede0f9f4fc803fe6e5b198edc805d0d980d6810198c217e4933f573d"
+      "bytes": 1160,
+      "sha256": "cbbbf26d8cada9ff0d6ad4635ec034d84486df49fac9f54d85fadb2facf36062"
     },
     {
       "path": "source/ModelQueuedScratch59Runtime.inc",
@@ -3684,9 +3729,19 @@
       "sha256": "ee579729e48e3fe78489e0e9ed7f8c3765c11f892518b15b514b5168e0384616"
     },
     {
+      "path": "source/ModernCacheContinuity413.hpp",
+      "bytes": 2836,
+      "sha256": "5bf0d23228cadd7bd1a4a3eebb8d22903ca2b8eb2525e596b987e42dc7571076"
+    },
+    {
+      "path": "source/ModernCacheContinuity413Runtime.inc",
+      "bytes": 6459,
+      "sha256": "50aac5034b81a37f312efc48aed69f24645ed54162a966ea18ca96a1f2d116ff"
+    },
+    {
       "path": "source/ModernManager401Runtime.inc",
-      "bytes": 2894,
-      "sha256": "039649ecc6305aeaa7aed397d991b9353566218aba0085b5bf4d96954a47817d"
+      "bytes": 2972,
+      "sha256": "fd294eaeb3832299a896e4b62f34b33e6c36601f8963263e32644c3096566a94"
     },
     {
       "path": "source/ModernModelBridge404Runtime.inc",
@@ -3700,8 +3755,8 @@
     },
     {
       "path": "source/ModernPriority411Runtime.inc",
-      "bytes": 3402,
-      "sha256": "cc1f228ce12dc06dcd70b8b6c006296bc017f7892d0aac65cfb59696525f9f91"
+      "bytes": 3737,
+      "sha256": "b56605533619bb1aa55eb87ef920b2b75f545aff09158f71fb5372c767dac9d1"
     },
     {
       "path": "source/ModernPriorityWeight411.hpp",
@@ -3710,8 +3765,8 @@
     },
     {
       "path": "source/ModernSourceCache410.hpp",
-      "bytes": 545,
-      "sha256": "72f1a4df3a47a9a6ed85ff585160cc0141a9ddb5b5faa83e013c766596617546"
+      "bytes": 626,
+      "sha256": "1a6478b569ce59eed0e55a58f70b94f03691b85a583215571a6151dcb030ebce"
     },
     {
       "path": "source/ModernSourceCache410Runtime.inc",
@@ -4010,8 +4065,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 18718,
-      "sha256": "d032a9d7f62e961e1d6faac52fbce5b70f4f0759ee415128343764ffb83bb961"
+      "bytes": 18970,
+      "sha256": "e60e9dfd571d44012b73bcd650a9944d91d13fb9c52a8cd6ed565e6d4a96bd05"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -4040,8 +4095,8 @@
     },
     {
       "path": "source/TrafficSignalBrightness164.hpp",
-      "bytes": 1100,
-      "sha256": "d73d18b1ce88f462fe5e80aa3ec11c66ca33f84f0adf3962f68668a3d22e9d6d"
+      "bytes": 1314,
+      "sha256": "5360780c1661816fc29985c9c8ebc6fb38d2eb5275664f1c7b6d9ed3e3fb2cfa"
     },
     {
       "path": "source/TrafficSignalDistanceGate.hpp",
@@ -4980,8 +5035,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 114199,
-      "sha256": "ac33620dede3fb185160cd306c92bdc3dc79ee953b6d4614edad4b33022f95b9"
+      "bytes": 114246,
+      "sha256": "7b81d999494b808433be956ff7fefb6721d31c78cb0868ff9ecf6116227d1db8"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5695,8 +5750,8 @@
     },
     {
       "path": "source/tests/model-projection-ownership409-tests.cpp",
-      "bytes": 2639,
-      "sha256": "57984a9202a28963b6b3d506b79b214099b7830982722e36926a0be58fc7e018"
+      "bytes": 2655,
+      "sha256": "7d52a70bafe39cd14523e5b55592c0c38ebf91f51dfda23625c1a96ab3b9b4c4"
     },
     {
       "path": "source/tests/model-publish143-reference.inc",
@@ -5717,6 +5772,16 @@
       "path": "source/tests/model-retirement389-tests.cpp",
       "bytes": 2454,
       "sha256": "df1ea4b3c7ebe92d369704d415e39db21e3c760bc2b691aa5f57474b3fe6dbcb"
+    },
+    {
+      "path": "source/tests/modern-cache-continuity413-runtime-tests.cpp",
+      "bytes": 5008,
+      "sha256": "a9578abe7a8eb2f3cb8c08d836337acb536662721e3795ef30f991b154189648"
+    },
+    {
+      "path": "source/tests/modern-cache-continuity413-tests.cpp",
+      "bytes": 2959,
+      "sha256": "595e53d19072a9ac7be5d0baac6941cfc004bf8e147136d444444df65eb9bf75"
     },
     {
       "path": "source/tests/modern-manager401-tests.cpp",
@@ -5747,6 +5812,11 @@
       "path": "source/tests/modern-source-cache410-tests.cpp",
       "bytes": 1294,
       "sha256": "f2531a0821103fa37fcfaadf6c98cc918005edf12316d447a9dced826a6fddc7"
+    },
+    {
+      "path": "source/tests/modern-source-publication414-tests.cpp",
+      "bytes": 2090,
+      "sha256": "ad4145120257756bb755096ced258c50b6bcbfe68bd6a763e9970d050b5934db"
     },
     {
       "path": "source/tests/modern-submission-flow394-tests.cpp",
@@ -6475,8 +6545,8 @@
     },
     {
       "path": "source/traffic-signal-observer.inc",
-      "bytes": 34518,
-      "sha256": "98b9382d9ef3b795112212fa9b4572b67e9f4c04ce23c1ebec4ca2aa2d41cd83"
+      "bytes": 34587,
+      "sha256": "93507e6982e228c236f55180aa284bf5fed03285f6bcf80f22ca775cdee89121"
     },
     {
       "path": "source/vendor/MrBulkinAleksey/ORIGIN.txt",
@@ -6647,6 +6717,11 @@
       "path": "tools/compatibility/TestAppend391.py",
       "bytes": 2071,
       "sha256": "199ca439dd57ca52ddb482a0df84ea44c84ab884f07193c9aa795ec3e1449351"
+    },
+    {
+      "path": "tools/compatibility/TestCacheContinuity413.cpp",
+      "bytes": 1949,
+      "sha256": "0892930adac6f6315e62aee58b39dfdf2eb90c2f1210623f133ab2931b10cd00"
     },
     {
       "path": "tools/compatibility/TestFusionCfg394.py",

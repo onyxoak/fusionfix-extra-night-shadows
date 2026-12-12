@@ -610,8 +610,9 @@ uintptr_t LightCasterOwner(uintptr_t key) noexcept {
  return beam?beam:TailLight20::CasterOwner(key);
 }
 #include "ModernOwners396Runtime.inc"
-#include "ModernPriority411Runtime.inc"
 #include "ModernAtlas397Runtime.inc"
+#include "ModernCacheContinuity413Runtime.inc"
+#include "ModernPriority411Runtime.inc"
 #include "ModernManager401Runtime.inc"
 void ModernBackend402::Poll() noexcept {
  if(!modernBackend402||GetTickCount()-lastRead<1000)return;

@@ -1,0 +1,73 @@
+{
+  "candidate": 416,
+  "asi_sha256": "58e807d437edf1aa6646aa02ed6d2203033bd32934698914220db9ae2ceb55dc",
+  "source_revision_pin": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "release_qualified": false,
+  "rendering_changes": {
+    "source_publication414": true,
+    "independent_private_static_cache_continuity415": true,
+    "owner_thread_guard416": true,
+    "additional_live_capacity": false
+  },
+  "offline_checks": {
+    "distinct": 236,
+    "current": 232,
+    "fresh_directory": 3,
+    "unchanged_gpu_retained": 1
+  },
+  "runtime416": {
+    "scene": "Star Junction close signal,23:00 clear",
+    "samples": 164,
+    "signal_input": 164,
+    "signal_live_slot": 164,
+    "signal_cache": 164,
+    "signal_live_fade_min": 0,
+    "signal_live_fade_max": 0,
+    "actual_view_delta": 0,
+    "player_position_delta": 0,
+    "native_dlaa_successful_samples": 30,
+    "native_dlaa_samples": 30,
+    "first_nonmatching_pose_capture_rejected": true,
+    "general_live_fade_fixed": false
+  },
+  "performance415": {
+    "conditions": "21:00 clear,traffic100,1440p uncapped,High,Logging0,nativeDLAA",
+    "metrics": {
+      "runtime": "DXGI",
+      "rows": 3622,
+      "valid_interval_rows": 3622,
+      "invalid_interval_indices": [],
+      "endpoint_span_seconds": 59.9526666,
+      "endpoint_timestamp_column": "TimeInSeconds",
+      "endpoint_timestamp_unit": "seconds",
+      "summed_valid_intervals_seconds": 59.9754977,
+      "average_present_fps": 60.391328774250425,
+      "mean_ms": 16.558668608503588,
+      "median_ms": 16.244,
+      "p95_ms": 20.3041,
+      "p99_ms": 25.6469,
+      "percentile_method": "sorted[floor((n-1)*p)]",
+      "one_percent_low_fps": 33.72620718628907,
+      "one_percent_slowest_count": 37,
+      "minimum_ms": 10.9982,
+      "maximum_ms": 44.246,
+      "displayed_record_count": 3622,
+      "not_displayed_record_count": 0,
+      "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+      "qualification": "Native DLAA4, Star Junction occupied-police scene, requested21:00 clear; one observation, no matched regression or optimization verdict"
+    },
+    "matched_public_comparison": false,
+    "optimization_gain_established": false,
+    "csv_sha256": "41152ef302f7414f659d7f204d8da0cc0956e1ecfda1c67880e35e5635f0f51d"
+  },
+  "remaining": [
+    "general live fade cycling",
+    "dense light coverage and signal/neon approach range",
+    "highway cutoff",
+    "Westminster tunnel",
+    "Bahama Mamas stage and halos",
+    "night-state readout",
+    "matched public-release geometry/performance parity",
+    "broad legacy runtime qualification"
+  ]
+}

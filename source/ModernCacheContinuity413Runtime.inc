@@ -1,0 +1,99 @@
+#include "ModernCacheContinuity413.hpp"
+#include "FusionCacheContinuity413.hpp"
+#include <chrono>
+namespace ModernCache413 {
+fusion_cache413::Bindings bindings;
+modern_cache413::Policy policy;
+uint32_t seenFrame{};bool prepared{},pending{},warm=true;
+uint64_t resourceEpoch{};
+std::chrono::steady_clock::time_point last{};
+model_light20::Registry<>::Lifetime389 lifetime{};
+std::atomic<uint32_t> admitted{},retained{},refused{};
+// Exact upstream ShadowPriorities layout, admitted through all four native
+// references and the complete validated helper. Never copied from an owner.
+struct Priorities {
+ uint32_t frame;float waiting,cached[16];
+ uint32_t ids[1024];float values[1024],cone[1024],tangents[1024][3];
+ bool spot[1024],dynamic[1024],staticGeometry[1024];int cache[1024];
+};
+static_assert(sizeof(Priorities)==0x7c48&&offsetof(Priorities,values)==0x1048&&offsetof(Priorities,cache)==0x6c48);
+const Priorities& Table() noexcept {return *reinterpret_cast<const Priorities*>(ff+bindings.priorities);}
+int Find(const Priorities& table,uint32_t key) noexcept {
+ for(uint32_t probe=0;probe<1024;++probe){const auto i=(key*2654435761u+probe)%1024;
+  if(table.ids[i]==key)return int(i);if(!table.ids[i])break;
+ }return -1;
+}
+bool CacheKey(int index,uint32_t key) noexcept {
+ if(index<0||index>=16||!key)return false;
+ uint32_t cache{},actual{};
+ return ModernAtlas397::metadataAdmitted&&Liberty20::Copy(ff+ModernAtlas397::bindings.cache,&cache,4)&&cache&&cache==ModernAtlas397::snapshot.cacheAddress&&
+  Liberty20::Copy(uintptr_t(cache)+uint32_t(index)*0x100+0xe0,&actual,4)&&actual==key&&
+  reinterpret_cast<const uint32_t*>(ff+bindings.owners)[index]==key;
+}
+void Before() noexcept {
+ if(GetCurrentThreadId()!=ModernOwners396::ownerThread)return;
+ pending=false;
+ if(!prepared||!ModernAtlas397::metadataAdmitted||!CShadows::pFrameCounter)return;
+ const auto frame=*CShadows::pFrameCounter;if(frame==seenFrame)return;seenFrame=frame;
+ if(resourceEpoch!=ModernAtlas397::resourceEpoch){policy.Clear();warm=true;resourceEpoch=ModernAtlas397::resourceEpoch;}
+ const auto now=std::chrono::steady_clock::now();
+ const float seconds=last.time_since_epoch().count()?std::chrono::duration<float>(now-last).count():1.f/60.f;last=now;
+ policy.Begin(frame);
+ // 415: track the actual native resource separately from source admission.
+ // Native bank rotation or a transient failed owner read must not restart a
+ // retained map's arrival envelope. New/retired owners still require every
+ // fresh validator below before either a fade write or priority retention.
+ uint32_t residentCache{};
+ if(Liberty20::Copy(ff+ModernAtlas397::bindings.cache,&residentCache,4)&&residentCache==ModernAtlas397::snapshot.cacheAddress){
+  for(uint32_t index=0;index<16;++index){uint32_t key{};
+   if(Liberty20::Copy(uintptr_t(residentCache)+index*0x100+0xe0,&key,4)&&key)policy.KeepResident(key);
+  }
+ }
+ // Leave both the prepared cut and its one-frame recovery entirely upstream.
+ if(*reinterpret_cast<const bool*>(ff+bindings.haveCut)&&uint32_t(frame-*reinterpret_cast<const uint32_t*>(ff+bindings.cutFrame))<=1){policy.Clear();warm=true;return;}
+ const auto& table=Table();if(uint32_t(frame-table.frame)!=1)return;
+ lifetime=ModelLightShadow20::registry.BeginLifetime389();if(!lifetime.valid)return;
+ const auto* bank=PlayerShadowAllocation::CurrentLights();const auto count=PlayerShadowAllocation::CurrentCount();
+ if(!bank||count>640)return;
+ for(uint32_t n=0;n<count;++n){const auto& light=bank[n];const auto key=uint32_t(light.mCastShadows);const auto index=light.mShadowCacheIndex;
+  if((light.mFlags&6u)!=6u||!ModelLightShadow20::registry.Contains(key)||index<0||index>=16||policy.Find(key,index))continue;
+  const int at=Find(table,key);
+  if(at<0||table.cache[at]!=index||!table.staticGeometry[at]||!CacheKey(index,key)||
+     !ModelLightShadow20::CurrentOwner396(key,frame)||!ModelLightShadow20::registry.Current389(lifetime))continue;
+  const auto initial=warm?reinterpret_cast<const float*>(ff+bindings.fades)[index]:1.f;
+  if(policy.Admit(index,key,table.values[at],table.waiting,seconds,initial))++admitted;
+ }
+ warm=false;
+ pending=true;
+}
+void After() noexcept {
+ if(GetCurrentThreadId()!=ModernOwners396::ownerThread)return;
+ if(!pending)return;pending=false;
+ if(!prepared||!ModernAtlas397::metadataAdmitted||resourceEpoch!=ModernAtlas397::resourceEpoch||!CShadows::pFrameCounter||policy.frame!=*CShadows::pFrameCounter||!ModelLightShadow20::registry.Current389(lifetime))return;
+ auto* fades=reinterpret_cast<float*>(ff+bindings.fades);
+ for(const auto& p:policy.protectedEntries)if(p.key){
+  if(!CacheKey(p.index,p.key)){++refused;continue;}
+  // Only this validated static cache entry's published fade is adapted. Its
+  // live overlay keeps the complete upstream fade, selection and caster path.
+  fades[p.index]=p.fade;
+ }
+}
+float Retain(const rage::CLightSource* light,float native) noexcept {
+ if(!prepared||!ModernAtlas397::metadataAdmitted||resourceEpoch!=ModernAtlas397::resourceEpoch||!light||!CShadows::pFrameCounter||policy.frame!=*CShadows::pFrameCounter||GetCurrentThreadId()!=ModernOwners396::ownerThread)return native;
+ const auto* bank=PlayerShadowAllocation::CurrentLights();const auto count=PlayerShadowAllocation::CurrentCount();
+ const auto atLight=reinterpret_cast<uintptr_t>(light),base=reinterpret_cast<uintptr_t>(bank);
+ if(!bank||count>640||atLight<base||uint64_t(atLight-base)>=uint64_t(count)*sizeof(*light)||(atLight-base)%sizeof(*light))return native;
+ const auto index=light->mShadowCacheIndex;const auto key=uint32_t(light->mCastShadows);
+ if(!policy.Find(key,index)||!ModelLightShadow20::registry.Current389(lifetime)||!CacheKey(index,key))return native;
+ const auto* entry=ModelLightShadow20::registry.Lookup(key);if(!entry||!entry->active)return native;
+ const auto& table=Table();const auto at=Find(table,key);
+ if(at<0||table.frame!=policy.frame||table.cache[at]!=index)return native;
+ const auto value=policy.Retain(key,index,table.values[at],native);if(value!=native)++retained;return value;
+}
+void PrepareBindings(const pe::Image& image,const fusion_priority411::Bindings& priority){
+ Require(!prepared,"modern_cache413_preparation_order");
+ bindings=fusion_cache413::Discover(image,priority);
+ fusion_cache413::ValidateLive(image,bindings,[](uint32_t at,size_t n){return ReadMemory(at,n);});prepared=true;
+}
+void Close() noexcept {prepared=false;pending=false;warm=true;seenFrame=0;resourceEpoch=0;policy.Clear();last={};}
+}

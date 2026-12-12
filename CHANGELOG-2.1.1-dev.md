@@ -2,6 +2,15 @@
 
 Development preview; not a qualified public release.
 
+- Publish modern model/signal cache eligibility at authenticated source
+  submission, retaining queued lifetime validation and legacy behavior.
+- Preserve a valid, uncontested additional model light's static-cache fade
+  through live-slot changes and temporary submission gaps. Bounded night
+  testing improved steady cached scenery; general live fade cycling remains.
+- Confirmed occupied-police coverage during a low-speed drive and a close
+  traffic-signal shadow scene. These bounded checks do not establish citywide
+  feature/range parity. See [cache continuity qualification](docs/modern-cache416.md).
+
 - Added a guarded integration for the pinned modern FusionFix renderer, with
   upstream ownership of native shadow allocation, caching and fading.
 - Adapted additional model-light submission to FusionFix's wrapper and GTA IV's

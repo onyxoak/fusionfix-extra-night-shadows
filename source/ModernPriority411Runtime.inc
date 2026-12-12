@@ -30,21 +30,27 @@ modern_priority411::Source Source(const rage::CLightSource* light,float& squared
 }
 float __cdecl Priority(const rage::CLightSource* light,float distance) {
  float adjusted=distance;
- if(enabled.load(std::memory_order_acquire)&&addonActive.load(std::memory_order_acquire)){
+ const bool active=enabled.load(std::memory_order_acquire)&&addonActive.load(std::memory_order_acquire);
+ if(active){
   const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
+  ModernCache413::Before();
   float squared{};const auto kind=Source(light,squared);adjusted=modern_priority411::Distance(distance,kind,squared);
   if(adjusted!=distance){if(kind==modern_priority411::Source::Emergency||kind==modern_priority411::Source::OccupiedEmergency)++emergency;else if(kind==modern_priority411::Source::Signal)++signals;}
  }
  // Exactly one upstream priority calculation. Its NoteShadowPriority sees the
  // same adjusted input as allocation, so native fades and handovers agree.
- return hook.ccall<float>(light,adjusted);
+ const auto result=hook.ccall<float>(light,adjusted);
+ if(!active)return result;
+ const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
+ ModernCache413::After();return ModernCache413::Retain(light,result);
 }
 void PrepareHooks(const pe::Image& image){
  Require(!hook&&ModernOwners396::prepared,"modern_priority411_preparation_order");
  bindings=fusion_priority411::Discover(image);
  fusion_priority411::ValidateLive(image,bindings,[](uint32_t at,size_t n){return ReadMemory(at,n);});
+ ModernCache413::PrepareBindings(image,bindings);
  Prepare(hook,ff+bindings.priority,Priority);
 }
 bool Enable(){if(!hook||!ModernOwners396::enabled.load(std::memory_order_acquire)||!hook.enable())return false;enabled=true;return true;}
-void Close(){enabled=false;if(hook)(void)hook.disable();}
+void Close(){enabled=false;if(hook)(void)hook.disable();ModernCache413::Close();}
 }

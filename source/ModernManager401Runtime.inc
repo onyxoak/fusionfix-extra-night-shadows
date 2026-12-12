@@ -1,4 +1,5 @@
-// Modern manager bridge: upstream exclusively owns allocation/eviction/fading.
+// Modern manager bridge: upstream owns allocation, eviction and live fading.
+// The separate private-cache adapter preserves eligible static-map continuity.
 // Additional source emission and both fallback consumers retain their own work.
 namespace ModernManager401 {
 fusion_manager399::Bindings bindings;
