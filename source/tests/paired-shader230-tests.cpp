@@ -22,5 +22,14 @@ int main(){
  for(size_t i=0;i<proxy.size();++i){auto changed=proxy;changed[i]=changed[i]=='a'?'b':'a';
   assert(!box_shader216::SupportsProxy(changed)&&!box_shader216::SupportsFallback(changed)&&!box_shader216::SupportsSceneryFade(changed));}
  assert(!box_shader216::SupportsProxy(proxy.substr(1))&&!box_shader216::SupportsProxy(proxy+"0"));
- std::cout<<"Exact paired fallback shader identity admits original fade and both reviewed fallback shaders; every one-character mutation, truncation and unrecognized shader remains refused.\n";
+ for(const std::string hash:{
+  "4cf3b763c727200366576d86ca3f48ef4c0aaaf898c0149836af5ba40888918a",
+  "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da"}){
+  assert(box_shader216::Modern402(hash)&&box_shader216::SupportsProxy(hash));
+  assert(box_shader216::ModernInstructionSlots418(hash)==(hash[0]=='4'?560u:561u));
+  for(size_t i=0;i<hash.size();++i){auto changed=hash;changed[i]=changed[i]=='a'?'b':'a';
+   assert(!box_shader216::Modern402(changed)&&!box_shader216::ModernInstructionSlots418(changed));}
+  assert(!box_shader216::Modern402(hash.substr(1))&&!box_shader216::Modern402(hash+"0"));
+ }
+ std::cout<<"Paired fallback identities and exact device budgets checked; mutations and unknown shaders refused.\n";
 }

@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development417: preserve native live/cache handover priority; general fading unresolved",
+  "status": "Development418: restore complete modern supplemental light-program coverage; general fading and performance qualification unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2796,
-      "sha256": "04d8e406aa7e6f1e9206cbb23ce0d376b95c22a7b5749065cd844a0cd762a619"
+      "bytes": 3000,
+      "sha256": "dd5f32accc03bf97fc3fa15f5eebcf2cb31fba930191b5a9d3b322a6a1385e66"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 3895,
-      "sha256": "e993f8d9e20214a3a22d367a1638dee79827b47e49bae434f58f9c6f12a5c6a4"
+      "bytes": 4454,
+      "sha256": "cb30021e5e4d7ae89968f8bc7c237b4a0577944da0c1ff6b88695f5a2b240cd2"
     },
     {
       "path": "CHANGELOG.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 13000,
-      "sha256": "39eb72c9cbdf42063b22d8c51e9d2996d48fb9d6e63250ee946aba7186233803"
+      "bytes": 13320,
+      "sha256": "69bcb662a6fd4d70b89cbcc2e0ca0f3c2074dc540a332f7773ca324d76c86cd6"
     },
     {
       "path": "docs/control-startup399.md",
@@ -149,6 +149,11 @@
       "sha256": "6c699253c177624e95882de1c81c52f7b57a640368dd158238b3a25ad8462f73"
     },
     {
+      "path": "docs/media/police418-moving.jpg",
+      "bytes": 504555,
+      "sha256": "414ce999e94779ee3cdde9a3bf0fac88866348ea55c81f3b8d902572b541885d"
+    },
+    {
       "path": "docs/media/traffic416-exact.jpg",
       "bytes": 482346,
       "sha256": "a21212f3edc58f9335a2db15a789e2028786bb11b982c7a439baba9a22ea9850"
@@ -159,6 +164,11 @@
       "sha256": "0f3950fdb19d6add7ffb5e2c94dc5d84b71b6ffa31710cd73601b76d8594dbf3"
     },
     {
+      "path": "docs/media/traffic418-exact.jpg",
+      "bytes": 486776,
+      "sha256": "3b2b1ba7862008bc6e8a4ab5854a35a4e9f40204531421ee208c0f049bda7e4e"
+    },
+    {
       "path": "docs/modern-cache416.md",
       "bytes": 7011,
       "sha256": "b438afb6b3cbb19c9aa5b5e17b6b3799ef821d29b38557a6b596e80d8ca4922f"
@@ -167,6 +177,11 @@
       "path": "docs/modern-combined403.md",
       "bytes": 2774,
       "sha256": "b32848d90dfd8d567a9cf4ab1b2069188f17dc21d78e2a42cd93b4f59ccb1f46"
+    },
+    {
+      "path": "docs/modern-fallback418.md",
+      "bytes": 5240,
+      "sha256": "6f94dbda6856ba5a0cd6dca531cb09a50fdcfa6ff17686af5292bf39b15b5940"
     },
     {
       "path": "docs/modern-handover417.md",
@@ -219,6 +234,11 @@
       "sha256": "ffd11fec9c1aeae7900063eadb853b5c7400629a5ab4b87794f63ef04eb5bc8c"
     },
     {
+      "path": "docs/modern418-results.json",
+      "bytes": 8138,
+      "sha256": "72f46b9dd1c7db99812cf151d8d064de72fa78f6ac1891abb5846c3de26f7588"
+    },
+    {
       "path": "docs/native-atlas397.md",
       "bytes": 3084,
       "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
@@ -255,8 +275,8 @@
     },
     {
       "path": "docs/rendering-ownership.md",
-      "bytes": 4049,
-      "sha256": "bd9a2c77fc878cf889ee4be66986ccbed81372deab7c13f5b923908b57bda60a"
+      "bytes": 4428,
+      "sha256": "73741d97224680b55528c4b53d758e24a76ad8d8e590b00f66b514b34910e5e4"
     },
     {
       "path": "docs/submission394.md",
@@ -2995,8 +3015,8 @@
     },
     {
       "path": "shader/ShaderMath278.py",
-      "bytes": 81231,
-      "sha256": "3bc5f47dc73f4e535bdae2fa3b580d108c46c53c8325abd62363b6e50e800718"
+      "bytes": 81544,
+      "sha256": "899d264b628bdcb898b4bb70996e5c702d3055af9b15b2b04ea9caa68a5a8179"
     },
     {
       "path": "shader/SharedMath278.py",
@@ -3175,8 +3195,8 @@
     },
     {
       "path": "source/BoxShaderIdentity216.hpp",
-      "bytes": 971,
-      "sha256": "0f0ec678154136e83f47de3faba73a4600820d5e5d26ae87f0aafe9dca76ba17"
+      "bytes": 1205,
+      "sha256": "1552c19a662bd706465f2b42f8fa6254d93e193c980a1e6e0208605cd97397c0"
     },
     {
       "path": "source/CHANGELOG.txt",
@@ -3980,8 +4000,8 @@
     },
     {
       "path": "source/ProxyShadows278Runtime.inc",
-      "bytes": 16110,
-      "sha256": "c8dd978c004d479964030640aa6ed0afb79044f732911a3dc26ea17acd685c40"
+      "bytes": 16162,
+      "sha256": "5e0a520842cbd8bdfe7854e375f0055a6cc1f0501e58fd6f933f8fadb12ea172"
     },
     {
       "path": "source/PublicLightingIni93.hpp",
@@ -6065,8 +6085,8 @@
     },
     {
       "path": "source/tests/paired-shader230-tests.cpp",
-      "bytes": 1867,
-      "sha256": "f8e1be6710d65c008fb945715cfa561c1d45bc9eb622d2656ecba81647da9428"
+      "bytes": 2416,
+      "sha256": "9f6f755bd4dc955b0032ee7c0b044b0e53b4030e9e0274b9218bb1ba4fcb9e87"
     },
     {
       "path": "source/tests/parallel-selection61-tests.cpp",
@@ -6719,6 +6739,11 @@
       "sha256": "3b27f4298d7c57f1a73b0c34be7a201b543c22b78517211d3c40032ee738c161"
     },
     {
+      "path": "tools/compatibility/PairFallbackReceiver418.py",
+      "bytes": 8994,
+      "sha256": "1688472bd5987d744298b18c14d990a0ead26ef252e81b9b29def7344dc640e3"
+    },
+    {
       "path": "tools/compatibility/PairReceiver402.py",
       "bytes": 2847,
       "sha256": "f74988037fe72f9bf0a9e2fcfb24b8584cff0542f0c0a2515744e224a16ddbc1"
@@ -6742,6 +6767,11 @@
       "path": "tools/compatibility/TestCacheContinuity413.cpp",
       "bytes": 1949,
       "sha256": "0892930adac6f6315e62aee58b39dfdf2eb90c2f1210623f133ab2931b10cd00"
+    },
+    {
+      "path": "tools/compatibility/TestFallbackReceiver418.py",
+      "bytes": 9187,
+      "sha256": "b854c2f5d5b9c7e29b105a191bbc17a693ca820bfb48b2c33d07295c07e463a5"
     },
     {
       "path": "tools/compatibility/TestFusionCfg394.py",
@@ -6807,6 +6837,11 @@
       "path": "tools/runtime/BuildScene394.cmd",
       "bytes": 449,
       "sha256": "89bc8d7d4b8bf7910815fa5dda6bc1634ac7fc30809c60ea8ab04cfdba1789fa"
+    },
+    {
+      "path": "tools/runtime/EncodeLightTrace418.py",
+      "bytes": 2574,
+      "sha256": "d15b5905cce641c54da70aa4a8a7020cc3dff9b3160bd5b0caed7f7802df249f"
     },
     {
       "path": "tools/runtime/LibertyScene394.ini.example",

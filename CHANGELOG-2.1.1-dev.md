@@ -60,3 +60,12 @@ shadow slots ahead of waiting lights. The bounded night replay shows shorter
 handover stalls; nearby signal shadows and native DLAA remain active. General
 fade cycling, dense coverage and full release qualification are still open.
 See docs/modern-handover417.md for evidence and limits.
+
+
+Development418 restores car/proxy fallback shader coverage across the11 light
+programs used by the public version and initializes a missing receiver-position
+input in the modern transplant. Native FusionFix lighting, projection, depth,
+TAA/DLAA and allocator remain upstream. Bounded night replay and DLAA checks
+passed; general fading and performance qualification remain open. The restored
+coverage costs work; current busy-view50.3/30.4FPS observation is below the prior
+partial receiver's58.7/33.9. See docs/modern-fallback418.md for conditions/limits.

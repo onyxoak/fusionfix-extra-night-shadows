@@ -42,3 +42,10 @@ coverage, stability and artistic appearance. Keep the rollback and attribution.
 selection and could stall fully faded slots. It has been removed; native priority
 returns are unchanged. Static-cache fade continuity remains separate. See
 [the handover report](modern-handover417.md). General fading is not fixed.
+
+
+418 restores both supplemental families across11 native light programs instead
+of only the shadowed-textured program. It preserves the native pass before the
+accepted supplemental suffix and corrects its position-reconstruction input.
+See [receiver coverage and qualification](modern-fallback418.md). General fade,
+full caster parity and performance acceptance are still open.

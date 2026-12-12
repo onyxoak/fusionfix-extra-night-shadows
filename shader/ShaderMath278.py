@@ -93,7 +93,7 @@ class Program:
                 branch = branches[0]
                 self.kernel_entries.update({branch+1:'l6',self.otherwise[branch]+1:'l7'})
 
-    def run(self, seed, entry=None, fused=False, texture_mode=0,nan_minmax_mode=0):
+    def run(self, seed, entry=None, fused=False, texture_mode=0,nan_minmax_mode=0,texture_values=None):
         # Shader registers already contain binary32 values. In particular an
         # extracted guard entry has no preceding MOV to round a Python fixture
         # literal; its copied/clamped value must subtract the same binary32
@@ -200,7 +200,11 @@ class Program:
                     samples.append((sampler, tuple(coord)))
                     x, y = coord[:2]
                     # Include constant, sloped and discontinuous depth maps.
-                    if not math.isfinite(x+y):
+                    if texture_values is not None and sampler in texture_values:
+                        fixture = texture_values[sampler]
+                        assert len(fixture)==4 and all(math.isfinite(v) for v in fixture)
+                        value = [f32(v) for v in fixture]
+                    elif not math.isfinite(x+y):
                         value = [math.nan]*4
                     elif texture_mode == 0:
                         value = [0.2, 0.3, 0.4, 0.8]

@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 417,
-  "status": "Development417: remove private cache-retention rank override that stalled fully faded live slots. Bounded replay improved; general fade cycling and full release qualification unresolved. Production unchanged.",
-  "asi_sha256": "cb0e6588f858da15fb2020d97b590f3892e4e168ad311b475701986f798cf12d",
-  "pdb_sha256": "61a8b7aea74bce28391bd1ff6d0e45e961136dd57e12f1ad30d924eac4fc3872",
+  "candidate": 418,
+  "status": "Development418: restore both supplemental fallback families across all11 established modern light programs and initialize their receiver-position input. Bounded runtime/DLAA checks passed; repeated fading, performance cost and full qualification remain open.",
+  "asi_sha256": "9898c03430ba037db500fb7bf46975185de94bca295675d11c0e88e897270d10",
+  "pdb_sha256": "413ba9d68365b2e1fc32249ee103f65795c1a1a281e6127387853775df3d9550",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "237 distinct offline checks:233 current cases,3 retained fresh-directory cases and1 retained unchanged GPU shader-math check. Focused build and actual-dispatch fixture passed.",
-  "binary_build_log_label": "417",
+  "regressions": "233 current CTests plus rerun legacy shader numerical check passed;3 unrelated fresh-directory results retained. Additional11-program CPU differential and owned-device checks passed.",
+  "binary_build_log_label": "418",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 417,
+  "maintenance_checkpoint": 418,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -28,5 +28,7 @@
   "scene408_runtime_verified": true,
   "runtime412_followup": "docs/modern-source412.md",
   "runtime416_followup": "docs/modern-cache416.md",
-  "runtime417_followup": "docs/modern-handover417.md"
+  "runtime417_followup": "docs/modern-handover417.md",
+  "runtime418_followup": "docs/modern-fallback418.md",
+  "receiver418_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da"
 }

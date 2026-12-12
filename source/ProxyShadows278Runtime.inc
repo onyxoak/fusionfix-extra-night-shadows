@@ -210,7 +210,7 @@ void PrepareHooks() noexcept {
   Require(box_shader216::SupportsProxy(shaderHash402),"proxy278_exact_paired_shader_missing");
   if(box_shader216::Modern402(shaderHash402)){
    auto* device=VehicleBoxes216::Device();D3DCAPS9 caps{};
-   Require(device&&SUCCEEDED(device->GetDeviceCaps(&caps))&&caps.PixelShaderVersion>=D3DPS_VERSION(3,0)&&caps.MaxPixelShader30InstructionSlots>=560,"modern402_receiver_device_caps_insufficient");
+   Require(device&&SUCCEEDED(device->GetDeviceCaps(&caps))&&caps.PixelShaderVersion>=D3DPS_VERSION(3,0)&&caps.MaxPixelShader30InstructionSlots>=box_shader216::ModernInstructionSlots418(shaderHash402),"modern402_receiver_device_caps_insufficient");
   }
   std::vector<proxy_input278::Region> regions;
   for(const auto& section:original->sections)regions.push_back({section.VirtualAddress,section.Misc.VirtualSize,section.Characteristics});

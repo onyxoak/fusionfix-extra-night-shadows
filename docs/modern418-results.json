@@ -1,0 +1,293 @@
+{
+  "candidate": 418,
+  "release_qualified": false,
+  "pin": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "asi_sha256": "9898c03430ba037db500fb7bf46975185de94bca295675d11c0e88e897270d10",
+  "receiver_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da",
+  "shader": {
+    "programs": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      16
+    ],
+    "other_native_programs_preserved": 51,
+    "parameters_and_techniques_identical": true,
+    "maximum_instruction_slots": 561
+  },
+  "cpu_tests": {
+    "programs": [
+      {
+        "index": 5,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 79,
+        "supplemental_rgb_changes": 96,
+        "car_only_rgb_changes": 78,
+        "proxy_only_rgb_changes": 96,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 6,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 54,
+        "supplemental_rgb_changes": 60,
+        "car_only_rgb_changes": 45,
+        "proxy_only_rgb_changes": 60,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 7,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 26,
+        "supplemental_rgb_changes": 36,
+        "car_only_rgb_changes": 32,
+        "proxy_only_rgb_changes": 36,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 8,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 10,
+        "supplemental_rgb_changes": 12,
+        "car_only_rgb_changes": 8,
+        "proxy_only_rgb_changes": 12,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 9,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 70,
+        "supplemental_rgb_changes": 70,
+        "car_only_rgb_changes": 45,
+        "proxy_only_rgb_changes": 70,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 10,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 44,
+        "supplemental_rgb_changes": 44,
+        "car_only_rgb_changes": 30,
+        "proxy_only_rgb_changes": 44,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 11,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 23,
+        "supplemental_rgb_changes": 23,
+        "car_only_rgb_changes": 16,
+        "proxy_only_rgb_changes": 23,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 13,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 81,
+        "supplemental_rgb_changes": 96,
+        "car_only_rgb_changes": 74,
+        "proxy_only_rgb_changes": 96,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 14,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 60,
+        "supplemental_rgb_changes": 60,
+        "car_only_rgb_changes": 40,
+        "proxy_only_rgb_changes": 60,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 15,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 82,
+        "supplemental_rgb_changes": 96,
+        "car_only_rgb_changes": 77,
+        "proxy_only_rgb_changes": 96,
+        "reconstruction_mutation_detected": true
+      },
+      {
+        "index": 16,
+        "neutral_cases": 96,
+        "active_cases": 96,
+        "nonzero_native_rgb": 84,
+        "supplemental_rgb_changes": 96,
+        "car_only_rgb_changes": 73,
+        "proxy_only_rgb_changes": 96,
+        "reconstruction_mutation_detected": true
+      }
+    ],
+    "runtime_verified": false,
+    "gpu_pixels_verified": false,
+    "synthetic_texture_model": true,
+    "passed": true
+  },
+  "device_tests": {
+    "programs": [
+      {
+        "index": 5,
+        "instruction_slots": 380,
+        "verified": true
+      },
+      {
+        "index": 6,
+        "instruction_slots": 385,
+        "verified": true
+      },
+      {
+        "index": 7,
+        "instruction_slots": 387,
+        "verified": true
+      },
+      {
+        "index": 8,
+        "instruction_slots": 389,
+        "verified": true
+      },
+      {
+        "index": 9,
+        "instruction_slots": 358,
+        "verified": true
+      },
+      {
+        "index": 10,
+        "instruction_slots": 364,
+        "verified": true
+      },
+      {
+        "index": 11,
+        "instruction_slots": 364,
+        "verified": true
+      },
+      {
+        "index": 13,
+        "instruction_slots": 537,
+        "verified": true
+      },
+      {
+        "index": 14,
+        "instruction_slots": 509,
+        "verified": true
+      },
+      {
+        "index": 15,
+        "instruction_slots": 412,
+        "verified": true
+      },
+      {
+        "index": 16,
+        "instruction_slots": 561,
+        "verified": true
+      }
+    ],
+    "draws": 0,
+    "presents": 0,
+    "gameplay_verified": false
+  },
+  "runtime": {
+    "close_signal": {
+      "samples": 162,
+      "input": 162,
+      "live": 162,
+      "cached": 162,
+      "native_fade_min": 0,
+      "native_fade_max": 0,
+      "actual_player_and_view_match": true,
+      "images_reviewed": true
+    },
+    "unoccupied_police": {
+      "samples": 160,
+      "positive_input": 159,
+      "live_samples": 0,
+      "status": "Unresolved native live coverage under this contention; restored fallback is separate"
+    },
+    "occupied_moving_police": {
+      "samples": 168,
+      "positive_input": 167,
+      "live_samples": 167,
+      "active_input_without_slot": 0,
+      "native_fade_min": 0,
+      "native_fade_max": 0,
+      "emitter_axis_extent_m": [
+        10.006134033203125,
+        9.906219482421875,
+        0.18645095825195312
+      ],
+      "target_speed_m_s": 6,
+      "constant_speed_verified": false,
+      "controlled_route": false,
+      "images_reviewed": true
+    },
+    "native_dlaa": {
+      "evaluations": 30,
+      "successful": 30,
+      "width": 2560,
+      "height": 1440
+    },
+    "general_fade_fixed": false
+  },
+  "performance": {
+    "conditions": "21:00 clear,traffic100,1440p uncapped,High,Logging0,nativeDLAA; same actual on-foot player and close-signal view",
+    "metrics": {
+      "runtime": "DXGI",
+      "rows": 3013,
+      "valid_interval_rows": 3013,
+      "invalid_interval_indices": [],
+      "endpoint_span_seconds": 59.9326071,
+      "endpoint_timestamp_column": "TimeInSeconds",
+      "endpoint_timestamp_unit": "seconds",
+      "summed_valid_intervals_seconds": 59.951309099999996,
+      "average_present_fps": 50.25745134229271,
+      "mean_ms": 19.897546996349153,
+      "median_ms": 19.4869,
+      "p95_ms": 24.0254,
+      "p99_ms": 28.7403,
+      "percentile_method": "sorted[floor((n-1)*p)]",
+      "one_percent_low_fps": 30.399172514911776,
+      "one_percent_slowest_count": 31,
+      "minimum_ms": 13.6734,
+      "maximum_ms": 50.2271,
+      "displayed_record_count": 3013,
+      "not_displayed_record_count": 0,
+      "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+      "qualification": "Native DLAA4, Star Junction close-signal scene; on-foot Niko/siren disabled, requested21:00 clear; one observation, no matched regression or optimization verdict"
+    },
+    "csv_sha256": "0fd0dac804319afa31b5ee7eb64b2a713da92e40741bdb73fc623e47b9033247",
+    "previous_partial_receiver": {
+      "average_present_fps": 58.66543202669102,
+      "one_percent_low_fps": 33.91301988659486
+    },
+    "traffic_deterministic": false,
+    "performance_acceptance": false,
+    "matched_public_release": false
+  },
+  "remaining": [
+    "General live/cached handover fade cycling",
+    "Unoccupied police native coverage and signal/neon approach",
+    "Performance cost of restored coverage",
+    "Public geometry parity",
+    "Highway cutoff",
+    "Westminster tunnel",
+    "Bahama Mamas stage/halos",
+    "Night-state readout",
+    "Broad legacy/runtime qualification"
+  ]
+}

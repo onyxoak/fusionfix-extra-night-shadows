@@ -168,3 +168,9 @@ reuse this repository's FXC reader and qualified private shader donor files.
 No upstream authorship claim is made and no upstream copyright/license is
 removed. Retain original notices and corresponding source for any distributed
 derived shader/ASI package. The upstream package is kept separately for tests.
+
+
+418 runtime: the full11-program supplemental receiver and nativeDLAA were checked
+in bounded night scenes. This does not add a version-support claim beyond the
+pinned revision. Other legacy/current revisions require their existing separate
+packages and runtime qualification. See [418 results](modern-fallback418.md).
