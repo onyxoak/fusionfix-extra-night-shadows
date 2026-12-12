@@ -49,6 +49,7 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
     fresh.modelInfo!=c.modelInfo||!descriptorCopied49||again!=descriptor||
     ((match.kind==2||match.kind==3)&&(fresh.kind!=match.kind||fresh.ownerPose109!=match.ownerPose109))){++identity404;++refused;return 0;}
  if(lock.test_and_set(std::memory_order_acquire)){++refused;return 0;}
+ struct Unlock423 {std::atomic_flag& flag;~Unlock423(){flag.clear(std::memory_order_release);}}unlock423{lock};
  if(!registry.Current389(life389)){++refused;return 0;}
  const auto oldUsed=registry.used;
  auto* entry=registry.Observe(fresh.identity,c.ordinal,c.descriptor,c.modelInfo,descriptor,c.frame);
@@ -60,7 +61,6 @@ uint32_t RegisterValidated68(const model_effect_observer::Invocation& c,
   resultKey=entry->key;
   publish68(resultKey);++promoted;
  }else {++registry404;++refused;}
- lock.clear(std::memory_order_release);
  return resultKey;
 }
 // Constructor fallback obtains only a validated numeric key; the registry

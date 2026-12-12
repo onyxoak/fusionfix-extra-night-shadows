@@ -1,0 +1,74 @@
+{
+  "candidate": 423,
+  "release_qualified": false,
+  "pin": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "asi_sha256": "1cca4828847ac11e355bc2e5f6140f623ffa46cc1dec714b4ee529f62d03434e",
+  "receiver_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da",
+  "offline_checks": {
+    "current_passed": 235,
+    "old_code_negative_control": "Fails acquired-lock release assertion",
+    "corrected_code": "Rejects stale epoch, releases acquired lock, accepts subsequent valid light; contention never releases another owner lock"
+  },
+  "runtime": {
+    "visual_samples": 277,
+    "visual_seconds": 19.9474552,
+    "visual_time": "23:00",
+    "weather": "clear",
+    "player_max_delta": 0,
+    "eye_max_delta": 0,
+    "view_max_delta": 0,
+    "dlaa_ok_samples": 30,
+    "dlaa_total_samples": 30,
+    "registration_counter_before_after": [
+      1447979,
+      3725370
+    ],
+    "draw_adjustments_before_after": [
+      3152,
+      8345
+    ],
+    "failed_uploads_before_after": [
+      0,
+      0
+    ],
+    "lock_before_after": [
+      0,
+      0
+    ],
+    "live_retirement_race_reproduced": false
+  },
+  "performance": {
+    "pid": 9384,
+    "swapchain": "0x000000004f3e41b0",
+    "runtime": "DXGI",
+    "rows": 3156,
+    "valid_interval_rows": 3156,
+    "invalid_interval_indices": [],
+    "endpoint_span_seconds": 59.949743999999995,
+    "endpoint_timestamp_column": "TimeInSeconds",
+    "endpoint_timestamp_unit": "seconds",
+    "summed_valid_intervals_seconds": 59.9700901,
+    "average_present_fps": 52.62623408998346,
+    "mean_ms": 19.001929689480356,
+    "median_ms": 18.46165,
+    "p95_ms": 22.6013,
+    "p99_ms": 27.1775,
+    "percentile_method": "sorted[floor((n-1)*p)]",
+    "one_percent_low_fps": 32.030393640525496,
+    "one_percent_slowest_count": 32,
+    "minimum_ms": 14.216,
+    "maximum_ms": 46.1969,
+    "displayed_record_count": 3156,
+    "not_displayed_record_count": 0,
+    "metric": "Application DXGI present cadence; displayed-record presence is not displayed FPS or GPU execution time",
+    "qualification": "Native DLAA4, Star Junction close-signal scene; on-foot Niko/siren disabled, requested21:00 clear; one observation, no matched regression or optimization verdict"
+  },
+  "performance_csv_sha256": "d5b154d86e0a7074ee67142819f23a3a692d31272fd36185c801db88a4ef9dd5",
+  "known_limits": [
+    "Foreground pedestrian crossing not reproduced by this bounded random-traffic sequence",
+    "General intermittent fade/flicker remains unresolved",
+    "No causal performance gain or public feature-parity acceptance",
+    "Other required highway/tunnel/nightclub/legacy scenes remain open"
+  ],
+  "production_modified": false
+}

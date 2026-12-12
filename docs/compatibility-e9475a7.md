@@ -1,10 +1,10 @@
 # Modern FusionFix compatibility investigation
 
-Current420 evidence is recorded in [the fade report](modern-fade420.md).
+Current423 evidence is recorded in [the registration report](model-registration423.md).
 
 | Configuration | Current evidence | Distribution boundary |
 | --- | --- | --- |
-| CE1.2.0.59 + pinned official e9475a7 Actions build + DXVK/Vulkan + native DLAA |Combined420 initializes; native DLAA30/30 and exact23:00 replay checked. Draw adapter executes; foreground/NPC flicker and general fade/coverage qualification remain open. |Separate development playtest, not a qualified release. |
+| CE1.2.0.59 + pinned official e9475a7 Actions build + DXVK/Vulkan + native DLAA |Combined423 initializes; native DLAA30/30 and exact23:00 replay checked. Draw adapter executes; foreground/NPC flicker and general fade/coverage qualification remain open. |Separate development playtest, not a qualified release. |
 | Accepted2.1.0/candidate389 + preserved official FF5.1.2 stack |Existing qualified production baseline preserved; no matched current benchmark yet. |Keep its accepted package and rollback. |
 | Older recognized FusionFix layouts |Legacy routing retained; offline contract/guard tests do not establish fresh runtime parity. |Do not mix modern shader overlays into legacy installs or claim universal compatibility. |
 | Native DLAA together with external DLSS-IV |Not qualified; external provider disabled only in the isolated native-AA tests. |One verified provider in the current test stack. |

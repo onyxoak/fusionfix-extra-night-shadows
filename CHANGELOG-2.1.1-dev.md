@@ -2,6 +2,12 @@
 
 Development preview; not a qualified public release.
 
+- Fixed an ownership-lock release error when a native owner retires during
+  model-light registration. Stale light packets remain rejected, and subsequent
+  valid registrations can proceed. A test reproduces the old failure and checks
+  recovery; the new build also reached gameplay. This does not establish a fix
+  for the separately reported intermittent foreground/NPC shadow flicker.
+
 - Added a guarded retained-scenery fade adapter for the pinned modern renderer.
   Scene preparation publishes a synchronized certificate for the rendering
   thread; native allocation and internal handovers remain upstream-owned.

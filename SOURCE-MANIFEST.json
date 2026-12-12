@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development420: synchronized retained-cache draw envelope; foreground NPC flicker and general fading remain unresolved",
+  "status": "Development423: release acquired registration lock on retirement rejection; foreground NPC flicker remains unresolved",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 2977,
-      "sha256": "c070a984a519e8d984e79541f31e6f0359712c7b709595da4d9a84ead5a9af95"
+      "bytes": 3023,
+      "sha256": "f7d93ca7ae68a61c6c54044e74f2ff7c60a76019e1fba97c2cb9aa16b6c2dfc5"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 4921,
-      "sha256": "20b4135bbfce06de702eaf6195ecddfb71574d0f305ba28d0aad7d0d89a42ebe"
+      "bytes": 5310,
+      "sha256": "216fce36212f680f278729eb8997f15cc9f462cba5bce0f37782f4928673c7a6"
     },
     {
       "path": "CHANGELOG.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 13333,
-      "sha256": "dfd82039f759bca642fc44d699aa62ce7c0d339ef52be77fa6f0a41fd3df3cb9"
+      "bytes": 13348,
+      "sha256": "c2d46374a369c4c739f2e8019cd1260186c80d0a1e2f86958e7cb21fcec2a485"
     },
     {
       "path": "docs/control-startup399.md",
@@ -172,6 +172,11 @@
       "path": "docs/media/traffic418-exact.jpg",
       "bytes": 486776,
       "sha256": "3b2b1ba7862008bc6e8a4ab5854a35a4e9f40204531421ee208c0f049bda7e4e"
+    },
+    {
+      "path": "docs/model-registration423.md",
+      "bytes": 2478,
+      "sha256": "d3845af7b0ae19e81f28ee15f2e8f2898a8a5a9bca653ef4cd83b907f24c527d"
     },
     {
       "path": "docs/modern-cache416.md",
@@ -252,6 +257,11 @@
       "path": "docs/modern420-results.json",
       "bytes": 2454,
       "sha256": "dd8823486a9561ba4207c7fb4e263510432623c98e152668c36641c5050de861"
+    },
+    {
+      "path": "docs/modern423-results.json",
+      "bytes": 2673,
+      "sha256": "3410a60206806c8bc4b8a87bd607ac24b9496fed53f57c0c8624518eead4f2ea"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3220,8 +3230,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 72084,
-      "sha256": "356bc7dd3eb2fee541caa360b813f67bf392ae5d7f0de4a7cb694a9a865e017f"
+      "bytes": 73179,
+      "sha256": "540c02be8704ff98417acced9b6fe5a9ea6a917e9a2f6070e6135a68fd3c8884"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3700,8 +3710,8 @@
     },
     {
       "path": "source/ModelLightShadowRuntime20.inc",
-      "bytes": 9235,
-      "sha256": "20d0c03c72b959b975041ba2cbffa5c7c934552d48cda5e55881407ee6a76c33"
+      "bytes": 9307,
+      "sha256": "e1ed8ad3f7f5241833109084ecc6fd27bfe813480fb32ccf544a19a53fa0d983"
     },
     {
       "path": "source/ModelLightSubmission20.hpp",
@@ -5101,7 +5111,7 @@
     {
       "path": "source/standalone-runtime.cpp",
       "bytes": 114533,
-      "sha256": "5148f6ae9f367e96dfb6466a8251d5ba3d92332cd9ad4759a711824a9316c014"
+      "sha256": "88588950ae66d3f62dc02f2229c14d94d0e85fc495509b56c688e1c5798b82f1"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5832,6 +5842,11 @@
       "path": "source/tests/model-region196-tests.cpp",
       "bytes": 6369,
       "sha256": "3b2c7e562598403e4e2becb88bd3c8cb8fbfc6c51b6ce42ff35e79ff312d14dc"
+    },
+    {
+      "path": "source/tests/model-registration-lock423-tests.cpp",
+      "bytes": 2677,
+      "sha256": "5ccb0946efb80950b9f0c4cec857ef46f7a2816af7839b674b9b5d038839e3e6"
     },
     {
       "path": "source/tests/model-retirement389-tests.cpp",
