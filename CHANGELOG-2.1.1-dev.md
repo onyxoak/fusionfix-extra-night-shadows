@@ -2,6 +2,15 @@
 
 Development preview; not a qualified public release.
 
+- Experimental431 separates cache-only retention from live-list ranking for
+  freshly validated model and native building/object lights, while leaving
+  native cache ranking and allocation ownership with FusionFix. Sampled
+  retention improved in the parked scene; rendered flicker remains unresolved.
+- Modern physical-pole repair now prepares, but has no accepted draw scopes;
+  no visual pole fix is claimed. Added bounded stationary-vehicle replay and
+  a default-off scope diagnostic.239 current offline checks pass. See the
+  [current investigation](docs/modern431-investigation.md).
+
 - Restored the primary nearby police lightbar's preference when Niko is on
   foot in the pinned modern integration. It now receives the native protected
   priority already used in the occupied vehicle. Native allocation remains in

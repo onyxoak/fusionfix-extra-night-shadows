@@ -91,6 +91,8 @@ std::vector<uint8_t> ReadMemory(uintptr_t p,size_t n){std::vector<uint8_t> out(n
 void Require(bool value,const char*){if(!value)throw 1;}
 #define GetTickCount fixture134::Clock
 #include "PoleDrawWitness145Runtime.inc"
+bool modernBackend402=false;
+namespace ModernBackend402 {struct Image428 {uintptr_t mappedBase{};};Image428* image{};HMODULE pinned{};bool managerContract403{};}
 #define LIBERTY_POLE_DEPTH_TEST157
 #define GetModuleHandleW FakeModule141
 #include "PoleDepthRepair157Runtime.inc"

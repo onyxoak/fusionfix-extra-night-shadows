@@ -17,6 +17,8 @@ bool Reject245(unsigned reason,uint32_t value=0) noexcept {
  }
  return false;
 }
+bool probe431{};thread_local uint32_t scopeOrdinal431{};
+std::array<std::atomic<uint32_t>,9> scopeReasons431{};
 struct Preserve {DWORD error=GetLastError();fusionfix::shadows::FloatingPointState fp;~Preserve()noexcept{SetLastError(error);}};
 int Filter(DWORD code)noexcept{return code==EXCEPTION_ACCESS_VIOLATION||code==EXCEPTION_GUARD_PAGE?EXCEPTION_EXECUTE_HANDLER:EXCEPTION_CONTINUE_SEARCH;}
 bool FastLocal()noexcept {
@@ -31,29 +33,37 @@ bool FastLocal()noexcept {
 bool Read(uint64_t at,void* p,size_t n)noexcept{return pole_caster134::Address(at,n)&&Liberty20::Copy(uintptr_t(at),p,n);}
 uint32_t Frame()noexcept{uint32_t f=UINT32_MAX;if(CShadows::pFrameCounter)(void)Read(uintptr_t(CShadows::pFrameCounter),&f,4);return f;}
 uint32_t Word157(const uint8_t* p)noexcept {uint32_t v{};std::memcpy(&v,p,4);return v;}
+bool BackendOwned428(bool runtime) noexcept {
+ if(!ff||reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))!=ff)return false;
+ if(modernBackend402)return ModernBackend402::image&&ModernBackend402::image->mappedBase==ff&&
+  reinterpret_cast<uintptr_t>(ModernBackend402::pinned)==ff&&(!runtime||ModernBackend402::managerContract403);
+ return FusionBackend130::prepared&&(!runtime||FusionBackend130::lease.Owns())&&reinterpret_cast<uintptr_t>(FusionBackend130::pinnedModule)==ff;
+}
 bool Group(uint32_t& id)noexcept {
  int32_t epoch{},group{};uint32_t local{};
- if(!ff||!FusionBackend130::prepared||!FusionBackend130::lease.Owns()||reinterpret_cast<uintptr_t>(FusionBackend130::pinnedModule)!=ff||
-  reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))!=ff||!Read(ff+localEpochRva244,&epoch,4)||epoch>=-1||
+ if(!BackendOwned428(true)||!Read(ff+localEpochRva244,&epoch,4)||epoch>=-1||
   !Read(ff+localGroupRva244,&local,4)||local>65535||!Read(game+0xc6b308,&group,4)||group<0||uint32_t(group)!=local)return false;
  id=local;return true;
 }
 Scope::Scope(void* object)noexcept:previous(current){
- current={};if(!requested||!prepared||!addonActive.load(std::memory_order_acquire)||!FastLocal())return;
+ current={};const bool sample=probe431&&((++scopeOrdinal431&255u)==0);
+ const auto reject=[&](unsigned reason){if(sample)++scopeReasons431[reason];};
+ if(!requested||!prepared||!addonActive.load(std::memory_order_acquire)){reject(0);return;}
+ if(!FastLocal()){reject(1);return;}
  const Preserve preserve;const traffic_signal::fresh_page::Operation44 pages(32);const immediate_region33::Scope regions;
  Binding b{}; // FastLocal already refused ordinary view; cheap model hints precede full group proof.
- const auto p=uintptr_t(object);if(p>UINT32_MAX)return;b.command=uint32_t(p);b.thread=GetCurrentThreadId();
+ const auto p=uintptr_t(object);if(p>UINT32_MAX){reject(2);return;}b.command=uint32_t(p);b.thread=GetCurrentThreadId();
  uint16_t model{};uint32_t mode{};
- if(!Read(p+0x54,&mode,4)||mode!=0||!Read(p+0x58,&model,2)||model>=31000)return;b.model=model;
+ if(!Read(p+0x54,&mode,4)||mode!=0||!Read(p+0x58,&model,2)||model>=31000){reject(2);return;}b.model=model;
  const auto slot=uint64_t(game)+0xe95cd8u+b.model*4u;
- if(!Read(slot,&b.info,4)||!Read(uint64_t(b.info)+0x3c,&b.hash,4)||!pole_caster134::SupportedPole(b.hash))return;
- if(!Group(b.localGroup))return;b.frame=Frame();if(b.frame==UINT32_MAX)return;
- if(!Read(uint64_t(b.info)+8,&b.fragment,4)||!b.fragment||!Read(p,b.bytes.data(),b.bytes.size()))return;
- uint16_t actualModel{};uint32_t actualMode{};std::memcpy(&actualModel,b.bytes.data()+0x58,2);std::memcpy(&actualMode,b.bytes.data()+0x54,4);if(actualModel!=b.model||actualMode)return;
+ if(!Read(slot,&b.info,4)||!Read(uint64_t(b.info)+0x3c,&b.hash,4)||!pole_caster134::SupportedPole(b.hash)){reject(3);return;}
+ if(!Group(b.localGroup)){reject(4);return;}b.frame=Frame();if(b.frame==UINT32_MAX){reject(5);return;}
+ if(!Read(uint64_t(b.info)+8,&b.fragment,4)||!b.fragment||!Read(p,b.bytes.data(),b.bytes.size())){reject(6);return;}
+ uint16_t actualModel{};uint32_t actualMode{};std::memcpy(&actualModel,b.bytes.data()+0x58,2);std::memcpy(&actualMode,b.bytes.data()+0x54,4);if(actualModel!=b.model||actualMode){reject(6);return;}
  std::array<uint8_t,0x60> again{};uint32_t info{},hash{},fragment{},group{};
  if(!Read(p,again.data(),again.size())||again!=b.bytes||!Read(slot,&info,4)||info!=b.info||!Read(uint64_t(info)+0x3c,&hash,4)||hash!=b.hash||
-  !Read(uint64_t(info)+8,&fragment,4)||fragment!=b.fragment||!Group(group)||group!=b.localGroup||Frame()!=b.frame)return;
- b.valid=true;current=b;++accepted;
+  !Read(uint64_t(info)+8,&fragment,4)||fragment!=b.fragment||!Group(group)||group!=b.localGroup||Frame()!=b.frame){reject(7);return;}
+ if(sample)++scopeReasons431[8];b.valid=true;current=b;++accepted;
 }
 Scope::~Scope()noexcept{current=previous;}
 bool BorrowedRead(uint64_t at,void* p,size_t n)noexcept {
@@ -155,8 +165,7 @@ void Dispatch(SafetyHookContext& regs)noexcept {
   registerRefused197.fetch_add(1,std::memory_order_relaxed);return;
  }
  if(
-  !FusionBackend130::prepared||!FusionBackend130::lease.Owns()||reinterpret_cast<uintptr_t>(FusionBackend130::pinnedModule)!=ff||
-  reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))!=ff||!MatchBorrowed(b,regs.esp)){
+  !BackendOwned428(true)||!MatchBorrowed(b,regs.esp)){
   matchRefused197.fetch_add(1,std::memory_order_relaxed);return;
  }
  // Native6EC830 already writes this same local byte, with unchanged ESP until
@@ -204,7 +213,7 @@ void Publish()noexcept {
 void PrepareHooks()noexcept {
  if(!requested){prepared=false;return;} // Failed158 renderer experiment archived; no default hook or reads.
  try{
-  Require(ff&&FusionBackend130::prepared&&reinterpret_cast<uintptr_t>(FusionBackend130::pinnedModule)==ff&&reinterpret_cast<uintptr_t>(pe::ModuleAt(ff))==ff,"pole_depth157_owned_ff");
+  Require(BackendOwned428(false),"pole_depth157_owned_ff");
   constexpr uint32_t begin=0x6ec7b0;constexpr size_t size=0x203;
   const auto live=ReadMemory(game+begin,size);Require(!std::memcmp(live.data(),original->bytes.data()+begin,size),"pole_depth157_native_dispatch");
   const auto getter=ReadMemory(game+0x44940,6);Require(getter[0]==0xa1&&getter[5]==0xc3&&Word157(getter.data()+1)==uint32_t(game+0x13f59d4),"pole_depth157_forced_shader_getter");

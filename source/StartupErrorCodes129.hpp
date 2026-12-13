@@ -2,7 +2,7 @@
 #include <array>
 #include <string_view>
 namespace startup_conflict129 {
-inline constexpr std::array<std::string_view,482> KnownStartupErrors129{{
+inline constexpr std::array<std::string_view,487> KnownStartupErrors129{{
  "FusionFix_callback_code_changed",
  "FusionFix_code_modified",
  "activation_incomplete",
@@ -300,6 +300,11 @@ inline constexpr std::array<std::string_view,482> KnownStartupErrors129{{
  "modern_priority411_enable_refused",
  "modern_priority411_live_code_changed",
  "modern_priority411_preparation_order",
+ "modern_rank428_enable_refused",
+ "modern_rank428_live_selection_body_changed",
+ "modern_rank428_live_selection_entry_changed",
+ "modern_rank428_preparation_order",
+ "modern_rank428_stolen_span_changed",
  "modern_submission_binding_out_of_range",
  "modern_submission_camera_components_disagree",
  "modern_submission_getref_disagrees",

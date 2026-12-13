@@ -41,6 +41,53 @@ class Scene394 final:public ScriptThread {
  unsigned actor424{},actorModel424{};bool actorPending424=false,actorWalking424=false;
  ULONGLONG actorDeadline424{},actorSample424{};
  float actorStart424[3]{},actorTarget424[3]{},actorReset424[3]{};
+ // Optional owned stationary witness. Niko, the main fixture, actual camera,
+ // existing traffic, saves and trainer favourites are never moved by it.
+ unsigned witness431{},witnessModel431{};bool witnessPending431{};
+ ULONGLONG witnessDeadline431{},witnessPoll431{},witnessUntil431{};
+ float witnessPosition431[3]{},witnessHeading431{};
+ void WitnessLog431(const char* marker){
+  if(!witness431||witness431==car||witness431==oldCar||!Call<bool>("DOES_VEHICLE_EXIST",witness431))throw std::runtime_error("witness431 identity lost");
+  float a{},b{},c{},angle{},speed{},qx{},qy{},qz{},qw{};
+  Call("GET_CAR_COORDINATES",witness431,&a,&b,&c);Call("GET_CAR_HEADING",witness431,&angle);Call("GET_CAR_SPEED",witness431,&speed);
+  Call("GET_VEHICLE_QUATERNION",witness431,&qx,&qy,&qz,&qw);
+  char text[320]{};sprintf_s(text,"car=%u model=%u xyz=(%.8f,%.8f,%.8f) angle=%.6f speed=%.6f quat=(%.8f,%.8f,%.8f,%.8f)",witness431,witnessModel431,a,b,c,angle,speed,qx,qy,qz,qw);Log(marker,text);
+ }
+ void RemoveWitness431(){
+  witnessPending431=false;witnessUntil431=0;
+  if(witness431){
+   if(witness431==car||witness431==oldCar)throw std::runtime_error("witness431 ownership collision");
+   if(Call<bool>("DOES_VEHICLE_EXIST",witness431)){Call("FREEZE_CAR_POSITION",witness431,false);Call("DELETE_CAR",&witness431);}
+  }
+  witness431=0;if(witnessModel431)Call("MARK_MODEL_AS_NO_LONGER_NEEDED",witnessModel431);witnessModel431=0;
+ }
+ void RequestWitness431(){
+  if(witness431||witnessPending431)throw std::runtime_error("remove owned witness431 before replacing it");
+  witnessPosition431[0]=Number(L"WitnessX431",-1024.f);witnessPosition431[1]=Number(L"WitnessY431",1587.f);witnessPosition431[2]=Number(L"WitnessZ431",25.f);
+  witnessHeading431=Number(L"WitnessHeading431",240.f);
+  float px{},py{},pz{};Call("GET_CHAR_COORDINATES",ped,&px,&py,&pz);
+  const float dx=witnessPosition431[0]-px,dy=witnessPosition431[1]-py,dz=witnessPosition431[2]-pz;
+  if(dx*dx+dy*dy+dz*dz>6400.f)throw std::runtime_error("witness431 outside bounded scene");
+  witnessModel431=Call<unsigned>("GET_HASH_KEY","minivan");
+  if(!witnessModel431||!Call<bool>("IS_THIS_MODEL_A_CAR",witnessModel431))throw std::runtime_error("witness431 model invalid");
+  Call("REQUEST_MODEL",witnessModel431);Call("REQUEST_COLLISION_AT_POSN",witnessPosition431[0],witnessPosition431[1],witnessPosition431[2]);
+  witnessPending431=true;witnessDeadline431=GetTickCount64()+15000;witnessPoll431=0;Log("WITNESS431_REQUESTED");
+ }
+ void WitnessTick431(){
+  if(GetTickCount64()<witnessPoll431)return;witnessPoll431=GetTickCount64()+200;
+  if(witnessPending431){
+   if(GetTickCount64()>witnessDeadline431)throw std::runtime_error("witness431 loading timeout");
+   if(!Call<bool>("HAS_MODEL_LOADED",witnessModel431))return;
+   float ground=std::numeric_limits<float>::quiet_NaN();const auto found=Call<unsigned>("GET_GROUND_Z_FOR_3D_COORD",witnessPosition431[0],witnessPosition431[1],1000.f,&ground);
+   if(!std::isfinite(ground)||ground<-50||ground>1000||(!found&&ground==0.f))return;
+   Call("CREATE_CAR",witnessModel431,witnessPosition431[0],witnessPosition431[1],ground+.8f,&witness431,true);
+   if(!witness431||!Call<bool>("DOES_VEHICLE_EXIST",witness431))throw std::runtime_error("witness431 creation failed");
+   Call("SET_CAR_HEADING",witness431,witnessHeading431);Call("SET_CAR_ON_GROUND_PROPERLY",witness431);Call("FREEZE_CAR_POSITION",witness431,true);
+   Call("SET_CAR_CAN_BE_DAMAGED",witness431,false);Call("SET_CAR_ENGINE_ON",witness431,true,true);Call("FORCE_CAR_LIGHTS",witness431,2u);
+   Call("CHANGE_CAR_COLOUR",witness431,27u,27u);witnessPending431=false;WitnessLog431("WITNESS431_READY");
+  }
+  if(witness431&&GetTickCount64()<witnessUntil431)WitnessLog431("WITNESS431_SAMPLE");
+ }
  void ActorLog424(const char* marker){
   if(!actor424||actor424==ped||!Call<bool>("DOES_CHAR_EXIST",actor424))throw std::runtime_error("actor424 identity lost");
   float ax{},ay{},az{};Call("GET_CHAR_COORDINATES",actor424,&ax,&ay,&az);
@@ -156,7 +203,7 @@ class Scene394 final:public ScriptThread {
  }
  void Restore() {
   if(!saved)return;
-  RemoveActor424();
+  RemoveActor424();RemoveWitness431();
   StopDriving();
   if(simulationFrozen){Call("SET_TIME_SCALE",1.f);simulationFrozen=false;}
   NativeCamera();
@@ -195,6 +242,24 @@ class Scene394 final:public ScriptThread {
   Call("REQUEST_COLLISION_AT_POSN",x,y,z);Call("LOAD_SCENE",x,y,z);
   deadline=GetTickCount64()+15000;poll=GetTickCount64()+2000;stage=5;Log("COLLISION_WARMUP");
  }
+ void ExactPose428(){
+  if(GetPrivateProfileIntW(L"scene",L"ExactPose428",0,ini)!=1)return;
+  const float tx=Number(L"X",x),ty=Number(L"Y",y),tz=Number(L"Z",z);
+  const float qx=Number(L"QuatX",0),qy=Number(L"QuatY",0),qz=Number(L"QuatZ",0),qw=Number(L"QuatW",1);
+  const float norm=qx*qx+qy*qy+qz*qz+qw*qw;
+  if(std::abs(norm-1.f)>.001f||car==oldCar)throw std::runtime_error("replay428 quaternion or fixture ownership invalid");
+  // The ordinary coordinate native re-seats cars on terrain and changes
+  // rotation; the no-offset native retains the captured rigid vehicle pose.
+  // Both native declarations are provided by Aru/HazardX ScriptHook.
+  Call("SET_VEHICLE_QUATERNION",car,qx,qy,qz,qw);
+  Call("SET_CAR_COORDINATES_NO_OFFSET",car,tx,ty,tz);
+  float ax{},ay{},az{};
+  float a{},b{},c{},d{};Call("GET_VEHICLE_QUATERNION",car,&a,&b,&c,&d);Call("GET_CAR_COORDINATES",car,&ax,&ay,&az);
+  char observed[320]{};sprintf_s(observed,"actual=(%.8f,%.8f,%.8f) target=(%.8f,%.8f,%.8f) actual_quat=(%.8f,%.8f,%.8f,%.8f) target_quat=(%.8f,%.8f,%.8f,%.8f)",ax,ay,az,tx,ty,tz,a,b,c,d,qx,qy,qz,qw);Log("POSE428_READBACK",observed);
+  if(std::abs(ax-tx)>.001f||std::abs(ay-ty)>.001f||std::abs(az-tz)>.001f||std::abs(std::abs(a*qx+b*qy+c*qz+d*qw)-1.f)>.0001f)
+   throw std::runtime_error("replay428 actual pose did not match");
+  x=ax;y=ay;z=az;char detail[256]{};sprintf_s(detail,"xyz=(%.6f,%.6f,%.6f) quat=(%.8f,%.8f,%.8f,%.8f)",ax,ay,az,a,b,c,d);Log("EXACT_POSE428",detail);
+ }
  void Place() {
   float ground=std::numeric_limits<float>::quiet_NaN();
   const auto found=Call<unsigned>("GET_GROUND_Z_FOR_3D_COORD",x,y,1000.f,&ground);
@@ -209,6 +274,7 @@ class Scene394 final:public ScriptThread {
   Call("WARP_CHAR_INTO_CAR",ped,car);Call("FREEZE_CHAR_POSITION",ped,false);Call("SET_CAR_ENGINE_ON",car,true,true);
   Call("FORCE_CAR_LIGHTS",car,2u);Call("FREEZE_CAR_POSITION",car,true);
   Call("SET_CAR_CAN_BE_DAMAGED",car,false);
+  ExactPose428();if(GetPrivateProfileIntW(L"scene",L"Siren",0,ini)==1)Call("SWITCH_CAR_SIREN",car,true);
   Colours();View();
   char detail[256]{};sprintf_s(detail,"xyz=(%.6f,%.6f,%.6f) ground=%.6f car=%u cam=%u heading=%.3f clock=see_CONDITIONS headlights=forced_on traffic=unchanged",x,y,z,ground,car,cam,heading);Log("READY",detail);
   stage=3;
@@ -221,7 +287,7 @@ protected:
     GetPrivateProfileStringW(L"scene",L"GameExecutable",L"",expected,32768,ini);
     if(!expected[0]){stage=4;return;}
     if(_wcsicmp(path,expected)||GetPrivateProfileIntW(L"scene",L"Enabled",0,ini)!=1){stage=4;return;}
-    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene424 bounded_civilian_route explicit_actor_cleanup no_save_operations");stage=1;
+    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene431 stationary_owned_witness exact_fixture_quaternion bounded_civilian_route explicit_cleanup no_save_operations");stage=1;
    }
    if(stage==1){
     player=Call<unsigned>("CONVERT_INT_TO_PLAYERINDEX",Call<unsigned>("GET_PLAYER_ID"));
@@ -236,6 +302,7 @@ protected:
    // this frame loop; performance measurements leave following disabled.
    if(stage==3&&following)Follow();
    if(stage==3&&(actorPending424||actorWalking424))ActorTick424();
+   if(stage==3&&(witnessPending431||witnessUntil431>GetTickCount64()))WitnessTick431();
    // Static tests retain low-frequency control polling only.
    if(stage!=3||GetTickCount64()<poll)return;poll=GetTickCount64()+1000;
    wchar_t action[64]{};GetPrivateProfileStringW(L"scene",L"Action",L"",action,64,ini);
@@ -248,6 +315,13 @@ protected:
    else if(lastAction==L"actor-reset"){
     ActorLog424("ACTOR424_PRE_RESET");actorWalking424=false;Call("CLEAR_CHAR_TASKS",actor424);Call("FREEZE_CHAR_POSITION",actor424,false);
     Call("SET_CHAR_COORDINATES",actor424,actorReset424[0],actorReset424[1],actorReset424[2]-1.f);Call("FREEZE_CHAR_POSITION",actor424,true);ActorLog424("ACTOR424_RESET");
+   }
+   else if(lastAction==L"witness-create"){RequestWitness431();}
+   else if(lastAction==L"witness-remove"){RemoveWitness431();Log("WITNESS431_REMOVED");}
+   else if(lastAction==L"witness-inspect"){WitnessLog431("WITNESS431_INSPECT");}
+   else if(lastAction==L"witness-watch"){witnessUntil431=GetTickCount64()+20000;WitnessLog431("WITNESS431_WATCH");}
+   else if(lastAction==L"witness-lights-off"||lastAction==L"witness-lights-on"){
+    WitnessLog431("WITNESS431_BEFORE_LIGHTS");Call("FORCE_CAR_LIGHTS",witness431,lastAction==L"witness-lights-on"?2u:1u);Log("WITNESS431_LIGHTS");
    }
    else if(lastAction==L"vehicle"){
     StopDriving();pendingModel=RequestedModel();Call("REQUEST_MODEL",pendingModel);deadline=GetTickCount64()+15000;stage=6;
@@ -262,7 +336,7 @@ protected:
    else if(lastAction==L"lights-on"){Call("FORCE_CAR_LIGHTS",car,2u);Log("CONTROL_LIGHTS_ON");}
    else if(lastAction==L"day"){Call("FORCE_TIME_OF_DAY",12u,0u);Log("CONTROL_DAY");}
    else if(lastAction==L"night"||lastAction==L"conditions"){Conditions();}
-   else if(lastAction==L"freeze"){Call("SET_TIME_SCALE",0.f);simulationFrozen=true;Log("SIMULATION_FROZEN","visual/control comparison only; not a moving-traffic60FPS proof");}
+   else if(lastAction==L"freeze"){Call("SET_TIME_SCALE",0.f);simulationFrozen=true;Log("SIMULATION_SLOW_REQUESTED","time_scale0 requested; actual motion is not proven frozen");}
    else if(lastAction==L"unfreeze"){Call("SET_TIME_SCALE",1.f);simulationFrozen=false;Log("SIMULATION_RUNNING");}
    else if(lastAction==L"inspect"){
     float px=0,py=0,pz=0;Call("GET_CHAR_COORDINATES",ped,&px,&py,&pz);

@@ -1,0 +1,13 @@
+{
+  "scenario": "Star Junction cyan and yellow road-light flicker",
+  "status": "Navigation anchor only; actual target framing and new capture pending",
+  "anchor": {"X": -230.9, "Y": 267.3, "Z": 15.0, "Heading": 180.0},
+  "visual_conditions": {"Hour": 23, "Minute": 0, "weather": "clear"},
+  "performance_conditions": {"Hour": 21, "Minute": 0, "weather": "clear", "traffic": 100},
+  "graphics": {"width": 2560, "height": 1440, "fps_limit": "uncapped", "quality": "High", "native_dlaa": true},
+  "required_target": "Both cyan and yellow light pools visible on the roadway, with shadow-casting vehicles or pedestrians crossing them",
+  "required_evidence": ["actual player pose", "actual rendered camera", "consecutive images with timestamps", "light identity and projection", "slot and cache ownership", "render fade state where feasible"],
+  "comparison": ["combined candidate431", "pinned FusionFix with LS ASI and 28 shader overlays disabled; other mods unchanged"],
+  "acceptance": "No unexplained repeated fading or disappearance of the target shadows; preserve intended source animation and illumination. Actual target pixels must be inspected.",
+  "saves_or_favorites_changed": false
+}

@@ -1,5 +1,7 @@
 # Modern FusionFix compatibility investigation
 
+Current431 evidence supersedes the historical checkpoint descriptions below: [live-selection and flicker investigation](modern431-investigation.md). Star Junction cyan/yellow flicker, missing streetlamp illumination and physical pole silhouettes remain unresolved. Runtime resumption is blocked by the DirectInput mouse preflight. The shader audit is offline evidence only.
+
 Current423 evidence is recorded in [the registration report](model-registration423.md).
 
 | Configuration | Current evidence | Distribution boundary |

@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "mode": "offline_read_only",
+  "runtime_verified": false,
+  "pin": "e9475a748b5d4c74de4e4a0e8858282ba648653f",
+  "common_fxc_files": 103,
+  "differing_fxc_files": 28,
+  "materials": [
+    {
+      "file": "gta_cutout_fence.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "7802e4d12fbc8e4ec70c8a49937ac264292ab85f3f0fbc023ad5381e605700b7",
+      "candidate_sha256": "62cebfb36557c1351accddbf581bd600edbacb5862b10e50b8d8d92df8062c05"
+    },
+    {
+      "file": "gta_default.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "4b69f22856d8f5755bf4ab758c682746730b2ef93816a2442cfbd84d44bd78d4",
+      "candidate_sha256": "25b283bd60ec643b994bb15a1872f9a65f9c77b323accb0c79a7abfbae31aa38"
+    },
+    {
+      "file": "gta_emissive.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "449951e53d128a617064d6fdbd8524aaa9d97c24a794b8e3c59e4dcd446d6f37",
+      "candidate_sha256": "86db215ac7c139297a556fcdee3c8d96965427664c887e5633978105d9828fe2"
+    },
+    {
+      "file": "gta_emissivenight.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "4fc7df07cbd0847be3202ea615f99ab5cbaaf473cc65b743955c9f0d07ecdb4c",
+      "candidate_sha256": "66db1038424d0fe4e60f0868016af708166d04234d6f113d01b721032d677fbf"
+    },
+    {
+      "file": "gta_emissivestrong.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "1845fc971abb4b5557d2414c9c4b23e7cef8cf58c9a09bf1e6aebcbf3d3ba2a5",
+      "candidate_sha256": "387ff3630ad27d7f3a199d125951f95bd84df619fd8aa817d0a6278254990bc2"
+    },
+    {
+      "file": "gta_normal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "3027d5d5df301682f135ec48c941e4ceda14ac2d6ad1330d9e4ecd934865a421",
+      "candidate_sha256": "43811cf43e1eed85b3e55126e16d10756fa8e8adf2549f2593c6e808301ef34f"
+    },
+    {
+      "file": "gta_normal_cubemap_reflect.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "3e18d5ccd99d6f013f387d3310340f75fc3322f1aeb4a2ab04e5191d4978a58f",
+      "candidate_sha256": "672adab61f24f94b608641a48d711cbf17ebb4d10e124e84f27147c9bc799447"
+    },
+    {
+      "file": "gta_normal_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "b24ffc28f2fe44f70d2c784af06b8bf5bec9ecc1e42d623a504121b5b9a94939",
+      "candidate_sha256": "709ca5c27432418cf01b149738c8ef32cb26a5f9560926918e5444f864c0b3f0"
+    },
+    {
+      "file": "gta_normal_reflect.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "cc63ce0912a99b943800430b2e25912e8e37504252702e92118206d8ca67e42c",
+      "candidate_sha256": "06bd0716891b937a1951837aee9d69cf9e2bf88a520d829f7ac084fd97f81622"
+    },
+    {
+      "file": "gta_normal_reflect_alpha.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "4780c47d47c4080319213f67d489603b4662744f60ee27fe2010e6193d9fc9b0",
+      "candidate_sha256": "0ede951432a9b29f71f45ba62a6a1fe5f854cac7cfce11c452a2862e50b0751b"
+    },
+    {
+      "file": "gta_normal_reflect_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "71d04df78e96a29d83bbe632e7d5748c50bca770b861192b82315f9ec954df1c",
+      "candidate_sha256": "bdfba8052037bce703f27af19f9ef0d2d44dee874fd79e13097115ff01609e00"
+    },
+    {
+      "file": "gta_normal_spec.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "27e2e7f924b7f833f20c4073a289a1d43c1fc0bf8ef0560feb6bcb4c3f6a0c1f",
+      "candidate_sha256": "b2a86fd5be4bf84136ed6b0c5f30c0ab48e35464c00083956d3ca5bbc1ca1c4d"
+    },
+    {
+      "file": "gta_normal_spec_cubemap_reflect.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "c75fe8dc713a83cdf4823664f15a1df14ace0685c1a259881012988d5db40191",
+      "candidate_sha256": "9d6c38765ebbfcead77549564fc5d7a57025d43606fd6ef1980595108bb708a7"
+    },
+    {
+      "file": "gta_normal_spec_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "1ff42df7daac43e1279b13e14dcc43cf647e6369a072938208d77e30a7f8c8b0",
+      "candidate_sha256": "7784266b78a6bf10687a2b7ec66aa52919a1a0a8126c5bcab531ed4bea1af8a2"
+    },
+    {
+      "file": "gta_normal_spec_reflect.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "ebb6b3659bf4b818cfaccfad29aa24cb182fa9090639803a85bfd2cd02256a43",
+      "candidate_sha256": "adc1bcb9f5424493a9882e3084cb1e2f8c29ea056c3e085bfec34a79c19a12d9"
+    },
+    {
+      "file": "gta_normal_spec_reflect_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "ef397e60299af7a57a1be170ee17430745223ff1b2cf25f0b97ec353257b45cc",
+      "candidate_sha256": "7c887c2435964df74047289a59071beecc7f3fd0323d88f7a0756d40f8036f2a"
+    },
+    {
+      "file": "gta_normal_spec_reflect_emissive.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "4343573ea82697d13d3458f66b5cdfc51e454c1bae0c297a021abb637eaa1c98",
+      "candidate_sha256": "80bb553cef9ec344bcd24ff6aeb03cac1108a7e63f5b567fca17f2acc904927f"
+    },
+    {
+      "file": "gta_normal_spec_reflect_emissivenight.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "2310c98538bfe2ebc0ad5260a5c1b976323b8fe714174d9ca42e3cee06729afa",
+      "candidate_sha256": "35309a092b4ed31adf460533c5d38e24e01d811429518c3f0b9754546a0ad58c"
+    },
+    {
+      "file": "gta_parallax.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "3c9117680f9903acb902153f7ff06f923ef2f29811aa03dfb7e37c771516d9af",
+      "candidate_sha256": "cd1dea7238715141d9b8b12d481e68f73edb35767cf73194accfc24e7150d59a"
+    },
+    {
+      "file": "gta_parallax_specmap.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "b5813109f5178404f72c35274bb33454041a3220f0bc52695c0498d071009231",
+      "candidate_sha256": "f0abcd4b23edbd5ba74fcfd12c3ba53b2dfc272d76d8142e09c924ec14c6610d"
+    },
+    {
+      "file": "gta_parallax_steep.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "9f325b651f090cb454038f9be9734fd16ad053f402392133dfe7d475803e4520",
+      "candidate_sha256": "a3fc013282e7d8b245b82573d1fa3638d7e90cdfa5b216515b74679155ac8dae"
+    },
+    {
+      "file": "gta_reflect.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "b52ed4f1620ee671591367f6c9af81d31ef60771637255f102ec39bd605a99bc",
+      "candidate_sha256": "88dcf96d4c509579568c82603ccd24d0d6aef021df421e38d923c71002566225"
+    },
+    {
+      "file": "gta_reflect_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "2fe872ca7968117dd8c1d8079efed93da2860fc59fa3f4acf108f790d3180040",
+      "candidate_sha256": "3f2ac06fcc80409979efb1894e13d437bf0ca4ff6c8d783ca5a633c590b3aed8"
+    },
+    {
+      "file": "gta_spec.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "5bbeec74fc7330418f53dd4f1afb1628177a5bf8d7c9e0ca5baa3010b34675fc",
+      "candidate_sha256": "bc403bb12cbd519872cc7fdd9fbb988926debb955258b0297175289b3608df37"
+    },
+    {
+      "file": "gta_spec_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "c930786d587332db0d09b26172a162346cc602cd021173cb73d4d0472069883f",
+      "candidate_sha256": "cb077155eb5c03572faa6b500fd30ee26c83fdbd7184befc31b3aedc075d2d14"
+    },
+    {
+      "file": "gta_spec_reflect.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "b5eea7f4a763f337624e5e7b8e03f7ef50127403217cfd036ca31cc5427043d1",
+      "candidate_sha256": "0897d61d01a4afc73f81f954067d6dba5e68c70c21a7aac1bc2deba31409eb46"
+    },
+    {
+      "file": "gta_spec_reflect_decal.fxc",
+      "native_program_records_preserved": {
+        "vertex": true,
+        "pixel": true
+      },
+      "native_technique_prefix_preserved": true,
+      "declarations_byte_identical": true,
+      "upstream_sha256": "71a89db098b0eedae3cd8eb847aa0d97e42b38b4172ae4283418439bdb2e4fd3",
+      "candidate_sha256": "039b6841c7fe5548fb0a0f943544b7049baaa44286b90a1d9e6b4cb9c84d16d2"
+    }
+  ],
+  "receiver": {
+    "file": "deferred_lighting.fxc",
+    "vertex": {
+      "upstream_count": 21,
+      "candidate_count": 21,
+      "identical_programs_at_same_index": 21,
+      "changed_indices": []
+    },
+    "pixel": {
+      "upstream_count": 41,
+      "candidate_count": 41,
+      "identical_programs_at_same_index": 30,
+      "changed_indices": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        13,
+        14,
+        15,
+        16
+      ]
+    },
+    "upstream_sha256": "5a17d6fa332f2729dede09934f16520326544e50315c3c5ff31d7decd2a38472",
+    "candidate_sha256": "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da",
+    "upstream_techniques": [
+      "lightShadowDirectional",
+      "lightNoDirectional",
+      "stencilVolumePoint",
+      "lightVolumePoint",
+      "fillerVolumePoint",
+      "debugVolumePoint",
+      "lightVolumeShadowPoint",
+      "fillerVolumeShadowPoint",
+      "lightVolumeTexPoint",
+      "lightVolumeShadowTexPoint",
+      "lightShafts",
+      "corona",
+      "paraboloid_corona",
+      "brightlight",
+      "smokeBoard",
+      "waterFx",
+      "ambientScaleVolume",
+      "gbufferDepthCopy",
+      "refMipBlur"
+    ],
+    "additional_candidate_techniques": [],
+    "technique_semantics_equal": true,
+    "declarations_equal": true
+  },
+  "limit": "Byte preservation does not establish runtime resource bindings, active technique selection, illumination, shadow pixels or temporal stability."
+}

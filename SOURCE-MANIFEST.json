@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development427: restore the primary nearby emergency preference on foot; add bounded pedestrian replay. Foreground NPC flicker remains unresolved",
+  "status": "Experimental431: guarded live-only rank separation and modern pole preparation; flicker and streetlamp illumination unresolved; diagnostic432 control pending input prerequisite",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 3136,
-      "sha256": "3fc724db1028de1a5fd59efb09e907f8ca0c535ed7e2babdae6aed8a29c79baa"
+      "bytes": 3459,
+      "sha256": "9c2889734a31bd087f46523ec2a4d4a0450cdeeecb8146ec90d85aa7bb2ad541"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 5968,
-      "sha256": "1780ab7ffab449edba547620bc46a51aab558570b397138ebd61c1b2950452ce"
+      "bytes": 6559,
+      "sha256": "d70cd95dfdc70d8a92dffdab5b03032d78277ff0f03783290202eee3a16f0ffc"
     },
     {
       "path": "CHANGELOG.md",
@@ -115,8 +115,8 @@
     },
     {
       "path": "docs/compatibility-e9475a7.md",
-      "bytes": 13708,
-      "sha256": "0213b21a800eb4bc84814171f51276c7ec7db251a8003dd2a0342d127c77ba75"
+      "bytes": 14083,
+      "sha256": "af06c9fa43ae71b3c8b15612df357aefacce373e922a35e1ab5b385455528c47"
     },
     {
       "path": "docs/control-startup399.md",
@@ -279,6 +279,11 @@
       "sha256": "fe1248dddbe68c45ee518d7ade9bf127cc51d401e72dda48b78afeca65d035fd"
     },
     {
+      "path": "docs/modern431-investigation.md",
+      "bytes": 6665,
+      "sha256": "b1f8cd85e774749ef1a01d0ce53d010d427b684bbffa845d62f3b430a40bcad9"
+    },
+    {
       "path": "docs/native-atlas397.md",
       "bytes": 3084,
       "sha256": "f65c8143a3678141be1dd9186204c17773655d50fba7f6ef1770fdd3d0d12af7"
@@ -317,6 +322,11 @@
       "path": "docs/rendering-ownership.md",
       "bytes": 4734,
       "sha256": "0f241b43ac1f4dc8e8e4cf7b9d40f8e12afb772e6f166b0eeb9ecf516de1fe73"
+    },
+    {
+      "path": "docs/shader432-audit.json",
+      "bytes": 13689,
+      "sha256": "a45f8bc61a89b597bbf40d5596eed714ff431bbc9b594a246bc65ef24da316ef"
     },
     {
       "path": "docs/submission394.md",
@@ -3245,8 +3255,8 @@
     },
     {
       "path": "source/CMakeLists.txt",
-      "bytes": 74125,
-      "sha256": "a3b87e327b2fd743acdd94698ca490f14211770158ec7c656634c39277eea91c"
+      "bytes": 76260,
+      "sha256": "81ecb9ba89d1daea7dd45f5a276f4f423dc09c56906f4fdef16ff69e9b4ed2ed"
     },
     {
       "path": "source/CONFIGURATION-2.0.md",
@@ -3665,13 +3675,13 @@
     },
     {
       "path": "source/LocalShader244Runtime.inc",
-      "bytes": 1259,
-      "sha256": "434e4a2b7d2a4cc85fe269db378d4088da16a04a29e4b82f9144b89b41b32cec"
+      "bytes": 2183,
+      "sha256": "fbf256773dc9bb576b501a9451ddc8a0b48cbaa0a806db142231c8ba1edb9414"
     },
     {
       "path": "source/LocalShaderBinding244.hpp",
-      "bytes": 1862,
-      "sha256": "f695ce63bfd4dd5d2f7e23e03c48afa6537d778006b703974cf071ef1fcbcda1"
+      "bytes": 3032,
+      "sha256": "457dc38a843d44bbde3c1e8ca37d92897a3cd73393c588b3db57dee7a4135095"
     },
     {
       "path": "source/MapContribution198CRuntime.inc",
@@ -3827,6 +3837,16 @@
       "path": "source/ModernLiveFade419Runtime.inc",
       "bytes": 7399,
       "sha256": "f4a2ffa2e7abf1266c8498521f1ea23e6716c51915fdb49e25436447ef35e523"
+    },
+    {
+      "path": "source/ModernLiveRank428.hpp",
+      "bytes": 1165,
+      "sha256": "433cdeebe1c6d4c94d7177d23c56429875a60b0377395f67f66908f95ccb9c20"
+    },
+    {
+      "path": "source/ModernLiveRank428Runtime.inc",
+      "bytes": 6438,
+      "sha256": "74d241fa7a79240d144aff61db533ac6db42571958bf938594784dc31e83189d"
     },
     {
       "path": "source/ModernManager401Runtime.inc",
@@ -4000,8 +4020,8 @@
     },
     {
       "path": "source/PoleDepthRepair157Runtime.inc",
-      "bytes": 18794,
-      "sha256": "813c0a9d04544c4ee33a9066472e67db4d1a51af60fe5094ed3ded3d8ec8cbfa"
+      "bytes": 19245,
+      "sha256": "a0e203b48adf3b5933eeda66f939017feb1b5cef05186a0520b3272fe17bdefb"
     },
     {
       "path": "source/PoleDrawWitness145Runtime.inc",
@@ -4155,8 +4175,8 @@
     },
     {
       "path": "source/StartupErrorCodes129.hpp",
-      "bytes": 19084,
-      "sha256": "6576ec2461f918d8df5a53a9719c2cca1eb69f36a13e5f182322d93d7fb2aaff"
+      "bytes": 19294,
+      "sha256": "666e4110f4f3281db5558e7c34ab5a6e6fe9b61cdbf7d70d51141971ae19e346"
     },
     {
       "path": "source/StartupGuidance210.hpp",
@@ -5125,8 +5145,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 114533,
-      "sha256": "7dd2e910f036fb942af52d0fda841fa44387505a4a7612574c5072838a461595"
+      "bytes": 114990,
+      "sha256": "df9d8ce519db1cd784716c01e28f0a6c92cec3728d5e06521e01301eab9bd379"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5884,6 +5904,11 @@
       "sha256": "dec17292082af6deacd472ff0ca99767665182ffc23a021a11b8eed7ad44e9a8"
     },
     {
+      "path": "source/tests/modern-live-rank428-tests.cpp",
+      "bytes": 8255,
+      "sha256": "7ab039b5a747d0ced17e234f1dd6e0a1417281ac4135fc740def2ab52bd1867e"
+    },
+    {
       "path": "source/tests/modern-manager401-tests.cpp",
       "bytes": 3003,
       "sha256": "9d7bb4bf4bd5c012c91c6cb1626778b3dc955c37baa0b8380346c8e7e2db99c3"
@@ -6209,6 +6234,11 @@
       "sha256": "5fa950590bf1e1e7a899c9e4b9eecb2c99207826042dcb4ecf0fff13cf0fdc97"
     },
     {
+      "path": "source/tests/pole-backend428-tests.cpp",
+      "bytes": 1527,
+      "sha256": "490cf22cfa53b2d104a07090595f8d82daaf6e1ecbbed205782bf42798d5ba54"
+    },
+    {
       "path": "source/tests/pole-batch144-tests.cpp",
       "bytes": 4440,
       "sha256": "d12b7448627814ac483ac5a38997db87e78e2323356dd540f68897029f51a879"
@@ -6220,8 +6250,8 @@
     },
     {
       "path": "source/tests/pole-draw145-runtime-tests.cpp",
-      "bytes": 30107,
-      "sha256": "84022d495be982d65fff8515c3c966e20c65ffa44264aa1a4b44ee3c28c7e05d"
+      "bytes": 30271,
+      "sha256": "8470e662a5ca02e460e711532862aff11797a90bfd13d6e3abf6b314a80f1497"
     },
     {
       "path": "source/tests/pole-hook252-native.hpp",
@@ -6849,6 +6879,11 @@
       "sha256": "e5514c403cd9c62145f36f61fc1f211e4ca6caf1333dfb4298c8cd05c4997c2b"
     },
     {
+      "path": "tools/compatibility/TestLocalShader428.cpp",
+      "bytes": 1553,
+      "sha256": "59a762a2c5e5f07f42a0ce1eb2c44d7c380983a8ee363dcea144585a07529c87"
+    },
+    {
       "path": "tools/compatibility/TestNativeAtlas397.cpp",
       "bytes": 6126,
       "sha256": "9bc0a417d546202c3a184faa197805af5bd93c55c08ce7850097d4009cf5196d"
@@ -6945,13 +6980,18 @@
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 21002,
-      "sha256": "02efb42b251a246882219f49a6b51a1b1c5f5fa350e5e93a3ad98449beeaebc9"
+      "bytes": 27134,
+      "sha256": "82a3e5057d26ead466f559a629fa6c45359b75ba38b23c8e4d44169b14eee8d2"
     },
     {
       "path": "tools/runtime/ScriptHook.def",
       "bytes": 5348,
       "sha256": "6d681acc350046da6280d90ec69b184f5e73b941c154ad2cbc07bf3f2736f208"
+    },
+    {
+      "path": "tools/runtime/StarJunction432.json",
+      "bytes": 1193,
+      "sha256": "389c154f379524759f9de9304910e6de0d12506131356a858d28dc6ac3331945"
     },
     {
       "path": "tools/runtime/TemporalDeviceTrace400.hpp",
