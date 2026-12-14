@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Experimental431: guarded live-only rank separation and modern pole preparation; flicker and streetlamp illumination unresolved; diagnostic432 control pending input prerequisite",
+  "status": "Development431 with experimental433 source-only pedestrian ground receiver. Close visual qualification and building-light flicker/late fade remain open.",
   "files": [
     {
       "path": ".gitattributes",
@@ -297,6 +297,11 @@
       "path": "docs/native-owners396.md",
       "bytes": 3053,
       "sha256": "b0e61d9b74a67f54bb273be12d2473bbeb6b8a9b99555d690d857ff7aa6b17fa"
+    },
+    {
+      "path": "docs/pedestrian-ground433.md",
+      "bytes": 2790,
+      "sha256": "66b58e5e915f029c3c1dd8ec0b3b9c749fe64eedbe933512c59195f81fecdcc3"
     },
     {
       "path": "docs/performance-baseline391.md",
@@ -6844,6 +6849,11 @@
       "sha256": "1688472bd5987d744298b18c14d990a0ead26ef252e81b9b29def7344dc640e3"
     },
     {
+      "path": "tools/compatibility/PairPedGround433.py",
+      "bytes": 4314,
+      "sha256": "e19329a64f6c3e8ca8fb35d3db075fcff43da5f8498046f15d6632e7e25cfcb5"
+    },
+    {
       "path": "tools/compatibility/PairReceiver402.py",
       "bytes": 2847,
       "sha256": "f74988037fe72f9bf0a9e2fcfb24b8584cff0542f0c0a2515744e224a16ddbc1"
@@ -6907,6 +6917,11 @@
       "path": "tools/compatibility/TestNativeSubmission394.cpp",
       "bytes": 7272,
       "sha256": "e5c4d30be01ab943d6325814421cb445f28a71512c37e11c56aacd1800f3973e"
+    },
+    {
+      "path": "tools/compatibility/TestPedGround433.py",
+      "bytes": 2480,
+      "sha256": "f3a7492b07a45c6f779729cf7b7285a6f893208603a8d0edf53037b5fc115c47"
     },
     {
       "path": "tools/compatibility/TestReceiver392.py",
