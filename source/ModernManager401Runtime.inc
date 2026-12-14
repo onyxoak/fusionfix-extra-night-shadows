@@ -26,6 +26,17 @@ void __cdecl Update(){
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  std::array<uint32_t,7> keys{};
  for(int slot=1;slot<8;++slot)(void)ModernOwners396::ReadSlot(slot,&keys[size_t(slot-1)]);
+ // Register the modern manager's selected keys for the existing
+ // deferred-draw trace. The modern manager bypasses the legacy selector.
+ if(CaptureDiagnostic44::sampleSources.load(std::memory_order_acquire)&&CShadows::pFrameCounter){
+  const uint32_t frame=*CShadows::pFrameCounter;
+  const uint32_t tick=GetTickCount();
+  for(size_t i=0;i<keys.size();++i){
+   if(!keys[i])continue;
+   ShadowTrace34::Track(keys[i]);
+   ShadowTrace34::Emit({436,frame,tick,keys[i],int(i+1),0,0,0,0,0,0,0});
+  }
+ }
  VehicleBoxes216::SelectedModern401(keys);ModernLiveFade419::Publish420();++updates;
 }
 void PrepareHooks(const pe::Image& image){

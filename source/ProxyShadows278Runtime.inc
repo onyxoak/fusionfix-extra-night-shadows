@@ -112,6 +112,22 @@ bool ContextFresh(uint32_t frame,const rage::CLightSource& light,uint64_t addres
   proxy278::Usable(current,list,frame,now)&&Copy(address,again)&&!std::memcmp(&again,&light,sizeof(light));
 }
 void Lookup(SafetyHookContext& regs) noexcept {
+ // Capture-only record of what the fallback supplied to each tracked receiver.
+ struct LookupTrace437 {
+  uint32_t key{},frame{},tick{};
+  int stage{},snapshotAge{-1},selection{},carMarker{};
+  uint32_t payload{};
+  ~LookupTrace437() noexcept {
+   if(key)ShadowTrace34::Emit({437,frame,tick,key,stage,snapshotAge,selection,carMarker,
+                              float(payload&0xffffu),float(payload>>16),0,0});
+  }
+  void Ready(const proxy278::Upload& output) noexcept {
+   if(!key)return;
+   uint32_t hash=2166136261u;
+   for(const auto& row:output.rows)for(float value:row)hash=(hash^std::bit_cast<uint32_t>(value))*16777619u;
+   payload=hash;
+  }
+ };
  if(!active.load(std::memory_order_acquire))return;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  auto* device=VehicleBoxes216::Device();if(!device){++refused;return;}
@@ -126,13 +142,22 @@ void Lookup(SafetyHookContext& regs) noexcept {
  uint32_t frame{};rage::CLightSource light{};const uint64_t address=uint64_t(regs.edi)-0x28;
  FixtureShadow244::Record fixture{};bool fixtureKnown=false;
  ProxyEmitter332::Witness emitter332{};
- proxy278::Selection selected{};proxy278::Upload output{};
+ LookupTrace437 trace;
+ proxy278::Light numeric{};
+ std::array<proxy278::Plane,5> planes{};
+ unsigned planeCount=0;
+ uint32_t now{};
  {
  const traffic_signal::fresh_page::Operation44 pages278(32);const immediate_region33::Scope regions278;
  if(!Frame(frame)||!Copy(address,light)||(light.mType!=rage::LT_POINT&&light.mType!=rage::LT_SPOT)||
     !std::isfinite(light.mIntensity)||light.mIntensity<=0)return;
- const auto now=GetTickCount();if(!CurrentSnapshot(frame,now))return;
- proxy278::Light numeric{};
+ now=GetTickCount();
+ if(CaptureDiagnostic44::sampleSources.load(std::memory_order_relaxed)&&ShadowTrace34::Tracked(uint32_t(light.mCastShadows))){
+  trace.key=uint32_t(light.mCastShadows);trace.frame=frame;trace.tick=now;
+  trace.carMarker=VehicleBoxes216::markerPending372;
+ }
+ if(!CurrentSnapshot(frame,now))return;
+ if(trace.key){trace.stage=1;trace.snapshotAge=int(frame-current.frame);}
  numeric.position={light.mPosition.x,light.mPosition.y,light.mPosition.z};numeric.direction={light.mDirection.x,light.mDirection.y,light.mDirection.z};
  numeric.radius=light.mRadius;numeric.outer=light.mOuterConeAngle;numeric.key=uint32_t(light.mCastShadows);
  numeric.flags=light.mFlags;numeric.type=uint32_t(light.mType);numeric.mapped=VehicleBoxes216::Mapped(light);numeric.cached=light.mShadowCacheIndex>=0;
@@ -155,35 +180,54 @@ void Lookup(SafetyHookContext& regs) noexcept {
   (void)selector.Select(numeric,{}, {},current.focus,{},now,settings);
   return;
  }
- std::array<proxy278::Plane,5> planes{};unsigned planeCount=0;
- const auto view=PlayerShadowAllocation::ReadGameplayView();if(view.valid)planeCount=proxy278::Planes(view.view,view.projection,planes);
- bool fresh=false;
- // A recycled selected slot is removed and selection repeats over all the
- // remaining copied candidates. Never truncate the upload or dereference its
- // stale owner, and never discard valid candidates because cars selected zero.
- for(unsigned attempt=0;attempt<=current.propCount+current.pedCount;++attempt){
-  selected=selector.Select(numeric,std::span(current.props.data(),current.propCount),
-                           std::span(current.peds.data(),current.pedCount),current.focus,
-                           std::span(planes.data(),planeCount),now,settings);
-  if(SelectedFresh(selected)){fresh=true;break;}
+ const auto view=PlayerShadowAllocation::ReadGameplayView();
+ if(view.valid)planeCount=proxy278::Planes(view.view,view.projection,planes);
  }
- if(!fresh||(!selected.pedCount&&!selected.shapeCount))return;
- if(!proxy278::MakeUpload(current,selected,settings,VehicleBoxes216::proxyAuxiliary278,output)||
-    !ContextFresh(frame,light,address,GetTickCount())||(numeric.fixtureKnown&&!FixtureShadow244::Fresh(fixture)))return;
+ for(;;){
+  proxy278::Selection selected{};
+  proxy278::Upload output{};
+  {
+   const traffic_signal::fresh_page::Operation44 pages278(32);const immediate_region33::Scope regions278;
+   // A recycled caster can be replaced by another current caster from this
+   // draw list. Never truncate a prop or carry forward an older upload.
+   bool fresh=false;
+   for(unsigned attempt=0;attempt<=current.propCount+current.pedCount;++attempt){
+    selected=selector.Select(numeric,std::span(current.props.data(),current.propCount),
+                             std::span(current.peds.data(),current.pedCount),current.focus,
+                             std::span(planes.data(),planeCount),now,settings);
+    if(SelectedFresh(selected)){fresh=true;break;}
+   }
+   if(trace.key){trace.stage=2;trace.selection=int(selected.pedCount*256u+selected.shapeCount);}
+   if(!fresh||(!selected.pedCount&&!selected.shapeCount))return;
+   if(trace.key)trace.stage=6;
+   if(!proxy278::MakeUpload(current,selected,settings,VehicleBoxes216::proxyAuxiliary278,output)||
+      !ContextFresh(frame,light,address,GetTickCount())||(fixtureKnown&&!FixtureShadow244::Fresh(fixture)))return;
+  }
+  // The marker stays clear during the upload and the following verification.
+  if(trace.key)trace.stage=7;
+  if(FAILED(device->SetPixelShaderConstantF(151,output.rows[0].data(),29))){(void)Clear(device);++refused;return;}
+  {
+   const traffic_signal::fresh_page::Operation44 pages278(32);const immediate_region33::Scope regions278;
+   if(trace.key)trace.stage=8;
+   if(!SelectedFresh(selected)||!ContextFresh(frame,light,address,GetTickCount())||
+      (fixtureKnown&&!FixtureShadow244::Fresh(fixture)))return;
+   if(emitter332.family&&!ProxyEmitter332::Fresh(emitter332)){
+    // Issuer validation grants a ranking bonus only. If it changes after
+    // selection, discard that selection and rank the current packet again
+    // without an issuer history. All draw and caster validation still runs.
+    emitter332={};
+    numeric.source.issuer={};
+    if(trace.key)trace.carMarker|=2;
+    continue;
+   }
+  }
+  if(trace.key){trace.stage=4;trace.Ready(output);}
+  markerPending=true;pendingDevice=device;
+  if(FAILED(device->SetPixelShaderConstantF(180,output.marker.data(),1))){(void)Clear(device);++refused;return;}
+  if(trace.key)trace.stage=5;
+  ++draws;
+  return;
  }
- // Permission/read scopes end before each native device call. Revalidate
- // source, list/frame and selected generations in a new read-only phase.
- // The issuer witness is checked here before enabling the marker; no redundant
- // owner/descriptor validation is needed before the inactive constant upload.
- if(FAILED(device->SetPixelShaderConstantF(151,output.rows[0].data(),29))){(void)Clear(device);++refused;return;}
- {
- const traffic_signal::fresh_page::Operation44 pages278(32);const immediate_region33::Scope regions278;
- if(!SelectedFresh(selected)||!ContextFresh(frame,light,address,GetTickCount())||(fixtureKnown&&!FixtureShadow244::Fresh(fixture))||
-    (emitter332.family&&!ProxyEmitter332::Fresh(emitter332)))return;
- }
- markerPending=true;pendingDevice=device;
- if(FAILED(device->SetPixelShaderConstantF(180,output.marker.data(),1))){(void)Clear(device);++refused;return;}
- ++draws;
 }
 void AfterDraw(SafetyHookContext&) noexcept {
  if(postDrawObserver388)postDrawObserver388();

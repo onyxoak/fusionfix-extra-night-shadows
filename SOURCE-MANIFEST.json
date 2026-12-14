@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development431 with experimental433 source-only pedestrian ground receiver. Close visual qualification and building-light flicker/late fade remain open.",
+  "status": "Development438. Matched Star Junction on-foot fallback flicker correction verified. General fading and release qualification remain open.",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 3459,
-      "sha256": "9c2889734a31bd087f46523ec2a4d4a0450cdeeecb8146ec90d85aa7bb2ad541"
+      "bytes": 3480,
+      "sha256": "5861714dd72bb4a18ab1eb8872bef9c84993cfbf8c784a9eea4b88c269238246"
     },
     {
       "path": "BUILD.md",
@@ -282,6 +282,11 @@
       "path": "docs/modern431-investigation.md",
       "bytes": 6665,
       "sha256": "b1f8cd85e774749ef1a01d0ce53d010d427b684bbffa845d62f3b430a40bcad9"
+    },
+    {
+      "path": "docs/modern438-flicker.md",
+      "bytes": 2815,
+      "sha256": "d831e2a7b8267a3e8a84ed06a6f8e2167f86a63b2d7e37d4fb17ae5bd1d5367d"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3855,8 +3860,8 @@
     },
     {
       "path": "source/ModernManager401Runtime.inc",
-      "bytes": 3004,
-      "sha256": "d8a3b0906c34248eff2d8f14b36bbae4e1ca209685d012687cb28eb9b5b8185e"
+      "bytes": 3504,
+      "sha256": "58820f823ec504502b6b47ab050b7b2574ce635af514ac15032802ce9af89e10"
     },
     {
       "path": "source/ModernModelBridge404Runtime.inc",
@@ -4080,8 +4085,8 @@
     },
     {
       "path": "source/ProxyShadows278Runtime.inc",
-      "bytes": 16294,
-      "sha256": "d43e9f4786a6d94dbeba603fd64a8238de7d62e194588c011a65313881665fff"
+      "bytes": 17821,
+      "sha256": "bd8512c41e334cddaa4e2dbf1154e5bf24c5e031a413e36adb9d14c002297d09"
     },
     {
       "path": "source/PublicLightingIni93.hpp",
@@ -5151,7 +5156,7 @@
     {
       "path": "source/standalone-runtime.cpp",
       "bytes": 114990,
-      "sha256": "df9d8ce519db1cd784716c01e28f0a6c92cec3728d5e06521e01301eab9bd379"
+      "sha256": "f1f5a639b42d2af4e232a3a08f36c093812034ad7aaf3766128114c73a92dab6"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5495,8 +5500,8 @@
     },
     {
       "path": "source/tests/empty-work371-tests.cpp",
-      "bytes": 14094,
-      "sha256": "4916ca4aae7c3d720b4bf34a44edd469f09efab088acbbd8e47d60461e4cf1ac"
+      "bytes": 14377,
+      "sha256": "4c0237202b1347ad9f1da52980196200efc2a3cd73e16ef913b5c9f3fb230cb6"
     },
     {
       "path": "source/tests/exclude370-reference.inc",
@@ -6370,8 +6375,8 @@
     },
     {
       "path": "source/tests/proxy-runtime278-tests.cpp",
-      "bytes": 18731,
-      "sha256": "c5488d66704da2efab3dd78539b5b1655a51611ee2ebb6bc458155aa92d5ee46"
+      "bytes": 19644,
+      "sha256": "04910233595f16ed69206052a0b76c3a281fb4703d16a2cd7054e920611d3eef"
     },
     {
       "path": "source/tests/proxy-shapes278-tests.cpp",

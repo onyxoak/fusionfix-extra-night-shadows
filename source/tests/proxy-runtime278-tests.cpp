@@ -3,6 +3,7 @@
 #include <cassert>
 #include <array>
 #include <atomic>
+#include <bit>
 #include <cstring>
 #include <vector>
 #include <iostream>
@@ -95,6 +96,12 @@ namespace FixtureShadow244 {
  const Record* Find259(uint32_t key,uint32_t frame){return record.key==key&&record.frame==frame?&record:nullptr;}
  bool Fresh(const Record& r){return fixtureFresh&&r.owner==record.owner&&r.frame==CShadows::frame;}
 }
+namespace CaptureDiagnostic44 {std::atomic<bool> sampleSources{false};}
+namespace ShadowTrace34 {
+struct Event {uint32_t stage,frame,tick,key;int32_t a,b,c,d;float x,y,z,w;};
+bool Tracked(uint32_t) noexcept {return false;}
+void Emit(Event) noexcept {}
+}
 namespace ProxyEmitter332 {
  struct Witness {unsigned family{};traffic_signal::Identity identity{};};
  bool enabled=false,fresh=true;unsigned family=1,binds=0,validations=0;
@@ -179,7 +186,19 @@ int main(){
    Reset();ProxyEmitter332::enabled=true;ProxyEmitter332::family=family;CaptureScene();regs=Registers();
    if(!stale)ProxyEmitter332::fresh=false;
    else uploadObserver=[](unsigned start,const float*){if(start==151)ProxyEmitter332::fresh=false;};
-   Lookup(regs);CheckCleared();assert(!draws&&!markerPending);
+   Lookup(regs);
+   assert(draws==1&&markerPending&&ProxyEmitter332::validations==1);
+   assert(testDevice278.calls.size()==4&&testDevice278.calls[1].start==151&&testDevice278.calls[2].start==151);
+   AfterDraw(regs);CheckCleared();
+   // A current packet is still required when the ranking witness is lost.
+   Reset();ProxyEmitter332::enabled=true;ProxyEmitter332::family=family;CaptureScene();regs=Registers();
+   unsigned uploads{};
+   uploadObserver=[&](unsigned start,const float*){
+    if(start!=151)return;
+    if(++uploads==1)ProxyEmitter332::fresh=false;
+    if(uploads==2)testLight278.mRadius+=1;
+   };
+   Lookup(regs);CheckCleared();assert(!draws&&!markerPending&&uploads==2);
   }
   Reset();ProxyEmitter332::enabled=true;ProxyEmitter332::family=family;CaptureScene();hasMap=true;regs=Registers();Lookup(regs);
   CheckCleared();assert(!draws); // real mapped coverage remains authoritative

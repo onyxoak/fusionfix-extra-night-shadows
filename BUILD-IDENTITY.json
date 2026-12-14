@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 431,
-  "status": "Experimental431: guarded live-only rank separation and modern pole preparation; flicker, streetlamp illumination and physical-pole acceptance unresolved. Runtime resumption blocked by missing DirectInput mouse.",
-  "asi_sha256": "d985b3480daba4e6f650229b702bbc406629e97554bf9f1491898def3f8ae943",
-  "pdb_sha256": "5955455d4bcb7c11a849b280f17cc0c2f5fe44365de1609cb3b2a47a32cd3be9",
+  "candidate": 438,
+  "status": "Development438: verified Star Junction on-foot fallback flicker correction with pinned FusionFix and native DLAA. General fade and release qualification remain open.",
+  "asi_sha256": "f0c3d715ee49cdbf5a54121c5868e81a74775985043e8f22e24c78d28f571c0b",
+  "pdb_sha256": "0d15b0582e23ed3f591d162c5feafa0b16760028c699b92e6de6f51ac00542b0",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "239 current offline checks passed:237 CTest and two fresh logging fixtures. Four prior exclusions remain. Not a general visual pass.",
-  "binary_build_log_label": "candidate431",
+  "regressions": "13 focused 438 CTest checks passed. Matched on-foot rendered comparison recorded 15 to 0 cyan flashes. No broad compatibility or release claim.",
+  "binary_build_log_label": "candidate438",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 431,
+  "maintenance_checkpoint": 438,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -38,5 +38,6 @@
   "runtime427_followup": "docs/modern-primary427.md",
   "scene431_compiled_sha256": "a1b079fbe7cbfe30d8c7746b4d99cd426df98b7a0816eea486f3d3b8a75474e1",
   "runtime431_followup": "docs/modern431-investigation.md",
-  "shader432_audit": "docs/shader432-audit.json"
+  "shader432_audit": "docs/shader432-audit.json",
+  "runtime438_followup": "docs/modern438-flicker.md"
 }

@@ -108,6 +108,7 @@ using IDirect3DDevice9=proxy_fixture::Device;
 std::atomic<bool> addonActive{true};bool bExtraNightShadows=true;
 namespace VehicleBoxes216 {
 std::array<float,2> proxyAuxiliary278{};
+bool markerPending372=false;
 IDirect3DDevice9* Device()noexcept{return proxy_fixture::deviceAvailable?&proxy_fixture::device:nullptr;}
 bool Mapped(const rage::CLightSource&)noexcept{return proxy_fixture::isMapped;}
 }
@@ -120,6 +121,12 @@ namespace FixtureShadow244 {
 struct Identity {uint32_t owner=0x50000,slot=1,reference=2,pool=0x30000,model=4,storage=0x50000,flags=0x40000;};
 struct Record {proxy278::Pose pose{};uint32_t modelIndex=4;Identity identity;};
 bool Fresh(const Record&)noexcept{++proxy_fixture::calls.fresh;return true;}
+}
+namespace CaptureDiagnostic44 {std::atomic<bool> sampleSources{false};}
+namespace ShadowTrace34 {
+struct Event {uint32_t stage,frame,tick,key;int32_t a,b,c,d;float x,y,z,w;};
+bool Tracked(uint32_t) noexcept {return false;}
+void Emit(Event) noexcept {}
 }
 namespace ProxyEmitter332 {
 struct Witness {uint32_t family{};FixtureShadow244::Identity identity;};
