@@ -6,7 +6,7 @@
   "pdb_sha256": "0d15b0582e23ed3f591d162c5feafa0b16760028c699b92e6de6f51ac00542b0",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "13 focused 438 CTest checks passed. Matched on-foot rendered comparison recorded 15 to 0 cyan flashes. No broad compatibility or release claim.",
+  "regressions": "243 distinct CTest checks passed across the full run and focused retries. The matched on-foot comparison recorded 15 to 0 cyan flashes, with a second two-minute trace-off confirmation.",
   "binary_build_log_label": "candidate438",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
   "maintenance_checkpoint": 438,

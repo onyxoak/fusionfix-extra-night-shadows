@@ -48,3 +48,26 @@ Verified in the matched on-foot Star Junction scene. The separate
 multi-second map-loss and approach/departure fade issues remain open.
 This test does not qualify highway projection, tunnel lighting, nightclub
 artifacts, physical pole shadows, or other FusionFix revisions.
+
+## Frame-time observation
+
+A separate 60-second PresentMon run with diagnostics off used 21:00 clear
+weather, traffic 100, High, uncapped 2560×1440 and native DLAA. Both endpoint
+images were reviewed. Actual camera and player remained fixed, with expected
+temporal projection jitter and naturally varying traffic and HUD. The captured
+59.95 seconds had 58.16 average presents/s, a 30.01 FPS 1% low, 29.34 ms p99 and
+a 49.82 ms maximum present interval. This single view does not establish a
+performance gain over 2.1.0 or a citywide minimum. The original unprivileged
+ETW attempt returned access denied, and the authorized elevation route then
+recorded the complete capture.
+
+A second close on-foot camera angle faced the All About Me storefront at the
+same 23:00 clear settings. Across 481 samples in 34.98 seconds, the reviewed
+high-change windows showed changing signage and moving vehicles/pedestrians,
+with the magenta pool still visible. This additional post-fix check had no
+matched pre-fix capture at that angle.
+
+All 243 distinct CTest checks passed across the initial run and focused retries.
+The initial run passed 239. Three logging/config fixtures passed in fresh
+output folders and the proxy numerical check passed with the existing local
+worker opt-in. Earlier fixture output was preserved.

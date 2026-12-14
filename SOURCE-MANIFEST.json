@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 3480,
-      "sha256": "5861714dd72bb4a18ab1eb8872bef9c84993cfbf8c784a9eea4b88c269238246"
+      "bytes": 3521,
+      "sha256": "68cf75169e98c8b55f9e496fa8a0a36c01d946a4b51db5d5bb9ba22c98886ccd"
     },
     {
       "path": "BUILD.md",
@@ -45,8 +45,8 @@
     },
     {
       "path": "CHANGELOG-2.1.1-dev.md",
-      "bytes": 6559,
-      "sha256": "d70cd95dfdc70d8a92dffdab5b03032d78277ff0f03783290202eee3a16f0ffc"
+      "bytes": 7296,
+      "sha256": "92b9fe01a5960ed7fc24aad6a88e1275d098f320d38a4ee8a53b0e7cba3884d5"
     },
     {
       "path": "CHANGELOG.md",
@@ -285,8 +285,8 @@
     },
     {
       "path": "docs/modern438-flicker.md",
-      "bytes": 2815,
-      "sha256": "d831e2a7b8267a3e8a84ed06a6f8e2167f86a63b2d7e37d4fb17ae5bd1d5367d"
+      "bytes": 4146,
+      "sha256": "6e7b5bd185d88d15b3c996fff59e80a0f3d0fbcfc64277f270bdc2e299db05c1"
     },
     {
       "path": "docs/native-atlas397.md",

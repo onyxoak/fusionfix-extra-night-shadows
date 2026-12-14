@@ -2,6 +2,17 @@
 
 Development preview; not a qualified public release.
 
+- Fixed a recurring Star Junction pavement flash caused by the supplemental
+  prop-shadow fallback dropping a draw when its ranking witness became stale.
+  The fallback reselects current casters once and retains both native maps and
+  supplemental shadow systems. Two matched on-foot captures showed zero cyan
+  flashes after the fix, including a two-minute run with tracing disabled.
+  [On-foot test report](docs/modern438-flicker.md)
+- Verified native FusionFix DLAA at 2560×1440. The 60-second close Star
+  Junction observation at 21:00, clear weather, traffic 100, High and uncapped
+  measured 58.2 FPS average and a 30.0 FPS 1% low. This is one scene.
+  Delayed distance fades and remaining location regressions are under review.
+
 - Experimental431 separates cache-only retention from live-list ranking for
   freshly validated model and native building/object lights, while leaving
   native cache ranking and allocation ownership with FusionFix. Sampled
