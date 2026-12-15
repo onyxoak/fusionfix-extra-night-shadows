@@ -77,3 +77,33 @@ then inspect approach/departure temporal evidence at a second native building
 light cluster. Preserve dark clear conditions, rendered camera matching and the
 two fallbacks. Do not treat arbitrary image changes as failures without visual
 review, or selection flags as evidence of visible geometry shadows.
+
+## Follow-up control and package
+
+The Celtica/Kunzite St building-light view recorded594images/44.93s with594
+distinct sampled frame counters. All native slot owners remained unchanged.
+Full-view ranked review showed moving people and retained light pools. This
+bounded observation does not qualify citywide behavior or imply map execution.
+
+The corrected contact fixture recorded223images/14.94s with the new receiver
+and186images/14.97s with the old418 receiver and the same440 ASI. Actual view
+was read in both runs; the civilian position/model matched, but clothing and
+traffic allocation differed. Visual review did not establish a clear contact
+improvement. Do not accept the433 contact shader for release on this evidence.
+
+Session16260 hung after normal exit confirmation. A2945442679-byte dump was
+preserved, then only that authenticated isolated process was closed. Offline
+thread contexts and raw stack scan are retained. They are not symbolized
+unwinding and do not establish responsibility. Old-receiver control36584 exited
+normally. The restored new-receiver session1712 also reached rendered gameplay,
+restored the on-foot view and23:00clear, then exited normally. The single prior
+long-session exit hang remains Unresolved; no shader attribution was established.
+The isolated game is now closed with440 and the new receiver staged.
+
+Private test ZIP Libertys-Shadows-2.1.1-dev440-modern.zip has SHA256
+656cc302b419cde119dbb373fb56ae07e81d3385ad637abf4bc26bfdc152e927.
+CRC and every staged entry hash matched. It is explicitly unqualified, contains
+functional mod/shaders, useful setup/changelog/support guidance and licenses;
+no game files, helpers, logs, personal data or investigation report is bundled.
+The package corresponds to implementation commit0522846. This follow-up changes
+documentation only. Earlier438 package remains available as rollback.

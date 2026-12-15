@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development440. Contact receiver runtime experiment, continuous camera replay and measured performance. General flicker and release qualification remain open.",
+  "status": "Development440. Runtime controls, packaged private test and unresolved acceptance limits documented.",
   "files": [
     {
       "path": ".gitattributes",
@@ -290,8 +290,8 @@
     },
     {
       "path": "docs/modern440-contact.md",
-      "bytes": 4855,
-      "sha256": "39e8dfad6c773d16f8fbf833f3f9ba655e1886268cf08d39ebfaaeaa0c40de9b"
+      "bytes": 6728,
+      "sha256": "d66914e87fd5467de51f973ae479b221567e204caec8f3f23055731c1b41eafe"
     },
     {
       "path": "docs/native-atlas397.md",
