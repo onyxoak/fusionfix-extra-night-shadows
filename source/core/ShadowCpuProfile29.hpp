@@ -10,7 +10,8 @@ namespace shadow_cpu29 {
 enum class Phase : unsigned { Selection, Sources, ModelPre, ModelResolve,
  ModelPoint, ModelPost, ModelPromote, ModelQueued, OwnerMatch,
  PageCheck, RenderOther, RenderStatic, RenderCachedDynamic, RenderUncached,
- PageBatch30, ProjectionConstruct69, ProjectionIntern69, ProjectionQueued69, ProjectionWinner69, Count };
+ PageBatch30, ProjectionConstruct69, ProjectionIntern69, ProjectionQueued69, ProjectionWinner69,
+ ProxyCapture443,ProxyLookup443,VehicleCapture443,VehicleLookup443,ModernManager443,Count };
 constexpr std::array<const char*,unsigned(Phase::Count)> Names{
  "selection_inclusive","source_validation_inclusive","model_pre",
  "model_resolve_inclusive","model_point_inclusive","model_post",
@@ -18,7 +19,8 @@ constexpr std::array<const char*,unsigned(Phase::Count)> Names{
  "page_check","render_other_inclusive","render_static_inclusive",
  "render_cached_dynamic_inclusive","render_uncached_inclusive","page_batch30",
  "projection_constructor_inclusive69","projection_intern_inclusive69",
- "projection_queued_inclusive69","projection_winner_inclusive69"};
+ "projection_queued_inclusive69","projection_winner_inclusive69",
+ "proxy_capture443","proxy_lookup443","vehicle_capture443","vehicle_lookup443","modern_manager_inclusive443"};
 struct Counter {
  std::atomic<uint32_t> calls{0}, samples{0};
  std::atomic<uint64_t> ticks{0}, maximum{0};

@@ -30,6 +30,7 @@ modern_priority411::Source Source(const rage::CLightSource* light,float& squared
  return kind;
 }
 float __cdecl Priority(const rage::CLightSource* light,float distance) {
+ ModernCacheRank445::Reset();
  float adjusted=distance;
  const bool active=enabled.load(std::memory_order_acquire)&&addonActive.load(std::memory_order_acquire);
  if(active){
@@ -43,10 +44,10 @@ float __cdecl Priority(const rage::CLightSource* light,float distance) {
  const auto result=hook.ccall<float>(light,adjusted);
  if(!active)return result;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
- // One native rank serves both live and cached allocation. Reapplying cache
- // retention here can keep a fully faded live slot ahead of its waiting
- // replacement. Preserve the upstream result, including completed releases.
- ModernCache413::After();return result;
+ // Normalize only the cache lane of a freshly owned scenery source. The
+ // authenticated insertion callback restores its exact original live rank,
+ // including completed releases, so a faded live slot can still hand over.
+ ModernCache413::After();return ModernCacheRank445::Normalize(light,result);
 }
 void PrepareHooks(const pe::Image& image){
  Require(!hook&&ModernOwners396::prepared,"modern_priority411_preparation_order");

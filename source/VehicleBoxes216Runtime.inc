@@ -5,6 +5,7 @@
 #include "core/VehicleMapProjection317.hpp"
 #include "core/ModernMapProjection398.hpp"
 #include "PixelConstants225.hpp"
+#include "core/ShadowCpuProfile29.hpp"
 namespace ProxyShadows278 {bool EnablePostDraw372() noexcept;bool PostPrepared372() noexcept;}
 namespace VehicleBoxes216 {
 bool requested=false,prepared=false;
@@ -52,6 +53,7 @@ bool Position(uintptr_t entity,vehicle_box216::V& p) noexcept {
  uint32_t matrix{};return entity>=0x10000&&Copy(entity+0x20,matrix)&&matrix>=0x10000&&Copy(matrix+0x30,p)&&vehicle_box216::Finite(p);
 }
 void Capture(SafetyHookContext& regs) noexcept {
+ const shadow_cpu29::Scope cpu443(shadow_cpu29::Phase::VehicleCapture443);
  // This authenticated handover has one hook owner. Proxy capture still runs
  // on all car-off/empty/refusal returns, after car capture releases its cell.
  struct CaptureProxy278 {SafetyHookContext& regs;~CaptureProxy278(){ProxyShadows278::Capture(regs);}}proxy278{regs};
@@ -139,6 +141,7 @@ bool Mapped(const rage::CLightSource& light) noexcept {
  return false;
 }
 void Lookup(SafetyHookContext& regs) noexcept {
+ const shadow_cpu29::Scope cpu443(shadow_cpu29::Phase::VehicleLookup443);
  if(!active.load(std::memory_order_acquire))return;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  const auto thread=GetCurrentThreadId();if(owner&&owner!=thread){++refused;return;}owner=thread;

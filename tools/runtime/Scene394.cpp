@@ -36,6 +36,7 @@ class Scene394 final:public ScriptThread {
  unsigned stage=0,car=0,oldCar=0,ped=0,player=0,cam=0,hour=0,minute=0,weather=0;
  ULONGLONG deadline=0,poll=0;float oldX=0,oldY=0,oldZ=0,oldHeading=0,x=0,y=0,z=0,heading=0;
  unsigned pendingModel{};
+ unsigned heldHour446{},heldMinute446{};bool holdClock446=false;
  std::wstring lastAction;bool saved=false,simulationFrozen=false,following=false;
  float followDistance=5.f,followHeight=1.5f,followPitch=-5.f;
  struct CameraPose {
@@ -272,6 +273,7 @@ class Scene394 final:public ScriptThread {
  }
  void Restore() {
   if(!saved)return;
+  holdClock446=false;
   RemoveActor424();RemoveWitness431();
   StopDriving();
   if(simulationFrozen){Call("SET_TIME_SCALE",1.f);simulationFrozen=false;}
@@ -298,7 +300,8 @@ class Scene394 final:public ScriptThread {
   const auto h=GetPrivateProfileIntW(L"scene",L"Hour",21,ini);
   const auto m=GetPrivateProfileIntW(L"scene",L"Minute",0,ini);
   if(h>23||m>59)throw std::runtime_error("invalid test clock");
-  Call("RELEASE_TIME_OF_DAY");Call("SET_TIME_OF_DAY",h,m);Call("FORCE_TIME_OF_DAY",h,m);
+  Call("RELEASE_TIME_OF_DAY");Call("SET_TIME_OF_DAY",h,m);
+  heldHour446=h;heldMinute446=m;holdClock446=true;
   Call("FORCE_WEATHER_NOW",1u);
   unsigned actualH=99,actualM=99,actualWeather=99;
   Call("GET_TIME_OF_DAY",&actualH,&actualM);Call("GET_CURRENT_WEATHER",&actualWeather);
@@ -375,6 +378,9 @@ protected:
    if(stage==3&&(witnessPending431||witnessUntil431>GetTickCount64()))WitnessTick431();
    // Static tests retain low-frequency control polling only.
    if(stage!=3||GetTickCount64()<poll)return;poll=GetTickCount64()+1000;
+   // Hold the simulation clock too; a forced visual hour masks the real clock.
+   // One existing control poll per second, no physics/time-scale freeze.
+   if(holdClock446)Call("SET_TIME_OF_DAY",heldHour446,heldMinute446);
    wchar_t action[64]{};GetPrivateProfileStringW(L"scene",L"Action",L"",action,64,ini);
    if(lastAction==action)return;lastAction=action;
    if(sweepActive&&lastAction!=L"inspect"){sweepActive=false;Log("SWEEP_CANCELLED");}
@@ -406,7 +412,7 @@ protected:
    }
    else if(lastAction==L"lights-off"){Call("FORCE_CAR_LIGHTS",car,1u);Log("CONTROL_LIGHTS_OFF");}
    else if(lastAction==L"lights-on"){Call("FORCE_CAR_LIGHTS",car,2u);Log("CONTROL_LIGHTS_ON");}
-   else if(lastAction==L"day"){Call("FORCE_TIME_OF_DAY",12u,0u);Log("CONTROL_DAY");}
+   else if(lastAction==L"day"){Call("RELEASE_TIME_OF_DAY");heldHour446=12;heldMinute446=0;holdClock446=true;Call("SET_TIME_OF_DAY",12u,0u);Log("CONTROL_DAY");}
    else if(lastAction==L"night"||lastAction==L"conditions"){Conditions();}
    else if(lastAction==L"freeze"){Call("SET_TIME_SCALE",0.f);simulationFrozen=true;Log("SIMULATION_SLOW_REQUESTED","time_scale0 requested; actual motion is not proven frozen");}
    else if(lastAction==L"unfreeze"){Call("SET_TIME_SCALE",1.f);simulationFrozen=false;Log("SIMULATION_RUNNING");}

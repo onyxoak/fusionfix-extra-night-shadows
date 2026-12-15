@@ -31,6 +31,14 @@ namespace ModernOwners396 {DWORD ownerThread=GetCurrentThreadId();bool fresh=tru
 namespace ModelLightShadow20 {uintptr_t CurrentOwner396(uint32_t key,uint32_t){return registry.Contains(key)&&ModernOwners396::fresh?42u:0u;}}
 std::array<rage::CLightSource,2> fixtureBank{};
 namespace PlayerShadowAllocation {const rage::CLightSource* CurrentLights(){return fixtureBank.data();}uint32_t CurrentCount(){return uint32_t(fixtureBank.size());}}
+namespace TrafficSignal {
+ struct Match {traffic_signal::Identity identity{};uint32_t modelInfo{};};
+ inline bool nativeFresh444=true;inline uint32_t generation444=7;
+ bool MatchOwner(uintptr_t owner,Match& match){if(!nativeFresh444||owner!=0x600000)return false;match={{1,2,3,0x600000,5,generation444,8},11};return true;}
+}
+namespace ModernNativeOwner444 {
+ uintptr_t Owner(uint32_t key,TrafficSignal::Match& match){return key==0x600001&&TrafficSignal::MatchOwner(0x600000,match)?0x600000:0;}
+}
 #include "modern-cache413-runtime-extracted.inc"
 int main(){
  using namespace ModernCache413;
@@ -67,5 +75,16 @@ int main(){
  const auto ownerThread=ModernOwners396::ownerThread;ModernOwners396::ownerThread=0;
  fades[2]=.7f;Before();After();assert(pending&&fades[2]==.7f);ModernOwners396::ownerThread=ownerThread;
  ModelLightShadow20::registry.Free(id.pool,id.owner);After();assert(fades[2]==.7f);
+ // An ordinary engine-issued lamp now retains its valid static map through
+ // live-slot releases. Recycled owners invalidate the pending publication.
+ const uint32_t nativeKey=0x600001,nativeCell=(nativeKey*2654435761u)%1024;
+ table.ids[cell]=0;table.ids[nativeCell]=nativeKey;table.values[nativeCell]=6;
+ table.cache[nativeCell]=2;table.staticGeometry[nativeCell]=true;table.waiting=12;
+ owners[2]=nativeKey;*reinterpret_cast<uint32_t*>(ModernAtlas397::snapshot.cacheAddress+2*0x100+0xe0)=nativeKey;
+ fixtureBank[0].mCastShadows=nativeKey;policy.Clear();warm=true;fades[2]=.8f;++fixtureFrame;Before();table.frame=fixtureFrame;After();
+ assert(policy.Find(nativeKey,2)&&fades[2]<.8f);
+ ++fixtureFrame;Before();table.frame=fixtureFrame;fades[2]=.9f;++TrafficSignal::generation444;After();assert(fades[2]==.9f);
+ ++fixtureFrame;TrafficSignal::nativeFresh444=false;Before();table.frame=fixtureFrame;assert(!policy.Find(nativeKey,2));
+
 }
 

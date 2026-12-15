@@ -53,7 +53,9 @@ namespace ModelLightShadow20 {
 uintptr_t CurrentOwner396(uint32_t key,uint32_t){const auto* e=registry.Lookup(key);return e&&e->active&&ModernOwners396::fresh?42u:0u;}
 }
 namespace PlayerShadowAllocation {const rage::CLightSource* CurrentLights(){return fixtureBank.data();}uint32_t CurrentCount(){return uint32_t(fixtureBank.size());}}
+#include "ModernNativeOwner444Runtime.inc"
 #include "modern-cache413-runtime-extracted.inc"
+#include "ModernCacheRank445Runtime.inc"
 struct SafetyHookMid {};
 struct SafetyHookContext {uint32_t esp{},edi{},esi{},edx{},eax{};};
 namespace ModelEffectObserver {struct LastErrorScope {~LastErrorScope(){}};}
@@ -108,6 +110,33 @@ int main(){
  ModernOwners396::directOwner430=true;
  TrafficSignal::nativeFresh429=false;invoke(table.values[nc]*.1f,false);TrafficSignal::nativeFresh429=true;
  fixtureBank[0].mCastShadows=key;*reinterpret_cast<uint32_t*>(ff+0x9000+2*4)=key;*reinterpret_cast<uint32_t*>(ModernAtlas397::snapshot.cacheAddress+2*0x100+0xe0)=key;
+
+ // Cache ranking is independent of the retained live overlay. The exact
+ // native live multiplier is restored only for the same authenticated call.
+ ModernCacheRank445::Reset();
+ const float raw=table.values[cell],originalRank=raw*.001f;
+ const float cacheRank=ModernCacheRank445::Normalize(&fixtureBank[0],originalRank);
+ assert(cacheRank==raw*.1f);
+ float liveRank{};
+ assert(ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame,raw,cacheRank,fixtureBank[0],liveRank)&&liveRank==originalRank);
+ fixtureStack[8]=std::bit_cast<uint32_t>(cacheRank);
+ assert(ModernLiveRank428::Apply(context)&&fixtureStack[8]==std::bit_cast<uint32_t>(originalRank));
+ auto packet=fixtureBank[0];++packet.mRadius;
+ assert(!ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame,raw,cacheRank,packet,liveRank));
+ assert(!ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame+1,raw,cacheRank,fixtureBank[0],liveRank));
+ assert(ModernCacheRank445::Normalize(&fixtureBank[0],raw)==raw);
+ // Completed live release must not evict an uncontested retained static map.
+ ModernCache413::policy.Begin(fixtureFrame);
+ assert(ModernCache413::policy.Admit(2,key,raw,raw+1.f,1.f,0.f));
+ assert(ModernCacheRank445::Normalize(&fixtureBank[0],raw)==cacheRank);
+ fixtureStack[8]=std::bit_cast<uint32_t>(cacheRank);
+ assert(ModernLiveRank428::Apply(context)&&fixtureStack[8]==std::bit_cast<uint32_t>(raw));
+ ModernCache413::policy.Begin(fixtureFrame);
+ assert(ModernCacheRank445::Normalize(&fixtureBank[0],raw)==raw);
+ ModernCacheRank445::Reset();
+ assert(!ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame,raw,cacheRank,fixtureBank[0],liveRank));
+ ModernOwners396::fresh=false;
+ assert(ModernCacheRank445::Normalize(&fixtureBank[0],originalRank)==originalRank);ModernOwners396::fresh=true;
  // Retire between certification and the final stack read: no stale write.
  static unsigned stackReads=0;
  readInterleave428=+[](uintptr_t at,size_t){if(at==uintptr_t(fixtureStack.data())+0x20&&++stackReads==2)ModelLightShadow20::registry.Free(2,1);};

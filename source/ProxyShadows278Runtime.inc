@@ -1,5 +1,6 @@
 // GPL-3.0. MrBulkinAleksey proxy shapes, integrated with the retained native
 // light/fixture/car paths. No native pool writes, textures or additional passes.
+#include "core/ShadowCpuProfile29.hpp"
 namespace ProxyShadows278 {
 // Optional post-draw client; set only during startup, before preparation.
 bool postDrawOnly388=false;
@@ -33,6 +34,7 @@ bool Clear(IDirect3DDevice9* device) noexcept {
 // Included with the actual Clear/AfterDraw callbacks in isolated fixtures.
 void(*postDrawObserver388)()noexcept{};
 void Capture(SafetyHookContext&) noexcept {
+ const shadow_cpu29::Scope cpu443(shadow_cpu29::Phase::ProxyCapture443);
  if(!active.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||
     !PlayerShadowAllocation::Enabled()||!bExtraNightShadows||!VehicleBoxes216::builtList)return;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
@@ -112,6 +114,7 @@ bool ContextFresh(uint32_t frame,const rage::CLightSource& light,uint64_t addres
   proxy278::Usable(current,list,frame,now)&&Copy(address,again)&&!std::memcmp(&again,&light,sizeof(light));
 }
 void Lookup(SafetyHookContext& regs) noexcept {
+ const shadow_cpu29::Scope cpu443(shadow_cpu29::Phase::ProxyLookup443);
  // Capture-only record of what the fallback supplied to each tracked receiver.
  struct LookupTrace437 {
   uint32_t key{},frame{},tick{};
@@ -152,6 +155,21 @@ void Lookup(SafetyHookContext& regs) noexcept {
  if(!Frame(frame)||!Copy(address,light)||(light.mType!=rage::LT_POINT&&light.mType!=rage::LT_SPOT)||
     !std::isfinite(light.mIntensity)||light.mIntensity<=0)return;
  now=GetTickCount();
+ // Opt-in evidence from the actual deferred light callback. High-mounted
+ // point lights remain observable if their key or eligibility changes; a
+ // partial asynchronous source-bank sample cannot establish their absence.
+ if(CaptureDiagnostic44::sampleSources.load(std::memory_order_relaxed)&&
+    (ShadowTrace34::Tracked(uint32_t(light.mCastShadows))||
+     (light.mType==rage::LT_POINT&&light.mPosition.z>30.f))){
+  if(light.mCastShadows)ShadowTrace34::Track(uint32_t(light.mCastShadows));
+  ShadowTrace34::Emit({444,frame,now,uint32_t(light.mCastShadows),int(light.mType),int(light.mFlags),light.mShadowCacheIndex,0,
+                      light.mPosition.x,light.mPosition.y,light.mPosition.z,light.mRadius});
+  static_assert(offsetof(rage::CLightSource,mIntensity)==0x40);
+  std::array<float,4> colour443{};
+  std::memcpy(colour443.data(),reinterpret_cast<const uint8_t*>(&light)+0x30,sizeof(colour443));
+  ShadowTrace34::Emit({445,frame,now,uint32_t(light.mCastShadows),int(light.mType),int(light.mFlags),light.mShadowCacheIndex,0,
+                      colour443[0],colour443[1],colour443[2],light.mIntensity});
+ }
  if(CaptureDiagnostic44::sampleSources.load(std::memory_order_relaxed)&&ShadowTrace34::Tracked(uint32_t(light.mCastShadows))){
   trace.key=uint32_t(light.mCastShadows);trace.frame=frame;trace.tick=now;
   trace.carMarker=VehicleBoxes216::markerPending372;

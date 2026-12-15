@@ -30,7 +30,7 @@ def patch(text):
     # the original p0 predicate; no new constant, sampler or render state.
     return text.replace(ANCHOR,REPLACEMENT,1)
 
-def build(baseline,output):
+def build(baseline,output,verify=None):
     require(hashlib.sha256(baseline).hexdigest()==BASELINE,'Unsupported paired receiver')
     require(not output.exists(),'Preserve previous experiment output')
     before=parse(baseline);output.mkdir(parents=True);changes={};rows=[]
@@ -38,7 +38,10 @@ def build(baseline,output):
         item=before['pixel'][index]
         old=listing(baseline[item['offset']:item['offset']+item['size']])
         candidate=patch(old);bytecode=assemble(candidate);actual=listing(bytecode)
-        require(actual.count(REPLACEMENT)==1,'Assembled correction differs')
+        if verify is None:
+            require(actual.count(REPLACEMENT)==1,'Assembled correction differs')
+        else:
+            verify(candidate,actual)
         constraints=static_ps3_constraints(actual)
         (output/f'pixel{index}.before.asm').write_text(old)
         (output/f'pixel{index}.assembled.asm').write_text(actual)

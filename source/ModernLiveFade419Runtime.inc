@@ -1,5 +1,5 @@
 // A live overlay includes its cached scenery. Native handover progress must
-// continue, but must not fade that still-valid scenery in and out. Only private
+// continue, but must not fade that still-valid scenery in and out. Only freshly owned
 // uncontested model caches with the complete supplemental receiver qualify.
 #include "FusionLiveFade419.hpp"
 #include "ModernFadeMailbox420.hpp"
@@ -12,6 +12,7 @@ struct Publication420 {
  uint32_t frame{},cache{};uint64_t epoch{};
  model_light20::Registry<>::Lifetime389 lifetime{};
  std::array<modern_cache413::Protected,16> entries{};
+ std::array<ModernCache413::SourceProof444,16> proofs444{};
 };
 modern_fade420::Mailbox<Publication420> mailbox420;
 std::atomic<uint32_t> publications420{},missed420{},stale420{};
@@ -31,9 +32,10 @@ void Publish420() noexcept {
   const int at=ModernCache413::Find(table,p.key);
   if(at<0||table.cache[at]!=p.index||!table.staticGeometry[at]||!table.dynamic[at]||
      !std::isfinite(table.waiting)||!std::isfinite(table.values[at])||table.values[at]<0||table.waiting<table.values[at]||
-     !ModernCache413::CacheKey(p.index,p.key)||!ModelLightShadow20::CurrentOwner396(p.key,next.frame))continue;
+     !ModernCache413::CacheKey(p.index,p.key)||ModernCache413::sourceProofs444[size_t(p.index)].key!=p.key||
+     !ModernCache413::CurrentOwner444(ModernCache413::sourceProofs444[size_t(p.index)],next.frame))continue;
   auto entry=p;entry.fade=std::max(entry.fade,modern_cache413::DistanceFade(table.values[at]));
-  if(std::isfinite(entry.fade)&&entry.fade>=0&&entry.fade<=1)next.entries[size_t(p.index)]=entry;
+  if(std::isfinite(entry.fade)&&entry.fade>=0&&entry.fade<=1){next.entries[size_t(p.index)]=entry;next.proofs444[size_t(p.index)]=ModernCache413::sourceProofs444[size_t(p.index)];}
  }
  if(!ModelLightShadow20::registry.Current389(next.lifetime)||*CShadows::pFrameCounter!=next.frame)next={};
  if(mailbox420.Publish(next))++publications420;else ++missed420;
@@ -58,7 +60,7 @@ bool Apply(int slot) noexcept {
  const auto key=projection.key;const auto index=std::bit_cast<int32_t>(projection.cache);
  if(index<0||index>=16)return false;
  const auto& entry=published.entries[size_t(index)];
- if(entry.key!=key||entry.index!=index||!std::isfinite(entry.fade)||entry.fade<0||entry.fade>1||!ModelLightShadow20::registry.ActivePublished420(key))return false;
+ if(entry.key!=key||entry.index!=index||!std::isfinite(entry.fade)||entry.fade<0||entry.fade>1||published.proofs444[size_t(index)].key!=key||!ModernCache413::PublishedOwner444(published.proofs444[size_t(index)]))return false;
  const auto cacheKey=[&]() noexcept {
   uint32_t cache{},owner{},actual{};
   return Liberty20::Copy(ff+ModernAtlas397::bindings.cache,&cache,4)&&cache==published.cache&&
@@ -76,7 +78,7 @@ bool Apply(int slot) noexcept {
  if(!Liberty20::Copy(address,again.data(),again.size())||!vehicle_map317::DecodeMap(again,finalProjection)||finalProjection!=projection||
     !modern_map398::Decode(again,finalGeometry)||finalGeometry!=geometry||!Liberty20::Copy(bankPointer,&finalBank,4)||finalBank!=bank||
     !cacheKey()||*CShadows::pFrameCounter!=frame||published.epoch!=VehicleBoxes216::atlasResourceEpoch317.load(std::memory_order_acquire)||
-    !ModelLightShadow20::registry.Current389(published.lifetime)||!ModelLightShadow20::registry.ActivePublished420(key))return false;
+    !ModelLightShadow20::registry.Current389(published.lifetime)||published.proofs444[size_t(index)].key!=key||!ModernCache413::PublishedOwner444(published.proofs444[size_t(index)]))return false;
  // The exact upstream callback writes Y=0 for this validated warped copied
  // row and Z=W=0. Keep that contract while changing only its published fade.
  const float constant[4]{fade,0.f,0.f,0.f};

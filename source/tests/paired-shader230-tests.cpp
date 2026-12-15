@@ -25,9 +25,10 @@ int main(){
  for(const std::string hash:{
   "4cf3b763c727200366576d86ca3f48ef4c0aaaf898c0149836af5ba40888918a",
   "0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da",
-  "ea93608bf95dab58b2324eca8fe831a16e75c2434d7b1887d03a1a3fca92c315"}){
+  "ea93608bf95dab58b2324eca8fe831a16e75c2434d7b1887d03a1a3fca92c315",
+  "b2a3b1cc883e3c9f38f0a800fa7731adecdedf96196f1774200c8e33a3ed74da"}){
   assert(box_shader216::Modern402(hash)&&box_shader216::SupportsProxy(hash));
-  assert(box_shader216::ModernInstructionSlots418(hash)==(hash[0]=='4'?560u:hash[0]=='0'?561u:564u));
+  assert(box_shader216::ModernInstructionSlots418(hash)==(hash[0]=='4'?560u:hash[0]=='0'?561u:hash[0]=='e'?564u:597u));
   assert(box_shader216::CompleteModernReceiver(hash)==(hash[0]!='4'));
   for(size_t i=0;i<hash.size();++i){auto changed=hash;changed[i]=changed[i]=='a'?'b':'a';
    assert(!box_shader216::Modern402(changed)&&!box_shader216::ModernInstructionSlots418(changed));

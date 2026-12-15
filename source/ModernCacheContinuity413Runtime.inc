@@ -9,6 +9,33 @@ uint64_t resourceEpoch{};
 std::chrono::steady_clock::time_point last{};
 model_light20::Registry<>::Lifetime389 lifetime{};
 std::atomic<uint32_t> admitted{},refused{};
+// A cached native source needs its own fresh pool generation and model proof;
+// a private registry lifetime does not authenticate an engine-issued key.
+struct SourceProof444 {
+ uint32_t key{};bool privateModel{};traffic_signal::Identity identity{};uint32_t modelInfo{};
+};
+std::array<SourceProof444,16> sourceProofs444{};
+bool PublishedOwner444(const SourceProof444& proof) noexcept {
+ if(!proof.key)return false;
+ if(proof.privateModel)return ModelLightShadow20::registry.ActivePublished420(proof.key);
+ TrafficSignal::Match fresh{};
+ return proof.identity.owner&&TrafficSignal::MatchOwner(proof.identity.owner,fresh)&&
+  fresh.identity==proof.identity&&fresh.modelInfo==proof.modelInfo;
+}
+bool CurrentOwner444(const SourceProof444& proof,uint32_t frame) noexcept {
+ return proof.privateModel?bool(ModelLightShadow20::CurrentOwner396(proof.key,frame)):PublishedOwner444(proof);
+}
+bool CaptureOwner444(uint32_t key,uint32_t frame,SourceProof444& proof) noexcept {
+ proof={};
+ if(ModelLightShadow20::registry.Contains(key)){
+  if(!ModelLightShadow20::CurrentOwner396(key,frame))return false;
+  proof.key=key;proof.privateModel=true;return true;
+ }
+ TrafficSignal::Match fresh{};
+ if(!ModernNativeOwner444::Owner(key,fresh))return false;
+ proof={key,false,fresh.identity,fresh.modelInfo};return PublishedOwner444(proof);
+}
+
 // Exact upstream ShadowPriorities layout, admitted through all four native
 // references and the complete validated helper. Never copied from an owner.
 struct Priorities {
@@ -38,7 +65,7 @@ void Before() noexcept {
  if(resourceEpoch!=ModernAtlas397::resourceEpoch){policy.Clear();warm=true;resourceEpoch=ModernAtlas397::resourceEpoch;}
  const auto now=std::chrono::steady_clock::now();
  const float seconds=last.time_since_epoch().count()?std::chrono::duration<float>(now-last).count():1.f/60.f;last=now;
- policy.Begin(frame);
+ policy.Begin(frame);sourceProofs444={};
  // 415: track the actual native resource separately from source admission.
  // Native bank rotation or a transient failed owner read must not restart a
  // retained map's arrival envelope. New/retired owners still require every
@@ -56,12 +83,13 @@ void Before() noexcept {
  const auto* bank=PlayerShadowAllocation::CurrentLights();const auto count=PlayerShadowAllocation::CurrentCount();
  if(!bank||count>640)return;
  for(uint32_t n=0;n<count;++n){const auto& light=bank[n];const auto key=uint32_t(light.mCastShadows);const auto index=light.mShadowCacheIndex;
-  if((light.mFlags&6u)!=6u||!ModelLightShadow20::registry.Contains(key)||index<0||index>=16||policy.Find(key,index))continue;
+  if((light.mFlags&6u)!=6u||index<0||index>=16||policy.Find(key,index))continue;
+  SourceProof444 proof{};
   const int at=Find(table,key);
   if(at<0||table.cache[at]!=index||!table.staticGeometry[at]||!CacheKey(index,key)||
-     !ModelLightShadow20::CurrentOwner396(key,frame)||!ModelLightShadow20::registry.Current389(lifetime))continue;
+     !CaptureOwner444(key,frame,proof)||!ModelLightShadow20::registry.Current389(lifetime))continue;
   const auto initial=warm?reinterpret_cast<const float*>(ff+bindings.fades)[index]:1.f;
-  if(policy.Admit(index,key,table.values[at],table.waiting,seconds,initial))++admitted;
+  if(policy.Admit(index,key,table.values[at],table.waiting,seconds,initial)){sourceProofs444[size_t(index)]=proof;++admitted;}
  }
  warm=false;
  pending=true;
@@ -72,8 +100,8 @@ void After() noexcept {
  if(!prepared||!ModernAtlas397::metadataAdmitted||resourceEpoch!=ModernAtlas397::resourceEpoch||!CShadows::pFrameCounter||policy.frame!=*CShadows::pFrameCounter||!ModelLightShadow20::registry.Current389(lifetime))return;
  auto* fades=reinterpret_cast<float*>(ff+bindings.fades);
  for(const auto& p:policy.protectedEntries)if(p.key){
-  if(!CacheKey(p.index,p.key)){++refused;continue;}
-  // Only this validated static cache entry's published fade is adapted. Its
+  if(!CacheKey(p.index,p.key)||sourceProofs444[size_t(p.index)].key!=p.key||!CurrentOwner444(sourceProofs444[size_t(p.index)],policy.frame)){++refused;continue;}
+  // Only this freshly owned static cache entry's published fade is adapted. Its
   // live overlay keeps the complete upstream fade, selection and caster path.
   fades[p.index]=p.fade;
  }

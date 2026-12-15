@@ -14,6 +14,10 @@ namespace ModernCache413 {
 void Before(){assert(stage==0);stage=1;++beforeCalls;}
 void After(){assert(stage==2);stage=3;++afterCalls;}
 }
+namespace ModernCacheRank445 {
+void Reset(){}
+float Normalize(const rage::CLightSource*,float value){assert(stage==3);return value;}
+}
 namespace ModernPriority411 {
 std::atomic<bool> enabled{true};
 unsigned emergency{},signals{};

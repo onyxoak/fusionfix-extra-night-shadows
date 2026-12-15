@@ -44,6 +44,14 @@ namespace ModelLightShadow20 {
 }
 std::array<rage::CLightSource,2> fixtureBank{};
 namespace PlayerShadowAllocation {const rage::CLightSource* CurrentLights(){return fixtureBank.data();}uint32_t CurrentCount(){return uint32_t(fixtureBank.size());}}
+namespace TrafficSignal {
+ struct Match {traffic_signal::Identity identity{};uint32_t modelInfo{};};
+ inline bool nativeFresh444=true;inline uint32_t generation444=7;
+ bool MatchOwner(uintptr_t owner,Match& match){if(!nativeFresh444||owner!=0x600000)return false;match={{1,2,3,0x600000,5,generation444,8},11};return true;}
+}
+namespace ModernNativeOwner444 {
+ uintptr_t Owner(uint32_t key,TrafficSignal::Match& match){return key==0x600001&&TrafficSignal::MatchOwner(0x600000,match)?0x600000:0;}
+}
 #include "modern-cache413-runtime-extracted.inc"
 struct SafetyHookContext {std::array<uint8_t,0xa0> saved{};uint32_t esp{};};
 struct FixtureDevice {
@@ -135,6 +143,20 @@ int main(){
  ++VehicleBoxes216::atlasResourceEpoch317;invoke(false,.8f,false);--VehicleBoxes216::atlasResourceEpoch317;
  registered->active=false;invoke(false,.8f,false);registered->active=true;
  ModelLightShadow20::registry.Free(id.pool,id.owner);invoke(false,.8f,false);
+
+ // The same cache/live handoff supports native lamps without accepting a
+ // stale native owner certificate on the consuming render thread.
+ const uint32_t nativeKey=0x600001,nativeCell=(nativeKey*2654435761u)%1024;
+ table.ids[cell]=0;table.ids[nativeCell]=nativeKey;table.values[nativeCell]=6;
+ table.cache[nativeCell]=2;table.staticGeometry[nativeCell]=table.dynamic[nativeCell]=true;
+ *reinterpret_cast<uint32_t*>(ff+0x9000+2*4)=nativeKey;*reinterpret_cast<uint32_t*>(ModernAtlas397::snapshot.cacheAddress+2*0x100+0xe0)=nativeKey;
+ fixtureBank[0].mCastShadows=nativeKey;word(0xf8,nativeKey);
+ ModernCache413::policy.Clear();ModernCache413::warm=true;++fixtureFrame;table.frame=fixtureFrame-1;
+ *reinterpret_cast<float*>(ff+0x9100+2*4)=0;ModernCache413::Before();table.frame=fixtureFrame;ModernCache413::After();
+ invoke(true,0);ModernLiveFade419::Publish420();
+ ++TrafficSignal::generation444;invoke(false,.8f,false);--TrafficSignal::generation444;
+ std::thread nativeRenderer([&]{invoke(true,0,false);});nativeRenderer.join();
+ TrafficSignal::nativeFresh444=false;invoke(false,.8f,false);TrafficSignal::nativeFresh444=true;
  // Exercise the actual handoff under concurrent reader/writer contention.
  struct Packet {uint32_t generation{};std::array<uint32_t,256> cells{};};
  modern_fade420::Mailbox<Packet> handoff;std::atomic<bool> done{false};std::atomic<unsigned> reads{};

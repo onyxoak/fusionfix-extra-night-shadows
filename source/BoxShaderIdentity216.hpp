@@ -9,7 +9,8 @@ inline constexpr char BOX227_SHADER_HASH[]="86db809154f3b1249bb4bb6ea3adaa388ff4
 namespace box_shader216 {
 inline bool CompleteModernReceiver(std::string_view hash) noexcept {
  return hash=="0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da"||
-        hash=="ea93608bf95dab58b2324eca8fe831a16e75c2434d7b1887d03a1a3fca92c315";
+        hash=="ea93608bf95dab58b2324eca8fe831a16e75c2434d7b1887d03a1a3fca92c315"||
+        hash=="b2a3b1cc883e3c9f38f0a800fa7731adecdedf96196f1774200c8e33a3ed74da";
 }
 inline unsigned ModernInstructionSlots418(std::string_view hash) noexcept {
  if(hash=="4cf3b763c727200366576d86ca3f48ef4c0aaaf898c0149836af5ba40888918a")return 560;
@@ -17,6 +18,7 @@ inline unsigned ModernInstructionSlots418(std::string_view hash) noexcept {
  // All eleven paired programs retain their bindings and upstream techniques.
  // The contact receiver adds three instructions to the pedestrian leaf.
  if(hash=="ea93608bf95dab58b2324eca8fe831a16e75c2434d7b1887d03a1a3fca92c315")return 564;
+ if(hash=="b2a3b1cc883e3c9f38f0a800fa7731adecdedf96196f1774200c8e33a3ed74da")return 597;
  return 0;
 }
 inline bool Modern402(std::string_view hash) noexcept {return ModernInstructionSlots418(hash)!=0;}

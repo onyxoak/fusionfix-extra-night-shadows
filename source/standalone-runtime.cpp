@@ -65,7 +65,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate440";
+constexpr char CandidateBuild32[]="candidate447";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -611,8 +611,10 @@ uintptr_t LightCasterOwner(uintptr_t key) noexcept {
 }
 #include "ModernOwners396Runtime.inc"
 #include "ModernAtlas397Runtime.inc"
+#include "ModernNativeOwner444Runtime.inc"
 #include "ModernCacheContinuity413Runtime.inc"
 #include "ModernLiveFade419Runtime.inc"
+#include "ModernCacheRank445Runtime.inc"
 #include "ModernPriority411Runtime.inc"
 #include "ModernLiveRank428Runtime.inc"
 #include "ModernManager401Runtime.inc"

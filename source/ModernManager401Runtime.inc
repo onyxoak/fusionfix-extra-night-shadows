@@ -10,6 +10,7 @@ void Seal(int slot) noexcept {
  if(enabled.load(std::memory_order_acquire)&&slot>0&&slot<8&&VehicleBoxes216::SealModern401(unsigned(slot)))++sealed;
 }
 void __cdecl Update(){
+ const shadow_cpu29::Scope cpu443(shadow_cpu29::Phase::ModernManager443,16);
  if(!enabled.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)){updateHook.ccall<void>();return;}
  if(GetCurrentThreadId()!=ModernOwners396::ownerThread){++refused;updateHook.ccall<void>();return;}
  {

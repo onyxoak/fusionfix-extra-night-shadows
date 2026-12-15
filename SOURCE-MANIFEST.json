@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development440. Runtime controls, packaged private test and unresolved acceptance limits documented.",
+  "status": "Development447. Native cache/live ranking separated with fresh owner certificates; actual test clock repaired. Focused checks13/13; corrected-clock runtime and performance qualification in progress.",
   "files": [
     {
       "path": ".gitattributes",
@@ -292,6 +292,16 @@
       "path": "docs/modern440-contact.md",
       "bytes": 6728,
       "sha256": "d66914e87fd5467de51f973ae479b221567e204caec8f3f23055731c1b41eafe"
+    },
+    {
+      "path": "docs/modern444-native-continuity.md",
+      "bytes": 6304,
+      "sha256": "91efdb41764b80c9d5eff9d2942d5a3c5a54194520cfa24ed7d6a9825eeb24b6"
+    },
+    {
+      "path": "docs/modern445-cache-rank-and-clock.md",
+      "bytes": 4346,
+      "sha256": "c7ee3dabd32928c3ec31633d64fa239b2bb57690be76e4cd2fd5fd308334c629"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3260,8 +3270,8 @@
     },
     {
       "path": "source/BoxShaderIdentity216.hpp",
-      "bytes": 1658,
-      "sha256": "c422f588c6d8177e56d0d08a8d0a27514b9cb791fc4186765d3b1ede43509bc1"
+      "bytes": 1830,
+      "sha256": "24206c6d99a07b64587503112434242a21ed7e40f9ef4dde4329989dfc5af624"
     },
     {
       "path": "source/CHANGELOG.txt",
@@ -3840,8 +3850,13 @@
     },
     {
       "path": "source/ModernCacheContinuity413Runtime.inc",
-      "bytes": 5241,
-      "sha256": "981192ae569449da1e8f3b41c423eb8239afe46032f7f086ffd80720ae9e9ba5"
+      "bytes": 6704,
+      "sha256": "0f011fead6c4f941151913bebd344e7432fed8a7a3da497401810224a26faf6c"
+    },
+    {
+      "path": "source/ModernCacheRank445Runtime.inc",
+      "bytes": 3478,
+      "sha256": "71500d13056996788a8e5cb6e2fd049b49e93db92b0d285630acf7468c37a5bf"
     },
     {
       "path": "source/ModernFadeMailbox420.hpp",
@@ -3850,8 +3865,8 @@
     },
     {
       "path": "source/ModernLiveFade419Runtime.inc",
-      "bytes": 7399,
-      "sha256": "f4a2ffa2e7abf1266c8498521f1ea23e6716c51915fdb49e25436447ef35e523"
+      "bytes": 7778,
+      "sha256": "dc02bac230f0025f8b0f80eae1753c355f9e1e6345de05601a10ecac7eb04b7b"
     },
     {
       "path": "source/ModernLiveRank428.hpp",
@@ -3860,18 +3875,23 @@
     },
     {
       "path": "source/ModernLiveRank428Runtime.inc",
-      "bytes": 6438,
-      "sha256": "74d241fa7a79240d144aff61db533ac6db42571958bf938594784dc31e83189d"
+      "bytes": 5026,
+      "sha256": "079eb62a87d8bb369359e6f6bb4363d0715b78c594dfd8c131939b600e1ae243"
     },
     {
       "path": "source/ModernManager401Runtime.inc",
-      "bytes": 3504,
-      "sha256": "58820f823ec504502b6b47ab050b7b2574ce635af514ac15032802ce9af89e10"
+      "bytes": 3581,
+      "sha256": "b839dab3ad51ed7e2fe83c169116de7bf9d632b8d95dacfafe465960b7d87de5"
     },
     {
       "path": "source/ModernModelBridge404Runtime.inc",
       "bytes": 5087,
       "sha256": "45264b4ee3adff1e871c1fe440af3214948fb35457a4b9446fa44031bb3afbf1"
+    },
+    {
+      "path": "source/ModernNativeOwner444Runtime.inc",
+      "bytes": 1665,
+      "sha256": "adc8001bf29e83aba0c98de8b8d2087fce81dc81984224ab2387ee249af97665"
     },
     {
       "path": "source/ModernOwners396Runtime.inc",
@@ -3880,8 +3900,8 @@
     },
     {
       "path": "source/ModernPriority411Runtime.inc",
-      "bytes": 4080,
-      "sha256": "2d155f26fb7d640b33bed071166bba3577b79c980af490ed6831547f0c5a2906"
+      "bytes": 4145,
+      "sha256": "ce563bfab0d8b4c51368a6d8bc08e4d1b7cdcae5266f2df0d3bc8eecc81fadf7"
     },
     {
       "path": "source/ModernPriorityWeight411.hpp",
@@ -4090,8 +4110,8 @@
     },
     {
       "path": "source/ProxyShadows278Runtime.inc",
-      "bytes": 17496,
-      "sha256": "37914a68a30ddccd3a3a340bffa22b1d2a9c629ecbb1148218377c39f9fd009a"
+      "bytes": 18804,
+      "sha256": "004289b91aa6628f15cc1b06ef4c868c7b4473dc7e85d72c1929fa38ba394df9"
     },
     {
       "path": "source/PublicLightingIni93.hpp",
@@ -4255,8 +4275,8 @@
     },
     {
       "path": "source/VehicleBoxes216Runtime.inc",
-      "bytes": 19431,
-      "sha256": "7a39dad1bb8118d04112f96c89053840f9cb55bc956350992d807972135f37c8"
+      "bytes": 19368,
+      "sha256": "dbbcead7b7ac9b0c8ab06e6dc099922954a7009330ba04e6307c0985f2e91856"
     },
     {
       "path": "source/VehicleLampIdentity20.hpp",
@@ -4635,8 +4655,8 @@
     },
     {
       "path": "source/core/ShadowCpuProfile29.hpp",
-      "bytes": 2662,
-      "sha256": "980f346674d032070c3dad3fdcfd25c6dbae5de89a30236cc05535ea2c7de202"
+      "bytes": 2856,
+      "sha256": "ec7485535c7dcac13e40d9548a52a7f186a169ff74155982c10cf73b2427f4a2"
     },
     {
       "path": "source/core/ShadowCrashTrace30.hpp",
@@ -5160,8 +5180,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 114990,
-      "sha256": "497d7f07e85befa05a55478a0b15266758097d7ff26feedba867bac55da7c839"
+      "bytes": 115074,
+      "sha256": "d2352c348d6d3d59e5fd95680e041ce7dc8594ddb05a1a7804f090e7b1cbfc9a"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5505,8 +5525,8 @@
     },
     {
       "path": "source/tests/empty-work371-tests.cpp",
-      "bytes": 14377,
-      "sha256": "4c0237202b1347ad9f1da52980196200efc2a3cd73e16ef913b5c9f3fb230cb6"
+      "bytes": 14449,
+      "sha256": "2adc581ddc376a737eed4fd2d102f946a28a4e47295e528b0013918a9cfae5b6"
     },
     {
       "path": "source/tests/exclude370-reference.inc",
@@ -5905,8 +5925,8 @@
     },
     {
       "path": "source/tests/modern-cache-continuity413-runtime-tests.cpp",
-      "bytes": 4828,
-      "sha256": "32882cefdd828a6c7f195b5924729293fad38bfccc5b880dedba06098b4da78f"
+      "bytes": 6258,
+      "sha256": "660c6dc12820656764fb10705878e9697e2681811083d3760666aa9e5e3e32eb"
     },
     {
       "path": "source/tests/modern-cache-continuity413-tests.cpp",
@@ -5915,13 +5935,13 @@
     },
     {
       "path": "source/tests/modern-live-fade419-runtime-tests.cpp",
-      "bytes": 9262,
-      "sha256": "dec17292082af6deacd472ff0ca99767665182ffc23a021a11b8eed7ad44e9a8"
+      "bytes": 10888,
+      "sha256": "b4cde4acce68bf419e724413ecf270128a17ec51d3c502801d89e3619830f02f"
     },
     {
       "path": "source/tests/modern-live-rank428-tests.cpp",
-      "bytes": 8255,
-      "sha256": "7ab039b5a747d0ced17e234f1dd6e0a1417281ac4135fc740def2ab52bd1867e"
+      "bytes": 10056,
+      "sha256": "1856c511526a3623dabe195c3c1f9ae19a0f4670862f6c73114b3837791c2927"
     },
     {
       "path": "source/tests/modern-manager401-tests.cpp",
@@ -5945,8 +5965,8 @@
     },
     {
       "path": "source/tests/modern-priority-dispatch417-tests.cpp",
-      "bytes": 2366,
-      "sha256": "c13bf00acaca140118ab789e827cd6ca886f98e7292a823996243a3b25854ef9"
+      "bytes": 2501,
+      "sha256": "7cbedb37ca8fc905be205f83ed33676cec6aa1bb271383e3dc4d0603f2047e03"
     },
     {
       "path": "source/tests/modern-priority-weight411-tests.cpp",
@@ -6195,8 +6215,8 @@
     },
     {
       "path": "source/tests/paired-shader230-tests.cpp",
-      "bytes": 2600,
-      "sha256": "74b0290713b9388dd1e76665b12ebd5c903f2826fc00c5840c95c3048fedf67b"
+      "bytes": 2688,
+      "sha256": "d4649fe222b599623fcf793e4984a915e1db1399b9e9b30a04427f9ab94e8463"
     },
     {
       "path": "source/tests/parallel-selection61-tests.cpp",
@@ -6380,8 +6400,8 @@
     },
     {
       "path": "source/tests/proxy-runtime278-tests.cpp",
-      "bytes": 19644,
-      "sha256": "04910233595f16ed69206052a0b76c3a281fb4703d16a2cd7054e920611d3eef"
+      "bytes": 19393,
+      "sha256": "b47961fd53da3f2decffbdc56ab8879ab92a23edbcc0eb86693ae419a8293b2b"
     },
     {
       "path": "source/tests/proxy-shapes278-tests.cpp",
@@ -6774,6 +6794,11 @@
       "sha256": "75aee4d72ed14c23e17c2081f444dd648fcde44e4c6cc5349268698dc34289d9"
     },
     {
+      "path": "tools/compatibility/AnalyzeRetainedFade444.py",
+      "bytes": 2768,
+      "sha256": "368440c7e8c7fbfe40f932e0d2569151f3472f6618222058244fa5db397cc65a"
+    },
+    {
       "path": "tools/compatibility/AppendPrivate391.py",
       "bytes": 7366,
       "sha256": "46ae05511fab0d06489f763d75abb3fba501bf5c11bb42f48d348dd7274f26ed"
@@ -6854,14 +6879,19 @@
       "sha256": "3b27f4298d7c57f1a73b0c34be7a201b543c22b78517211d3c40032ee738c161"
     },
     {
+      "path": "tools/compatibility/PairActiveFallback442.py",
+      "bytes": 3041,
+      "sha256": "e6d1c8159c1a0c42203782306a1bb0c8957478120d698f370748bbb960edb6c0"
+    },
+    {
       "path": "tools/compatibility/PairFallbackReceiver418.py",
       "bytes": 8994,
       "sha256": "1688472bd5987d744298b18c14d990a0ead26ef252e81b9b29def7344dc640e3"
     },
     {
       "path": "tools/compatibility/PairPedGround433.py",
-      "bytes": 4314,
-      "sha256": "e19329a64f6c3e8ca8fb35d3db075fcff43da5f8498046f15d6632e7e25cfcb5"
+      "bytes": 4408,
+      "sha256": "ae687a34d344c80b7d3f6e0bdc8106d9a350e9cee42ac822d60c586ecceaa9f0"
     },
     {
       "path": "tools/compatibility/PairReceiver402.py",
@@ -6877,6 +6907,11 @@
       "path": "tools/compatibility/README.md",
       "bytes": 4672,
       "sha256": "c772e19d46b7c5a26d6bd22bff9a24e59c4530779d6a7f7f4939ad8f68182431"
+    },
+    {
+      "path": "tools/compatibility/TestActiveFallback442.py",
+      "bytes": 1349,
+      "sha256": "6a2912a7af30f66bf7ab4ea53a5353d7c66869c5dcd1e9d0b64f94089e20120e"
     },
     {
       "path": "tools/compatibility/TestAppend391.py",
@@ -6974,6 +7009,11 @@
       "sha256": "89bc8d7d4b8bf7910815fa5dda6bc1634ac7fc30809c60ea8ab04cfdba1789fa"
     },
     {
+      "path": "tools/runtime/ClockReader447.py",
+      "bytes": 2001,
+      "sha256": "46dd37ae88534ec022cf4a832d2e4a64ed648090d21cbc923b595da042ed0143"
+    },
+    {
       "path": "tools/runtime/EncodeLightTrace418.py",
       "bytes": 2574,
       "sha256": "d15b5905cce641c54da70aa4a8a7020cc3dff9b3160bd5b0caed7f7802df249f"
@@ -7005,8 +7045,8 @@
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 30018,
-      "sha256": "5fb5bb9d16c2933764c7ed36e27000e172310005a7e9bf9b5e0434235d887806"
+      "bytes": 30425,
+      "sha256": "fdaadb996007011367ef0ec46822f0236b2c9a9ab8159004cf4560b35993e988"
     },
     {
       "path": "tools/runtime/ScriptHook.def",

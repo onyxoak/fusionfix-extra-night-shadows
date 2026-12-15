@@ -100,6 +100,7 @@ namespace CaptureDiagnostic44 {std::atomic<bool> sampleSources{false};}
 namespace ShadowTrace34 {
 struct Event {uint32_t stage,frame,tick,key;int32_t a,b,c,d;float x,y,z,w;};
 bool Tracked(uint32_t) noexcept {return false;}
+void Track(uint32_t) noexcept {}
 void Emit(Event) noexcept {}
 }
 namespace ProxyEmitter332 {
