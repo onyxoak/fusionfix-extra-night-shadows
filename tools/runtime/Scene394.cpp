@@ -1,8 +1,11 @@
 // Temporary opt-in scene driver for controlled local tests. Uses Aru's ScriptHook SDK, not shipped.
 // No render hooks, save operations, shadow controls, or native memory patches.
+#define NOMINMAX
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <cstdio>
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <cstring>
 #include <string>
@@ -35,6 +38,13 @@ class Scene394 final:public ScriptThread {
  unsigned pendingModel{};
  std::wstring lastAction;bool saved=false,simulationFrozen=false,following=false;
  float followDistance=5.f,followHeight=1.5f,followPitch=-5.f;
+ struct CameraPose {
+  std::array<float,3> position{};
+  float pitch{},heading{};
+ };
+ CameraPose sweepNear{},sweepFar{};
+ ULONGLONG sweepStarted{},sweepTravel{},sweepHold{},sweepSample{};
+ bool sweepActive=false;
  // Optional424 visual fixture: a separate civilian, never a cloned player.
  // Native ABI references: Aru/HazardX ScriptHookDotNet ScriptingOrig.h and
  // ScriptingDirty.h. Existing SDK attribution/license remains unchanged.
@@ -178,7 +188,66 @@ class Scene394 final:public ScriptThread {
   Call("SET_CAR_ENGINE_ON",car,true,true);Call("FORCE_CAR_LIGHTS",car,2u);Call("SET_CAR_CAN_BE_DAMAGED",car,false);Call("FREEZE_CAR_POSITION",car,true);
   Colours();View();stage=3;Log("CONTROL_VEHICLE_READY");
  }
+ void ApplySweepPose(const CameraPose& pose) {
+  Call("SET_CAM_POS",cam,pose.position[0],pose.position[1],pose.position[2]);
+  Call("SET_CAM_ROT",cam,pose.pitch,0.f,pose.heading);
+ }
+ void BeginSweep() {
+  if(!cam||!Call<bool>("DOES_CAM_EXIST",cam)||following||Call<bool>("IS_CHAR_IN_ANY_CAR",ped)||
+     GetPrivateProfileIntW(L"scene",L"CameraAbsolute",0,ini)!=1)
+   throw std::runtime_error("camera sweep requires an existing absolute on-foot view");
+  sweepNear={{Number(L"CameraX",x),Number(L"CameraY",y),Number(L"CameraZ",z)},
+             Number(L"CameraPitch",-7.f),Number(L"CameraHeading",heading)};
+  sweepFar={{Number(L"SweepX",sweepNear.position[0]),Number(L"SweepY",sweepNear.position[1]),
+             Number(L"SweepZ",sweepNear.position[2])},
+             Number(L"SweepPitch",sweepNear.pitch),Number(L"SweepHeading",sweepNear.heading)};
+  float travel=Number(L"SweepSeconds",10.f),hold=Number(L"SweepHoldSeconds",3.f);
+  float distanceSquared{};
+  for(unsigned i=0;i<sweepNear.position.size();++i){
+   const float offset=sweepFar.position[i]-sweepNear.position[i];
+   distanceSquared+=offset*offset;
+  }
+  if(distanceSquared<1.f||distanceSquared>3600.f||travel<4.f||travel>25.f||hold<1.f||hold>10.f||
+     std::max(std::abs(sweepNear.pitch),std::abs(sweepFar.pitch))>80.f||
+     std::abs(sweepFar.heading-sweepNear.heading)>100.f)
+   throw std::runtime_error("camera sweep endpoints or duration out of bounds");
+  sweepTravel=static_cast<ULONGLONG>(travel*1000.f);
+  sweepHold=static_cast<ULONGLONG>(hold*1000.f);
+  sweepStarted=GetTickCount64();
+  sweepSample=sweepStarted;
+  sweepActive=true;
+  Log("SWEEP_STARTED");
+ }
+ void Sweep() {
+  if(!cam||!Call<bool>("DOES_CAM_EXIST",cam))throw std::runtime_error("camera sweep lost camera");
+  const ULONGLONG now=GetTickCount64(),elapsed=now-sweepStarted;
+  const ULONGLONG returnStart=sweepTravel+sweepHold;
+  if(elapsed>=returnStart+sweepTravel){
+   ApplySweepPose(sweepNear);
+   sweepActive=false;
+   Log("SWEEP_DONE");
+   return;
+  }
+  const float phase=elapsed<returnStart
+   ? std::min(float(elapsed)/float(sweepTravel),1.f)
+   : 1.f-float(elapsed-returnStart)/float(sweepTravel);
+  const float amount=phase*phase*(3.f-2.f*phase);
+  CameraPose pose{};
+  for(unsigned i=0;i<pose.position.size();++i)
+   pose.position[i]=std::lerp(sweepNear.position[i],sweepFar.position[i],amount);
+  pose.pitch=std::lerp(sweepNear.pitch,sweepFar.pitch,amount);
+  pose.heading=std::lerp(sweepNear.heading,sweepFar.heading,amount);
+  ApplySweepPose(pose);
+  if(now>=sweepSample){
+   sweepSample=now+250;
+   char detail[192]{};
+   sprintf_s(detail,"elapsed_ms=%llu position=(%.6f,%.6f,%.6f) pitch=%.6f heading=%.6f",
+    elapsed,pose.position[0],pose.position[1],pose.position[2],pose.pitch,pose.heading);
+   Log("SWEEP_COMMAND",detail);
+  }
+ }
  void NativeCamera() {
+  sweepActive=false;
   if(cam&&Call<bool>("DOES_CAM_EXIST",cam)){
    Call("ACTIVATE_SCRIPTED_CAMS",false,false);Call("SET_CAM_ACTIVE",cam,false);
    Call("SET_CAM_PROPAGATE",cam,false);Call("DESTROY_CAM",cam);
@@ -287,7 +356,7 @@ protected:
     GetPrivateProfileStringW(L"scene",L"GameExecutable",L"",expected,32768,ini);
     if(!expected[0]){stage=4;return;}
     if(_wcsicmp(path,expected)||GetPrivateProfileIntW(L"scene",L"Enabled",0,ini)!=1){stage=4;return;}
-    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene431 stationary_owned_witness exact_fixture_quaternion bounded_civilian_route explicit_cleanup no_save_operations");stage=1;
+    Log("START",ScriptHookManager::GetScriptHookVersionIdentifier());Log("HELPER","scene439 continuous_on_foot_camera_sweep stationary_owned_witness exact_fixture_quaternion bounded_civilian_route explicit_cleanup no_save_operations");stage=1;
    }
    if(stage==1){
     player=Call<unsigned>("CONVERT_INT_TO_PLAYERINDEX",Call<unsigned>("GET_PLAYER_ID"));
@@ -301,13 +370,16 @@ protected:
    // Moving visual tests use a bounded native follow camera. No INI reads in
    // this frame loop; performance measurements leave following disabled.
    if(stage==3&&following)Follow();
+   if(stage==3&&sweepActive)Sweep();
    if(stage==3&&(actorPending424||actorWalking424))ActorTick424();
    if(stage==3&&(witnessPending431||witnessUntil431>GetTickCount64()))WitnessTick431();
    // Static tests retain low-frequency control polling only.
    if(stage!=3||GetTickCount64()<poll)return;poll=GetTickCount64()+1000;
    wchar_t action[64]{};GetPrivateProfileStringW(L"scene",L"Action",L"",action,64,ini);
    if(lastAction==action)return;lastAction=action;
+   if(sweepActive&&lastAction!=L"inspect"){sweepActive=false;Log("SWEEP_CANCELLED");}
    if(lastAction==L"restore")Restore();
+   else if(lastAction==L"sweep")BeginSweep();
    else if(lastAction==L"actor-create")RequestActor424();
    else if(lastAction==L"actor-walk")WalkActor424();
    else if(lastAction==L"actor-inspect")ActorLog424("ACTOR424_INSPECT");

@@ -1,15 +1,15 @@
 {
   "version": "2.1.1-dev",
-  "candidate": 438,
-  "status": "Development438: verified Star Junction on-foot fallback flicker correction with pinned FusionFix and native DLAA. General fade and release qualification remain open.",
-  "asi_sha256": "f0c3d715ee49cdbf5a54121c5868e81a74775985043e8f22e24c78d28f571c0b",
-  "pdb_sha256": "0d15b0582e23ed3f591d162c5feafa0b16760028c699b92e6de6f51ac00542b0",
+  "candidate": 440,
+  "status": "Development440. Contact receiver activated in isolated game; native DLAA verified. Contact A/B and general flicker qualification remain open.",
+  "asi_sha256": "9d85e3526d368198b3135da0c225809877cc1718a9f6a873afed3fd669f9c70c",
+  "pdb_sha256": "5e8659c0802f4ae12d8b687a10530543dd9612872b53e3df73f285ef909a1abc",
   "accepted_baseline_asi_sha256": "9384850c1a4f0b9fed3d9f65a7fa459915ece1a1013ee70b0849e1012f8bfd6c",
   "baseline_commit": "485b6881142de1e08e1ac4eafedff52203f759c6",
-  "regressions": "243 distinct CTest checks passed across the full run and focused retries. The matched on-foot comparison recorded 15 to 0 cyan flashes, with a second two-minute trace-off confirmation.",
-  "binary_build_log_label": "candidate438",
+  "regressions": "13 focused CTest checks passed for440. See438 for earlier full suite. Contact visual acceptance remains pending.",
+  "binary_build_log_label": "candidate440",
   "support_collector_sha256": "b344bec1f6074376426c8d41acc7f2e6908ec4c1bff7087cc4d2a27f4e913d09",
-  "maintenance_checkpoint": 438,
+  "maintenance_checkpoint": 440,
   "observer399_build_sha256": "7222022fd86e0b4b99a23cff51cc9bd985f03e2cf0fead62077a58dad573c338",
   "scene399_build_sha256": "f505ba46e618a66405b20c8c70f2883c7c1f482c00dd40d054679f84b805cc30",
   "runtime399_observer_sha256": "e4ba2851ec602b31a76751b925834ab78c5cf216f5ab20b924a4a5bb9c79e67f",
@@ -39,5 +39,8 @@
   "scene431_compiled_sha256": "a1b079fbe7cbfe30d8c7746b4d99cd426df98b7a0816eea486f3d3b8a75474e1",
   "runtime431_followup": "docs/modern431-investigation.md",
   "shader432_audit": "docs/shader432-audit.json",
-  "runtime438_followup": "docs/modern438-flicker.md"
+  "runtime438_followup": "docs/modern438-flicker.md",
+  "runtime440_followup": "docs/modern440-contact.md",
+  "receiver440_sha256": "ea93608bf95dab58b2324eca8fe831a16e75c2434d7b1887d03a1a3fca92c315",
+  "scene439_compiled_sha256": "26258e645dec11dfe8250f0723b0290df5c25b83d812624c24cab880431e3024"
 }

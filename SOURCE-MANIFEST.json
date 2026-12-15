@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development438. Matched Star Junction on-foot fallback flicker correction verified. General fading and release qualification remain open.",
+  "status": "Development440. Contact receiver runtime experiment, continuous camera replay and measured performance. General flicker and release qualification remain open.",
   "files": [
     {
       "path": ".gitattributes",
@@ -25,8 +25,8 @@
     },
     {
       "path": "BUILD-IDENTITY.json",
-      "bytes": 3521,
-      "sha256": "68cf75169e98c8b55f9e496fa8a0a36c01d946a4b51db5d5bb9ba22c98886ccd"
+      "bytes": 3626,
+      "sha256": "910f462a4032253269ef485d7b9d728c81ca8077bec5da3f273aec83267af6ae"
     },
     {
       "path": "BUILD.md",
@@ -287,6 +287,11 @@
       "path": "docs/modern438-flicker.md",
       "bytes": 4146,
       "sha256": "6e7b5bd185d88d15b3c996fff59e80a0f3d0fbcfc64277f270bdc2e299db05c1"
+    },
+    {
+      "path": "docs/modern440-contact.md",
+      "bytes": 4855,
+      "sha256": "39e8dfad6c773d16f8fbf833f3f9ba655e1886268cf08d39ebfaaeaa0c40de9b"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3255,8 +3260,8 @@
     },
     {
       "path": "source/BoxShaderIdentity216.hpp",
-      "bytes": 1205,
-      "sha256": "1552c19a662bd706465f2b42f8fa6254d93e193c980a1e6e0208605cd97397c0"
+      "bytes": 1658,
+      "sha256": "c422f588c6d8177e56d0d08a8d0a27514b9cb791fc4186765d3b1ede43509bc1"
     },
     {
       "path": "source/CHANGELOG.txt",
@@ -4085,8 +4090,8 @@
     },
     {
       "path": "source/ProxyShadows278Runtime.inc",
-      "bytes": 17821,
-      "sha256": "bd8512c41e334cddaa4e2dbf1154e5bf24c5e031a413e36adb9d14c002297d09"
+      "bytes": 17496,
+      "sha256": "37914a68a30ddccd3a3a340bffa22b1d2a9c629ecbb1148218377c39f9fd009a"
     },
     {
       "path": "source/PublicLightingIni93.hpp",
@@ -5156,7 +5161,7 @@
     {
       "path": "source/standalone-runtime.cpp",
       "bytes": 114990,
-      "sha256": "f1f5a639b42d2af4e232a3a08f36c093812034ad7aaf3766128114c73a92dab6"
+      "sha256": "497d7f07e85befa05a55478a0b15266758097d7ff26feedba867bac55da7c839"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -6190,8 +6195,8 @@
     },
     {
       "path": "source/tests/paired-shader230-tests.cpp",
-      "bytes": 2416,
-      "sha256": "9f6f755bd4dc955b0032ee7c0b044b0e53b4030e9e0274b9218bb1ba4fcb9e87"
+      "bytes": 2600,
+      "sha256": "74b0290713b9388dd1e76665b12ebd5c903f2826fc00c5840c95c3048fedf67b"
     },
     {
       "path": "source/tests/parallel-selection61-tests.cpp",
@@ -7000,8 +7005,8 @@
     },
     {
       "path": "tools/runtime/Scene394.cpp",
-      "bytes": 27134,
-      "sha256": "82a3e5057d26ead466f559a629fa6c45359b75ba38b23c8e4d44169b14eee8d2"
+      "bytes": 30018,
+      "sha256": "5fb5bb9d16c2933764c7ed36e27000e172310005a7e9bf9b5e0434235d887806"
     },
     {
       "path": "tools/runtime/ScriptHook.def",

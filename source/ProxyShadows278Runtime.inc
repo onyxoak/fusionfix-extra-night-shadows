@@ -251,7 +251,7 @@ void PrepareHooks() noexcept {
 
   const auto shader=pe::ModulePath(GetModuleHandleW(nullptr)).parent_path()/L"update/common/shaders/win32_30/deferred_lighting.fxc";
   const auto shaderHash402=pe::Hash(pe::Read(shader));
-  completeReceiver418=shaderHash402=="0a6c6ad04c9e9f894226dd4cd71eaccac2fdbf856f9e5c9864ce27f15dc588da";
+  completeReceiver418=box_shader216::CompleteModernReceiver(shaderHash402);
   Require(box_shader216::SupportsProxy(shaderHash402),"proxy278_exact_paired_shader_missing");
   if(box_shader216::Modern402(shaderHash402)){
    auto* device=VehicleBoxes216::Device();D3DCAPS9 caps{};
