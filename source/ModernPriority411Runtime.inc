@@ -30,19 +30,19 @@ modern_priority411::Source Source(const rage::CLightSource* light,float& squared
  return kind;
 }
 float __cdecl Priority(const rage::CLightSource* light,float distance) {
- ModernCacheRank445::Reset();
+ if(!modern_native450::Enabled())ModernCacheRank445::Reset();
  float adjusted=distance;
  const bool active=enabled.load(std::memory_order_acquire)&&addonActive.load(std::memory_order_acquire);
  if(active){
   const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
-  ModernCache413::Before();
+  if(!modern_native450::Enabled())ModernCache413::Before();
   float squared{};const auto kind=Source(light,squared);adjusted=modern_priority411::Distance(distance,kind,squared);
   if(adjusted!=distance){if(kind==modern_priority411::Source::Emergency||kind==modern_priority411::Source::OccupiedEmergency||kind==modern_priority411::Source::PrimaryEmergency)++emergency;else if(kind==modern_priority411::Source::Signal)++signals;}
  }
  // Exactly one upstream priority calculation. Its NoteShadowPriority sees the
  // same adjusted input as allocation, so native fades and handovers agree.
  const auto result=hook.ccall<float>(light,adjusted);
- if(!active)return result;
+ if(!active||modern_native450::Enabled())return result;
  const ModelEffectObserver::LastErrorScope error;const fusionfix::shadows::FloatingPointState fp;
  // Normalize only the cache lane of a freshly owned scenery source. The
  // authenticated insertion callback restores its exact original live rank,

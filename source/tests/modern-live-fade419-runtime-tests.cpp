@@ -12,6 +12,7 @@
 #include "core/standalone-game-abi.hpp"
 #include "core/ModernMapProjection398.hpp"
 #include "ModernCacheContinuity413.hpp"
+#include "ModernNativeScheduling450.hpp"
 #include "core/ShadowFloatingPointState.hpp"
 #include "ModelLightRegistry20.hpp"
 alignas(64) std::array<uint8_t,0x20000> memory{};
@@ -117,6 +118,7 @@ int main(){
  *reinterpret_cast<float*>(ff+0x9400+3*4)=nativeFade;
  const auto nativeMemory=memory;
  invoke(true,0);assert(memory==nativeMemory);
+ modern_native450::requested=true;invoke(false,nativeFade);modern_native450::requested=false;
  nativeFade=1;invoke(true,0);assert(*reinterpret_cast<float*>(ff+0x9400+3*4)==1);
  nativeFade=0;invoke(false,0);nativeFade=.8f;
  table.values[cell]=70;table.waiting=90;invoke(true,.5f);table.values[cell]=6;table.waiting=12;

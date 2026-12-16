@@ -65,7 +65,7 @@ extern "C" {__declspec(dllexport) void* LibertyPerformanceControl224=&work_avoid
 namespace standalone {
 using namespace onyxoak;
 using pe::U32;
-constexpr char CandidateBuild32[]="candidate447";
+constexpr char CandidateBuild32[]="candidate450";
 HMODULE self{};
 uintptr_t game{},ff{},loop{};
 uint8_t *pauseUser{},*pauseScript{};
@@ -1224,6 +1224,7 @@ DWORD StartShadow117(const std::filesystem::path& ini) {
   const auto mode=GetPrivateProfileIntW(L"SUPPORT",L"Logging",0,ini.c_str());
   shadow_cpu29::Configure(mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"CpuProfiling",1,ini.c_str())==1);
   memory_read46::Configure(mode!=0&&GetPrivateProfileIntW(L"SUPPORT",L"MemoryProfiling",0,ini.c_str())==1);
+  modern_native450::requested.store(GetPrivateProfileIntW(L"SUPPORT",L"ModernNativeScheduling450",0,ini.c_str())==1,std::memory_order_relaxed);
   traffic_signal::fresh_page::Configure(GetPrivateProfileIntW(L"SUPPORT",L"WorkingSetValidation",1,ini.c_str())==0);
   ReceiverCull226::requested242=GetPrivateProfileIntW(L"SUPPORT",L"ReceiverCasterCulling",0,ini.c_str())==1;
   ReceiverCull226::startupTight271=GetPrivateProfileIntW(L"SUPPORT",L"ReceiverCasterTightHull",0,ini.c_str())==1;

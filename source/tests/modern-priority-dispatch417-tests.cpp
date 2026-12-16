@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <limits>
 #include "ModernPriorityWeight411.hpp"
+#include "ModernNativeScheduling450.hpp"
 namespace rage {struct CLightSource {};}
 namespace ModelEffectObserver {struct LastErrorScope {~LastErrorScope(){}};}
 namespace fusionfix::shadows {struct FloatingPointState {~FloatingPointState(){}};}
@@ -25,7 +26,7 @@ modern_priority411::Source fixtureSource=modern_priority411::Source::Other;
 modern_priority411::Source Source(const rage::CLightSource*,float& squared){squared=0;return fixtureSource;}
 struct Hook {
  template<class Result> Result ccall(const rage::CLightSource*,float distance){
-  assert(stage==(enabled&&addonActive?1u:0u));stage=2;++calls;received=distance;
+  assert(stage==(enabled&&addonActive&&!modern_native450::Enabled()?1u:0u));stage=2;++calls;received=distance;
   return Result(returned);
  }
 } hook;
@@ -53,4 +54,11 @@ int main(){
    }
   }
  }
+ // Native scheduling retains the upstream dispatch result without publishing
+ // adapter fades or normalizing either allocation lane.
+ modern_native450::requested=true;enabled=addonActive=true;
+ fixtureSource=modern_priority411::Source::Other;returned=.0035570617f;
+ stage=calls=beforeCalls=afterCalls=0;
+ assert(Priority(&light,10.f)==returned&&calls==1&&stage==2&&beforeCalls==0&&afterCalls==0);
+ modern_native450::requested=false;
 }

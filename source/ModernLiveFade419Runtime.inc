@@ -17,6 +17,7 @@ struct Publication420 {
 modern_fade420::Mailbox<Publication420> mailbox420;
 std::atomic<uint32_t> publications420{},missed420{},stale420{};
 void Publish420() noexcept {
+ if(modern_native450::Enabled())return;
  if(!enabled.load(std::memory_order_acquire)||GetCurrentThreadId()!=ModernOwners396::ownerThread)return;
  Publication420 next{};
  if(!bExtraNightShadows||!ModernCache413::prepared||!ModernAtlas397::metadataAdmitted||!CShadows::pFrameCounter||
@@ -41,6 +42,7 @@ void Publish420() noexcept {
  if(mailbox420.Publish(next))++publications420;else ++missed420;
 }
 bool Apply(int slot) noexcept {
+ if(modern_native450::Enabled())return false;
  if(slot<1||slot>7||!CShadows::pFrameCounter||
     !VehicleBoxes216::active.load(std::memory_order_acquire)||!ProxyShadows278::active.load(std::memory_order_acquire))return false;
  const auto frame=*CShadows::pFrameCounter;

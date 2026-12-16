@@ -1,7 +1,7 @@
 {
   "version": "2.1.1-dev",
   "branch": "compatibility/ff-e9475a7",
-  "status": "Development447. Native cache/live ranking separated with fresh owner certificates; actual test clock repaired. Focused checks13/13; corrected-clock runtime and performance qualification in progress.",
+  "status": "Development450. Controlled upstream scheduling ownership with extra lights and both fallbacks retained.13 focused checks passed; runtime/flicker/performance qualification remains open.",
   "files": [
     {
       "path": ".gitattributes",
@@ -302,6 +302,11 @@
       "path": "docs/modern445-cache-rank-and-clock.md",
       "bytes": 4346,
       "sha256": "c7ee3dabd32928c3ec31633d64fa239b2bb57690be76e4cd2fd5fd308334c629"
+    },
+    {
+      "path": "docs/modern450-scheduling-control.md",
+      "bytes": 5016,
+      "sha256": "eac71a3fd72ee68d32213b43b2a85441b8787926ff1978f4d7967f9da15f272a"
     },
     {
       "path": "docs/native-atlas397.md",
@@ -3850,13 +3855,13 @@
     },
     {
       "path": "source/ModernCacheContinuity413Runtime.inc",
-      "bytes": 6704,
-      "sha256": "0f011fead6c4f941151913bebd344e7432fed8a7a3da497401810224a26faf6c"
+      "bytes": 7142,
+      "sha256": "e95530960f569118d5ddefd50ed56b81bdae88079b5144490d610cf49ea8e040"
     },
     {
       "path": "source/ModernCacheRank445Runtime.inc",
-      "bytes": 3478,
-      "sha256": "71500d13056996788a8e5cb6e2fd049b49e93db92b0d285630acf7468c37a5bf"
+      "bytes": 3228,
+      "sha256": "50ef2ac7aaaea91caf2ca6c82d0c66aaf3494ff63011e73099a31c4174a022a3"
     },
     {
       "path": "source/ModernFadeMailbox420.hpp",
@@ -3865,8 +3870,8 @@
     },
     {
       "path": "source/ModernLiveFade419Runtime.inc",
-      "bytes": 7778,
-      "sha256": "dc02bac230f0025f8b0f80eae1753c355f9e1e6345de05601a10ecac7eb04b7b"
+      "bytes": 7864,
+      "sha256": "93d3e0637464beb3d534021ce55927bdcff41c36916e4cc6f3880da4fef18ca1"
     },
     {
       "path": "source/ModernLiveRank428.hpp",
@@ -3875,8 +3880,8 @@
     },
     {
       "path": "source/ModernLiveRank428Runtime.inc",
-      "bytes": 5026,
-      "sha256": "079eb62a87d8bb369359e6f6bb4363d0715b78c594dfd8c131939b600e1ae243"
+      "bytes": 5072,
+      "sha256": "596758acd76eefd7b380eef92478664ab1c6b86f72e0892eb73efff46b417ee4"
     },
     {
       "path": "source/ModernManager401Runtime.inc",
@@ -3894,14 +3899,19 @@
       "sha256": "adc8001bf29e83aba0c98de8b8d2087fce81dc81984224ab2387ee249af97665"
     },
     {
+      "path": "source/ModernNativeScheduling450.hpp",
+      "bytes": 344,
+      "sha256": "5cefd5f67063e70454f3228c7aa559a7a029d8ffc2022c857481e955e7a19d59"
+    },
+    {
       "path": "source/ModernOwners396Runtime.inc",
       "bytes": 6390,
       "sha256": "860f21cdd966d58d079f42074b6a199f83c0d4249d026ce147698d2016a150ef"
     },
     {
       "path": "source/ModernPriority411Runtime.inc",
-      "bytes": 4145,
-      "sha256": "ce563bfab0d8b4c51368a6d8bc08e4d1b7cdcae5266f2df0d3bc8eecc81fadf7"
+      "bytes": 4238,
+      "sha256": "d8a73c98ab5122cc7aee0413208f47bddf7a316f25870a7900cc335321c87c28"
     },
     {
       "path": "source/ModernPriorityWeight411.hpp",
@@ -5180,8 +5190,8 @@
     },
     {
       "path": "source/standalone-runtime.cpp",
-      "bytes": 115074,
-      "sha256": "d2352c348d6d3d59e5fd95680e041ce7dc8594ddb05a1a7804f090e7b1cbfc9a"
+      "bytes": 115218,
+      "sha256": "17a071ee5d4a0768243cacbcf16ba68542a983b52aa783419de7a78d0d65c364"
     },
     {
       "path": "source/standalone-support-log.hpp",
@@ -5925,8 +5935,8 @@
     },
     {
       "path": "source/tests/modern-cache-continuity413-runtime-tests.cpp",
-      "bytes": 6258,
-      "sha256": "660c6dc12820656764fb10705878e9697e2681811083d3760666aa9e5e3e32eb"
+      "bytes": 7042,
+      "sha256": "6e490a0a2dc8517fecfeeae2cef2d82cedb06e3bfe816ac4491695ed69db5c96"
     },
     {
       "path": "source/tests/modern-cache-continuity413-tests.cpp",
@@ -5935,13 +5945,13 @@
     },
     {
       "path": "source/tests/modern-live-fade419-runtime-tests.cpp",
-      "bytes": 10888,
-      "sha256": "b4cde4acce68bf419e724413ecf270128a17ec51d3c502801d89e3619830f02f"
+      "bytes": 11023,
+      "sha256": "484a7c2f99eb4e75048af3bea40091660cc5efd43ff2bee8c9bbd96717a997c9"
     },
     {
       "path": "source/tests/modern-live-rank428-tests.cpp",
-      "bytes": 10056,
-      "sha256": "1856c511526a3623dabe195c3c1f9ae19a0f4670862f6c73114b3837791c2927"
+      "bytes": 9687,
+      "sha256": "ed35f9f07fbbc151d2abbd148e351cbb84da477eadb316b6ce1ca01c5265adb5"
     },
     {
       "path": "source/tests/modern-manager401-tests.cpp",
@@ -5965,8 +5975,8 @@
     },
     {
       "path": "source/tests/modern-priority-dispatch417-tests.cpp",
-      "bytes": 2501,
-      "sha256": "7cbedb37ca8fc905be205f83ed33676cec6aa1bb271383e3dc4d0603f2047e03"
+      "bytes": 3007,
+      "sha256": "6da185bba5c426580afb419c53ef79c03f9c1c7e6fd9022fdf3b106758bf2c8c"
     },
     {
       "path": "source/tests/modern-priority-weight411-tests.cpp",

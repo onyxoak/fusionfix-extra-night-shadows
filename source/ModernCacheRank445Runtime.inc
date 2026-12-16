@@ -10,6 +10,7 @@ struct Witness {
 thread_local Witness witness;
 void Reset() noexcept {witness={};}
 float Normalize(const rage::CLightSource* source,float returned) noexcept {
+ if(modern_native450::Enabled())return returned;
  if(!CShadows::pFrameCounter||GetCurrentThreadId()!=ModernOwners396::ownerThread||
     !ModernCache413::prepared||!ModernAtlas397::metadataAdmitted)return returned;
  const auto* bank=PlayerShadowAllocation::CurrentLights();const auto count=PlayerShadowAllocation::CurrentCount();
@@ -23,14 +24,10 @@ float Normalize(const rage::CLightSource* source,float returned) noexcept {
  if(!key||cache<0||cache>=16||at<0||table.frame!=frame||table.cache[at]!=cache||
     !table.staticGeometry[at]||!table.dynamic[at])return returned;
  const float value=table.values[at];
- // Keep a retained live overlay from changing static-cache rank. A completed
- // live release can retain an independently protected, uncontested cache too;
- // its original raw rank is still restored for live-list insertion.
- if(!std::isfinite(value)||value<=0||!std::isfinite(returned)||returned<=0)return returned;
- const bool retained=std::bit_cast<uint32_t>(returned)==std::bit_cast<uint32_t>(value*.001f);
- const bool released=std::bit_cast<uint32_t>(returned)==std::bit_cast<uint32_t>(value)&&
-  ModernCache413::policy.frame==frame&&ModernCache413::policy.Find(key,cache);
- if(!retained&&!released)return returned;
+ // Exact retained-live multiplier only. Completed releases and cuts retain
+ // the upstream raw rank; cache-only arrivals keep the existing cache rank.
+ if(!std::isfinite(value)||value<=0||!std::isfinite(returned)||returned<=0||
+    std::bit_cast<uint32_t>(returned)!=std::bit_cast<uint32_t>(value*.001f))return returned;
  const auto lifetime=ModelLightShadow20::registry.BeginLifetime389();
  ModernCache413::SourceProof444 proof{};rage::CLightSource again{};
  if(!lifetime.valid||!ModernCache413::CacheKey(cache,key)||!ModernCache413::CaptureOwner444(key,frame,proof)||

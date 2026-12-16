@@ -7,6 +7,7 @@ bool WriteStack(uintptr_t address,float value) noexcept {
  __except(GetExceptionCode()==EXCEPTION_ACCESS_VIOLATION||GetExceptionCode()==EXCEPTION_GUARD_PAGE?EXCEPTION_EXECUTE_HANDLER:EXCEPTION_CONTINUE_SEARCH){return false;}
 }
 bool Apply(SafetyHookContext& regs) noexcept {
+ if(modern_native450::Enabled())return false;
  if(!enabled.load(std::memory_order_acquire)||!addonActive.load(std::memory_order_acquire)||
     !bExtraNightShadows||!CShadows::pFrameCounter||GetCurrentThreadId()!=ModernOwners396::ownerThread||
     !ModernCache413::prepared||!ModernAtlas397::metadataAdmitted||

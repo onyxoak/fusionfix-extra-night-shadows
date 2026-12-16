@@ -1,4 +1,5 @@
 #include "ModernCacheContinuity413.hpp"
+#include "ModernNativeScheduling450.hpp"
 #include "FusionCacheContinuity413.hpp"
 #include <chrono>
 namespace ModernCache413 {
@@ -60,6 +61,7 @@ bool CacheKey(int index,uint32_t key) noexcept {
 void Before() noexcept {
  if(GetCurrentThreadId()!=ModernOwners396::ownerThread)return;
  pending=false;
+ if(modern_native450::Enabled())return;
  if(!prepared||!ModernAtlas397::metadataAdmitted||!CShadows::pFrameCounter)return;
  const auto frame=*CShadows::pFrameCounter;if(frame==seenFrame)return;seenFrame=frame;
  if(resourceEpoch!=ModernAtlas397::resourceEpoch){policy.Clear();warm=true;resourceEpoch=ModernAtlas397::resourceEpoch;}
@@ -82,12 +84,17 @@ void Before() noexcept {
  lifetime=ModelLightShadow20::registry.BeginLifetime389();if(!lifetime.valid)return;
  const auto* bank=PlayerShadowAllocation::CurrentLights();const auto count=PlayerShadowAllocation::CurrentCount();
  if(!bank||count>640)return;
- for(uint32_t n=0;n<count;++n){const auto& light=bank[n];const auto key=uint32_t(light.mCastShadows);const auto index=light.mShadowCacheIndex;
-  if((light.mFlags&6u)!=6u||index<0||index>=16||policy.Find(key,index))continue;
+ for(uint32_t n=0;n<count;++n){const auto& light=bank[n];const auto key=uint32_t(light.mCastShadows);
+  if((light.mFlags&6u)!=6u||!key)continue;
+  const int at=Find(table,key);if(at<0||!table.staticGeometry[at])continue;
+  // At the first priority callback, later sources have not passed the native
+  // cache lookup yet. Their queued packet's index is not residency evidence.
+  // Resolve the previous complete table's candidate against BOTH current
+  // native cache owner tags, then freshly authenticate the current source.
+  const int index=table.cache[at];
+  if(index<0||index>=16||policy.Find(key,index)||!CacheKey(index,key))continue;
   SourceProof444 proof{};
-  const int at=Find(table,key);
-  if(at<0||table.cache[at]!=index||!table.staticGeometry[at]||!CacheKey(index,key)||
-     !CaptureOwner444(key,frame,proof)||!ModelLightShadow20::registry.Current389(lifetime))continue;
+  if(!CaptureOwner444(key,frame,proof)||!ModelLightShadow20::registry.Current389(lifetime))continue;
   const auto initial=warm?reinterpret_cast<const float*>(ff+bindings.fades)[index]:1.f;
   if(policy.Admit(index,key,table.values[at],table.waiting,seconds,initial)){sourceProofs444[size_t(index)]=proof;++admitted;}
  }
@@ -96,6 +103,7 @@ void Before() noexcept {
 }
 void After() noexcept {
  if(GetCurrentThreadId()!=ModernOwners396::ownerThread)return;
+ if(modern_native450::Enabled()){pending=false;return;}
  if(!pending)return;pending=false;
  if(!prepared||!ModernAtlas397::metadataAdmitted||resourceEpoch!=ModernAtlas397::resourceEpoch||!CShadows::pFrameCounter||policy.frame!=*CShadows::pFrameCounter||!ModelLightShadow20::registry.Current389(lifetime))return;
  auto* fades=reinterpret_cast<float*>(ff+bindings.fades);

@@ -12,6 +12,7 @@
 #include "core/standalone-game-abi.hpp"
 #include "core/ShadowFloatingPointState.hpp"
 #include "ModernCacheContinuity413.hpp"
+#include "ModernNativeScheduling450.hpp"
 #include "ModernLiveRank428.hpp"
 #include "ModelLightRegistry20.hpp"
 alignas(64) std::array<uint8_t,0x20000> memory{};
@@ -84,6 +85,7 @@ int main(){
  // Recorded scenery11.62 must not repeatedly pre-empt an uncached headlight
  // with a better live priority just because the scenery has a static cache.
  invoke(table.values[cell]*.1f,true);
+ modern_native450::requested=true;invoke(table.values[cell]*.1f,false);modern_native450::requested=false;
  invoke(table.values[cell]*.001f,false); // retained live incumbent
  invoke(table.values[cell],false); // completed release or prepared cut
  invoke(0,false);invoke(std::numeric_limits<float>::quiet_NaN(),false);
@@ -124,14 +126,6 @@ int main(){
  auto packet=fixtureBank[0];++packet.mRadius;
  assert(!ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame,raw,cacheRank,packet,liveRank));
  assert(!ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame+1,raw,cacheRank,fixtureBank[0],liveRank));
- assert(ModernCacheRank445::Normalize(&fixtureBank[0],raw)==raw);
- // Completed live release must not evict an uncontested retained static map.
- ModernCache413::policy.Begin(fixtureFrame);
- assert(ModernCache413::policy.Admit(2,key,raw,raw+1.f,1.f,0.f));
- assert(ModernCacheRank445::Normalize(&fixtureBank[0],raw)==cacheRank);
- fixtureStack[8]=std::bit_cast<uint32_t>(cacheRank);
- assert(ModernLiveRank428::Apply(context)&&fixtureStack[8]==std::bit_cast<uint32_t>(raw));
- ModernCache413::policy.Begin(fixtureFrame);
  assert(ModernCacheRank445::Normalize(&fixtureBank[0],raw)==raw);
  ModernCacheRank445::Reset();
  assert(!ModernCacheRank445::Live(uintptr_t(fixtureBank.data()),key,fixtureFrame,raw,cacheRank,fixtureBank[0],liveRank));

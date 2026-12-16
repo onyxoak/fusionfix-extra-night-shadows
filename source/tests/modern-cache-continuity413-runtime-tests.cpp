@@ -9,6 +9,7 @@
 #include <cassert>
 #include "core/standalone-game-abi.hpp"
 #include "ModernCacheContinuity413.hpp"
+#include "ModernNativeScheduling450.hpp"
 #include "ModelLightRegistry20.hpp"
 alignas(64) std::array<uint8_t,0x20000> memory{};
 uintptr_t ff=reinterpret_cast<uintptr_t>(memory.data());
@@ -83,8 +84,17 @@ int main(){
  owners[2]=nativeKey;*reinterpret_cast<uint32_t*>(ModernAtlas397::snapshot.cacheAddress+2*0x100+0xe0)=nativeKey;
  fixtureBank[0].mCastShadows=nativeKey;policy.Clear();warm=true;fades[2]=.8f;++fixtureFrame;Before();table.frame=fixtureFrame;After();
  assert(policy.Find(nativeKey,2)&&fades[2]<.8f);
+ // The queue has been freshly constructed, but native per-light cache
+ // lookup has not run yet. A validated resident map must not restart arrival.
+ fixtureBank[0].mShadowCacheIndex=-1;++fixtureFrame;Before();table.frame=fixtureFrame;
+ assert(policy.Find(nativeKey,2));After();assert(fades[2]<.8f);
+ // A completed-table index alone grants no ownership: both live native tags
+ // and the fresh source proof remain required before every publication.
+ ++fixtureFrame;owners[2]=nativeKey+1;Before();table.frame=fixtureFrame;
+ assert(!policy.Find(nativeKey,2));owners[2]=nativeKey;
  ++fixtureFrame;Before();table.frame=fixtureFrame;fades[2]=.9f;++TrafficSignal::generation444;After();assert(fades[2]==.9f);
  ++fixtureFrame;TrafficSignal::nativeFresh444=false;Before();table.frame=fixtureFrame;assert(!policy.Find(nativeKey,2));
+ modern_native450::requested=true;fades[2]=.65f;++fixtureFrame;Before();table.frame=fixtureFrame;After();assert(fades[2]==.65f);modern_native450::requested=false;
 
 }
 
